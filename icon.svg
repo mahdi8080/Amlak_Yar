@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131C47"/>
+      <stop offset="1" stop-color="#0C1230"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0CE8A"/>
+      <stop offset="1" stop-color="#B07E1E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- پس‌زمینه -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- ستاره تزئینی بالا-راست (مثل پس‌زمینه اپ) -->
+  <g fill="none" stroke="#D9A441" stroke-opacity=".18" stroke-width="3">
+    <rect x="380" y="60" width="34" height="34"/>
+    <rect x="380" y="60" width="34" height="34" transform="rotate(45 397 77)"/>
+  </g>
+
+  <!-- سقف خانه -->
+  <path d="M92 260 L256 116 L420 260" 
+        stroke="url(#gold)" stroke-width="26" fill="none" 
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- بدنه خانه -->
+  <path d="M136 244 L136 400 L376 400 L376 244" 
+        stroke="url(#gold)" stroke-width="26" fill="none" 
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- درب (فیروزه‌ای) -->
+  <rect x="222" y="304" width="68" height="96" rx="6" fill="#12AEB5"/>
+
+  <!-- پنجره گرد -->
+  <circle cx="256" cy="212" r="22" fill="#F0CE8A"/>
+</svg>

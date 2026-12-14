@@ -1,0 +1,34 @@
+{
+  "name": "ملک‌یار — CRM هوشمند املاک",
+  "short_name": "ملک‌یار",
+  "description": "سیستم مدیریت فایل‌های ملکی، مشتریان و کمیسیون",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0C1230",
+  "theme_color": "#0C1230",
+  "dir": "rtl",
+  "lang": "fa",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
