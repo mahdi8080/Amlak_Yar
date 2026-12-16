@@ -1030,7 +1030,83 @@ const perBuilt=p=>{const b=built(p);return b&&p.price?Math.round(p.price/b):0};
 const perLand=p=>p.landArea&&p.price?Math.round(p.price/p.landArea):0;
 function logEv(txt,i){db.events.unshift({t:Date.now(),txt,i:i||'•'});db.events=db.events.slice(0,80)}
 function hist(p,txt){p.history=p.history||[];p.history.unshift({t:Date.now(),txt});p.history=p.history.slice(0,30)}
-function nextCode(pref,coll){let mx=1000;coll.forEach(x=>{const m=/(\d+)$/.exec(x.code||'');if(m)mx=Math.max(mx,+m[1])});return pref+'-'+(mx+1)}
+
+/* ---- سیستم کدگذاری تفکیکی فایل‌ها: هر نوع ملک پیش‌کد و شمارندهٔ مستقل خودش را دارد ---- */
+const PROP_PREFIX={apartment:'AP',villa:'VL',old:'KL',land:'ZM',commercial:'TJ',office:'AD'};
+function propPrefix(type){return PROP_PREFIX[type]||PROP_PREFIX.apartment}
+function nextPropCode(type,coll,excludeId){
+  const pre=propPrefix(type);let mx=1000;
+  (coll||db.properties).forEach(x=>{
+    if(excludeId&&x.id===excludeId)return;
+    const m=/^([A-Z]+)-(\d+)$/.exec(x.code||'');
+    if(m&&m[1]===pre)mx=Math.max(mx,+m[2]);
+  });
+  return pre+'-'+(mx+1);
+}
+function nextCode(pref,coll){
+  if(pref==='M')return nextPropCode($('#pf-type')?$('#pf-type').value:'apartment',coll);
+  let mx=1000;coll.forEach(x=>{const m=/(\d+)$/.exec(x.code||'');if(m)mx=Math.max(mx,+m[1])});
+  return pref+'-'+(mx+1);
+}
+function applyTypedCodes(d,silent){
+  const counters={};let changed=0;
+  [...d.properties].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(p=>{
+    const pre=propPrefix(p.propType);
+    counters[pre]=(counters[pre]||1000)+1;
+    const code=pre+'-'+counters[pre];
+    if(p.code!==code){
+      if(!silent){p.history=p.history||[];p.history.unshift({t:Date.now(),txt:'کد فایل '+p.code+' → '+code})}
+      p.code=code;changed++;
+    }
+  });
+  d.meta=d.meta||{};d.meta.codeScheme='typed-v1';
+  return changed;
+}
+function refreshPropCodePreview(){
+  const m=$('#m-property');if(!m||!m.classList.contains('on'))return;
+  const chip=$('#pf-code');if(!chip)return;
+  if(editPropId){chip.title='کد فایل ثبت‌شده ثابت می‌ماند';return}
+  const t=$('#pf-type').value||'apartment';
+  chip.textContent=nextPropCode(t,db.properties);
+  chip.title='پیش‌کد '+propPrefix(t)+' · '+TYPES[t];
+}
+/* پیش‌نمایش زندهٔ کد هنگام باز شدن فرم و تغییر نوع ملک */
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pf-type')refreshPropCodePreview()});
+new MutationObserver(()=>{if($('#m-property').classList.contains('on'))setTimeout(refreshPropCodePreview,0)})
+  .observe($('#m-property'),{attributes:true,attributeFilter:['class']});
+/* راهنمای پیش‌کدها در صفحهٔ فایل‌ها */
+(function(){
+  const cnt=$('#p-count');if(!cnt||$('#pc-legend'))return;
+  const lg=document.createElement('div');lg.className='row xs dim mb';lg.id='pc-legend';
+  lg.innerHTML='<span>🏷 پیش‌کد فایل‌ها:</span>'+Object.entries(PROP_PREFIX).map(([t,p])=>`<span class="chip c-muted">${p} · ${TYPES[t]}</span>`).join('');
+  cnt.parentNode.insertBefore(lg,cnt);
+})();
+/* دکمهٔ بازتنظیم کدها در تنظیمات + اجرای خودکار یک‌بار پس از بارگذاری داده‌های قدیمی */
+(function(){
+  const row=$('#page-settings .row.mb');
+  if(row&&!$('#pc-renumber')){
+    const b=document.createElement('button');b.type='button';b.className='btn';b.id='pc-renumber';
+    b.innerHTML='🏷 بازتنظیم کد فایل‌ها بر اساس نوع';
+    b.addEventListener('click',()=>{
+      snapshot();
+      const n=applyTypedCodes(db);
+      logEv('کد '+fmt(n)+' فایل بر اساس نوع ملک بازتنظیم شد','🏷');
+      commit();
+      n?toastUndo(fmt(n)+' کد فایل تفکیکی شد'):toast('همهٔ کدها از قبل درست است','teal');
+    });
+    row.appendChild(b);
+  }
+  new MutationObserver(()=>{
+    if($('#splash').classList.contains('off')&&db&&db.meta.codeScheme!=='typed-v1'){
+      const n=applyTypedCodes(db);
+      if(n){logEv('کد فایل‌ها بر اساس نوع ملک استاندارد شد','🏷');save();renderAll();toast('کد فایل‌ها بر اساس نوع ملک تفکیک شد 🏷','gold')}
+    }
+  }).observe($('#splash'),{attributes:true,attributeFilter:['class']});
+})();
+/* دادهٔ نمونه هم با کد تفکیکی ساخته شود */
+const _origSeed=seed;
+seed=function(){const d=_origSeed();applyTypedCodes(d,true);return d;};
+
 function commit(){save();renderPage(current);badges();refreshDetail();refreshCD()}
 function opts(list,sel,ph){return (ph?`<option value="">${ph}</option>`:'')+list.map(o=>`<option value="${esc(o.v)}"${o.v===sel?' selected':''}>${esc(o.t)}</option>`).join('')}
 const agentOpts=sel=>opts(db.agents.map(a=>({v:a.id,t:a.name})),sel,'— انتخاب مشاور —');
