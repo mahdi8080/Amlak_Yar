@@ -59,6 +59,7 @@ svg.ic{width:18px;height:18px;flex:none;vertical-align:-4px}
 .tb .crumb{color:var(--dim);font-size:11px}
 .tb .sp{flex:1}
 .agency-chip{color:var(--mut);font-size:12px;border:1px solid var(--line2);padding:5px 12px;border-radius:20px;background:var(--pn)}
+.today-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--gold2);border:1px solid var(--line);background:linear-gradient(135deg,rgba(217,154,6,.14),rgba(15,118,110,.07));padding:5px 12px;border-radius:20px}
 .wrap{padding:24px 26px 110px;max-width:1480px;margin:0 auto}
 .pg{display:none}
 .pg.on{display:block}
@@ -118,7 +119,6 @@ svg.ic{width:18px;height:18px;flex:none;vertical-align:-4px}
 .ck input{accent-color:var(--gold)}
 input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 input[type=range]{accent-color:var(--gold);width:100%}
-input[type=date],input[type=time]{color-scheme:light}
 .hide{display:none!important}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{color:var(--dim);font-size:11px;font-weight:700;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
@@ -133,7 +133,7 @@ input[type=date],input[type=time]{color-scheme:light}
 .count b{color:var(--gold2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.g21{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.g21{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .mt{margin-top:16px}.mb{margin-bottom:16px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -197,7 +197,7 @@ input[type=date],input[type=time]{color-scheme:light}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:4px;vertical-align:-1px}
 .bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
 .bars .bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bars .stack{width:70%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:7px 7px 3px 3px;overflow:hidden}
+.bars .stack{width:70%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:7px 7px 3px 3px;overflow:hidden;min-height:3px}
 .bars .s1{background:linear-gradient(180deg,#10b981,#047857)}
 .bars .s2{background:linear-gradient(180deg,#f59e0b,#c2410c)}
 .bars .bl{font-size:10px;color:var(--dim)}
@@ -235,21 +235,57 @@ body.kb-dragging{user-select:none;cursor:grabbing}
 .kcard.kb-landed{animation:kbland .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes kbland{0%{transform:scale(.94);box-shadow:0 0 0 0 rgba(217,154,6,.55)}60%{transform:scale(1.02)}100%{transform:none;box-shadow:0 0 0 14px rgba(217,154,6,0)}}
 .kdrop{border:1px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;color:var(--dim);font-size:11px}
-.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.cal-h b{flex:1;text-align:center;font-size:14px;color:var(--gold2)}
-.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-g .wd{text-align:center;font-size:10px;color:var(--dim);padding:4px 0;font-weight:700}
-.cal-d{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:13px;cursor:pointer;border:1px solid transparent;position:relative;transition:.13s;color:var(--mut)}
-.cal-d:hover{border-color:var(--teal);color:var(--ink)}
-.cal-d.today{border-color:var(--gold);color:var(--gold2);font-weight:800}
-.cal-d.sel{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314;font-weight:900}
+/* ===== Shamsi calendar ===== */
+.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cal-h .cal-t{flex:1;text-align:center}
+.cal-h .cal-t b{display:block;font-size:17px;font-weight:900;color:var(--gold2);letter-spacing:.3px}
+.cal-h .cal-t small{display:block;font-size:10px;color:var(--dim)}
+.cal-nav{background:var(--pn3);border:1px solid var(--line2);color:var(--gold2);width:32px;height:32px;border-radius:10px;font-size:14px;transition:.15s;flex:none}
+.cal-nav:hover{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314;border-color:transparent}
+.cal-bar{display:flex;gap:6px;align-items:center;margin:8px 0 10px;flex-wrap:wrap}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-g .wd{text-align:center;font-size:11px;color:var(--dim);padding:5px 0;font-weight:800}
+.cal-g .wd.we{color:var(--rose)}
+.cal-d{aspect-ratio:1/.92;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line2);position:relative;transition:.13s;color:var(--ink);background:#fff}
+.cal-d:hover{border-color:var(--teal);transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,118,110,.14)}
+.cal-d.blank{border:none;background:transparent;cursor:default;pointer-events:none}
+.cal-d.we{color:var(--rose);background:rgba(190,18,60,.035)}
+.cal-d.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold2)}
+.cal-d.sel{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314;border-color:transparent;box-shadow:0 8px 20px rgba(217,154,6,.32)}
 .cal-d .vd{position:absolute;bottom:5px;display:flex;gap:2px}
 .cal-d .vd i{width:5px;height:5px;border-radius:50%;background:var(--teal)}
 .cal-d.sel .vd i{background:#2b2314}
+.cal-d .cnt{position:absolute;top:3px;left:5px;font-size:9px;font-weight:900;color:var(--teal)}
+.cal-d.sel .cnt{color:#2b2314}
+.cal-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--dim);margin-top:10px}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px}
+.cal-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .vitem{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line2);border-radius:12px;margin-bottom:8px;background:var(--pn);font-size:13px;flex-wrap:wrap}
-.vitem .vt{background:var(--pn3);border-radius:9px;padding:4px 10px;font-weight:800;color:var(--cyan);font-size:12px;white-space:nowrap}
-.vitem.done{opacity:.6}.vitem.canceled{opacity:.45}
+.vitem .vt{background:var(--pn3);border-radius:9px;padding:4px 10px;font-weight:800;color:var(--cyan);font-size:12px;white-space:nowrap;text-align:center;line-height:1.5}
+.vitem.done{opacity:.62}.vitem.canceled{opacity:.45}
 .tf-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* ===== Shamsi date picker ===== */
+.datefield{display:flex;gap:6px;align-items:center}
+.datefield .jdp-display{flex:1;cursor:pointer;font-weight:700;color:var(--ink);background:#fff}
+.datefield .jdp-display:hover{border-color:var(--gold)}
+.jdp-btn{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);background:var(--pn3);color:var(--gold2);font-size:16px;transition:.15s}
+.jdp-btn:hover{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314;border-color:transparent}
+.jdp{position:fixed;z-index:460;width:300px;background:linear-gradient(170deg,#fffdf7,#f6efdf);border:1px solid var(--gold);border-radius:16px;box-shadow:var(--sh);padding:12px;display:none;animation:pop .2s cubic-bezier(.2,.9,.3,1.2) both}
+.jdp.on{display:block}
+.jdp-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.jdp-h b{flex:1;text-align:center;font-size:14px;color:var(--gold2);font-weight:900}
+.jdp-y{display:flex;align-items:center;gap:6px;justify-content:center;margin-bottom:8px}
+.jdp-y span{font-size:12px;font-weight:800;color:var(--mut);min-width:52px;text-align:center}
+.jdp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.jdp-g .wd{text-align:center;font-size:10px;color:var(--dim);font-weight:800;padding:3px 0}
+.jdp-g .wd.we{color:var(--rose)}
+.jdp-d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent;background:#fff;color:var(--ink);transition:.12s}
+.jdp-d:hover{border-color:var(--teal)}
+.jdp-d.we{color:var(--rose)}
+.jdp-d.today{border-color:var(--gold);color:var(--gold2)}
+.jdp-d.sel{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314}
+.jdp-d.blank{background:transparent;pointer-events:none}
+.jdp-f{display:flex;gap:6px;margin-top:10px}
 .md{position:fixed;inset:0;z-index:90;background:rgba(70,55,25,.38);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:4dvh 14px;overflow-y:auto}
 .md.on{display:flex}
 .md.under{background:rgba(70,55,25,.26)}
@@ -385,7 +421,8 @@ body.kb-dragging{user-select:none;cursor:grabbing}
   .floor-row{grid-template-columns:1fr 1fr;gap:6px}
   .floor-row .x{grid-column:2;justify-self:end}
   .mc-b{padding:14px}.mc-h,.mc-f{padding:12px 14px}
-  .ph h2{font-size:20px}
+  .ph h2{font-size:20px}.today-chip{display:none}
+  .cal-d{font-size:13px}
 }
 .tbl-wrap{overflow-x:auto}
 </style>
@@ -422,8 +459,9 @@ body.kb-dragging{user-select:none;cursor:grabbing}
 
 <div class="main">
   <header class="tb">
-    <div><h1 id="tb-title">داشبورد آژانس</h1><span class="crumb">CRM املاک · نسخهٔ ۵٫۱ · سند / جهت / تجاری / پروانه + آگهی‌ها</span></div>
+    <div><h1 id="tb-title">داشبورد آژانس</h1><span class="crumb">CRM املاک · نسخهٔ ۶٫۰ · تقویم شمسی کامل</span></div>
     <div class="sp"></div>
+    <span class="today-chip" id="today-chip">📅 —</span>
     <span class="agency-chip" id="agency-chip">—</span>
     <button class="btn icb gh" data-act="json-save" title="پشتیبان JSON"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></button>
     <button class="btn icb gh" data-act="json-open" title="باز کردن / ادغام JSON"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0 4 4m-4-4-4 4M4 17v3h16v-3"/></svg></button>
@@ -439,7 +477,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="row mt">
           <button class="btn pr" data-act="new" data-new="property">+ فایل جدید</button>
           <button class="btn" data-act="page" data-page="ads">📣 آگهی‌ها</button>
-          <button class="btn" data-act="page" data-page="matching">تطبیق هوشمند</button>
+          <button class="btn" data-act="page" data-page="visits">📅 تقویم شمسی</button>
           <button class="btn gh" data-act="page" data-page="settings">🛟 امنیت داده‌ها</button>
         </div>
         <svg class="sky" viewBox="0 0 340 100" preserveAspectRatio="none"><g fill="#ecdfc4"><rect x="0" y="40" width="30" height="60"/><rect x="36" y="20" width="24" height="80"/><rect x="66" y="52" width="34" height="48"/><rect x="106" y="10" width="26" height="90"/><rect x="138" y="36" width="20" height="64"/><rect x="164" y="56" width="36" height="44"/><rect x="206" y="18" width="24" height="82"/><rect x="236" y="42" width="30" height="58"/><rect x="272" y="28" width="20" height="72"/><rect x="298" y="48" width="34" height="52"/></g><g fill="#d99a06"><rect x="42" y="28" width="4" height="4"/><rect x="50" y="42" width="4" height="4"/><rect x="112" y="18" width="4" height="4"/><rect x="120" y="34" width="4" height="4"/><rect x="112" y="52" width="4" height="4"/><rect x="212" y="26" width="4" height="4"/><rect x="220" y="44" width="4" height="4"/><rect x="278" y="36" width="4" height="4"/><rect x="170" y="62" width="4" height="4"/><rect x="242" y="50" width="4" height="4"/><rect x="304" y="56" width="4" height="4"/><rect x="144" y="44" width="4" height="4"/></g></svg>
@@ -448,7 +486,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
       <div class="g3">
         <div class="pn"><h3>قیف کاریز معاملات</h3><div class="funnel" id="ch-funnel"></div></div>
         <div class="pn"><h3>ترکیب فایل‌ها بر اساس نوع ملک</h3><div class="row" style="align-items:center"><div id="ch-donut"></div><div class="legend" id="ch-donut-lg" style="flex-direction:column;align-items:flex-start"></div></div></div>
-        <div class="pn"><h3>کمیسیون ۶ ماه اخیر <small>تومان</small></h3><div class="bars" id="ch-bars"></div><div class="legend mt"><span><i style="background:#047857"></i>وصول‌شده</span><span><i style="background:#c2410c"></i>در انتظار</span></div></div>
+        <div class="pn"><h3>کمیسیون ۶ ماه اخیر <small>تومان · شمسی</small></h3><div class="bars" id="ch-bars"></div><div class="legend mt"><span><i style="background:#047857"></i>وصول‌شده</span><span><i style="background:#c2410c"></i>در انتظار</span></div></div>
       </div>
       <div class="pn mt"><h3>📣 آگهی‌های فعال <small>فایل‌هایی که تیک آگهی خورده‌اند</small><button class="btn sm gh" data-act="page" data-page="ads" style="margin-right:10px">مدیریت آگهی‌ها</button></h3><div class="adlist" id="dash-ads"></div></div>
       <div class="g3 mt">
@@ -582,11 +620,28 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     </section>
 
     <section class="pg" id="page-visits">
-      <div class="ph"><div><h2>بازدیدها و پیگیری‌ها</h2><p>تقویم بازدید + وظایف مشاوران</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="visit">+ بازدید جدید</button></div>
+      <div class="ph"><div><h2>بازدیدها و پیگیری‌ها</h2><p>تقویم شمسی بازدید + وظایف مشاوران — همهٔ تاریخ‌ها هجری شمسی</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="visit">+ بازدید جدید</button></div>
       <div class="g21">
         <div class="pn">
-          <div class="cal-h"><button class="btn icb gh sm" data-act="cal-next">❯</button><b id="cal-title">—</b><button class="btn icb gh sm" data-act="cal-prev">❮</button></div>
+          <div class="cal-h">
+            <button class="cal-nav" data-act="cal-next" title="ماه بعد">❯</button>
+            <div class="cal-t"><b id="cal-title">—</b><small id="cal-sub">—</small></div>
+            <button class="cal-nav" data-act="cal-prev" title="ماه قبل">❮</button>
+          </div>
+          <div class="cal-bar">
+            <button class="btn sm gh" data-act="cal-year-prev">« سال قبل</button>
+            <button class="btn sm pr" data-act="cal-today">امروز</button>
+            <button class="btn sm gh" data-act="cal-year-next">سال بعد »</button>
+            <div class="sp"></div>
+            <span class="xs dim" id="cal-count">—</span>
+          </div>
           <div class="cal-g" id="cal-grid"></div>
+          <div class="cal-legend">
+            <span><i style="background:linear-gradient(135deg,#ffd166,#e8a90c)"></i>روز انتخاب‌شده</span>
+            <span><i style="border:1px solid var(--gold);background:#fff"></i>امروز</span>
+            <span><i style="background:var(--teal)"></i>بازدید ثبت‌شده</span>
+            <span><i style="background:rgba(190,18,60,.35)"></i>جمعه</span>
+          </div>
           <div class="row mt"><b class="sm gold" id="cal-day-title"></b><div class="sp"></div><button class="btn gh sm" data-act="cal-all">همه بازدیدهای پیش‌رو</button></div>
           <div id="cal-day-list" class="mt"></div>
         </div>
@@ -594,7 +649,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <h3>وظایف و یادآورها</h3>
           <form id="task-form" class="fg">
             <div class="fld span2"><label>عنوان وظیفه</label><input class="inp" id="t-title" required placeholder="مثلاً تماس پیگیری خریدار"></div>
-            <div class="fld"><label>سررسید</label><input class="inp" type="date" id="t-due" required></div>
+            <div class="fld"><label>سررسید (شمسی)</label><input class="inp" type="date" id="t-due"></div>
             <div class="fld"><label>اولویت</label><select class="sel" id="t-prio"><option value="high">بالا</option><option value="med" selected>متوسط</option><option value="low">پایین</option></select></div>
             <div class="fld"><label>مرتبط با مشتری (اختیاری)</label><select class="sel" id="t-cust"></select></div>
             <div class="fld" style="justify-content:flex-end"><button class="btn pr" type="submit">افزودن</button></div>
@@ -609,7 +664,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <div class="tline" id="t-list"></div>
         </div>
       </div>
-      <div class="pn mt"><h3>لیست بازدیدها</h3><div id="v-list"></div></div>
+      <div class="pn mt"><h3>لیست بازدیدها <small>تاریخ‌ها شمسی</small></h3><div id="v-list"></div></div>
     </section>
 
     <section class="pg" id="page-contracts">
@@ -620,7 +675,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="kpi" style="--kc:var(--orange)"><div class="l">در انتظار وصول</div><div class="v" id="k-pending">۰</div><div class="s">تومان</div></div>
       </div>
       <div class="pn tbl-wrap" style="padding:6px 12px">
-        <table class="tbl"><thead><tr><th>کد</th><th>تاریخ</th><th>نوع</th><th>ملک</th><th>مشتری</th><th>مبلغ معامله</th><th>کمیسیون</th><th>کد رهگیری</th><th>وصول</th><th>عملیات</th></tr></thead><tbody id="k-tbody"></tbody></table>
+        <table class="tbl"><thead><tr><th>کد</th><th>تاریخ (شمسی)</th><th>نوع</th><th>ملک</th><th>مشتری</th><th>مبلغ معامله</th><th>کمیسیون</th><th>کد رهگیری</th><th>وصول</th><th>عملیات</th></tr></thead><tbody id="k-tbody"></tbody></table>
       </div>
     </section>
 
@@ -656,6 +711,8 @@ body.kb-dragging{user-select:none;cursor:grabbing}
             <div class="fld"><label>تبدیل رهن (٪ ماهانه)</label><input class="inp" type="number" step="0.1" id="r-convert"></div>
             <div style="grid-column:1/-1"><button class="btn pr sm" type="submit">ذخیره نرخ‌ها</button> <span class="xs dim">۳ یعنی هر ۱ میلیون رهن = ۳۰ هزار اجاره</span></div>
           </form>
+          <h3 class="mt">تاریخ امروز</h3>
+          <p class="note" id="date-info">—</p>
         </div>
         <div class="pn">
           <h3>مشاوران آژانس</h3>
@@ -677,7 +734,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
   <a data-page="dashboard" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>داشبورد</a>
   <a data-page="properties"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg>فایل‌ها</a>
   <a data-page="ads"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v3a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>آگهی‌ها</a>
-  <a data-page="pipeline"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="5" height="6" rx="1.5"/></svg>کاریز</a>
+  <a data-page="visits"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>تقویم</a>
   <a data-act="more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>بیشتر</a>
 </div></nav>
 <button class="fab" data-act="qa">＋</button>
@@ -699,7 +756,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
   <div class="qa-grid">
     <button class="qa-item" data-act="page" data-page="customers">👥 مشتریان و سرنخ‌ها</button>
     <button class="qa-item" data-act="page" data-page="matching">🎯 تطبیق هوشمند</button>
-    <button class="qa-item" data-act="page" data-page="visits">📅 بازدید و پیگیری</button>
+    <button class="qa-item" data-act="page" data-page="pipeline">📊 کاریز معاملات</button>
     <button class="qa-item" data-act="page" data-page="contracts">📄 قراردادها و کمیسیون</button>
     <button class="qa-item" data-act="page" data-page="settings">🛟 امنیت داده‌ها / تنظیمات</button>
     <button class="qa-item" data-act="json-save">💾 پشتیبان JSON</button>
@@ -906,7 +963,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     <div class="fld mb"><label>مشتری <b>*</b></label><select class="sel" id="vs-cust" required></select></div>
     <div class="fld mb"><label>مشاور همراه</label><select class="sel" id="vs-agent"></select></div>
     <div class="fg mb">
-      <div class="fld"><label>تاریخ <b>*</b></label><input class="inp" type="date" id="vs-date" required></div>
+      <div class="fld"><label>تاریخ (شمسی) <b>*</b></label><input class="inp" type="date" id="vs-date"></div>
       <div class="fld"><label>ساعت <b>*</b></label><input class="inp" type="time" id="vs-time" required value="10:00"></div>
     </div>
     <div class="fld"><label>یادداشت</label><textarea class="inp" id="vs-note" rows="2"></textarea></div>
@@ -924,7 +981,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
       <div class="fld"><label>فایل ملکی <b>*</b></label><select class="sel" id="ct-prop" required></select></div>
       <div class="fld"><label>مشتری <b>*</b></label><select class="sel" id="ct-cust" required></select></div>
       <div class="fld"><label>نوع قرارداد</label><select class="sel" id="ct-type"><option value="sale">فروش</option><option value="rent">رهن و اجاره</option></select></div>
-      <div class="fld"><label>تاریخ قرارداد</label><input class="inp" type="date" id="ct-date"></div>
+      <div class="fld"><label>تاریخ قرارداد (شمسی)</label><input class="inp" type="date" id="ct-date"></div>
       <div class="fld pf span2"><label>مبلغ معامله (تومان)</label><input class="inp" id="ct-amount" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld pf ct-rent hide"><label>رهن (تومان)</label><input class="inp" id="ct-mortgage" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld pf ct-rent hide"><label>اجاره ماهانه (تومان)</label><input class="inp" id="ct-rent" inputmode="numeric"><div class="pw">—</div></div>
@@ -984,7 +1041,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
       <button class="btn gh" data-act="exp-share">📤 ارسال از گوشی</button>
       <button class="btn gh" id="ex-copy">📋 کپی متن آگهی</button>
     </div>
-    <p class="xs dim mt">همهٔ خروجی‌ها آفلاین ساخته می‌شوند؛ عکس‌ها داخل فایل جاسازی می‌شوند. قالب تیره در چاپ PDF خودکار روشن می‌شود.</p>
+    <p class="xs dim mt">همهٔ خروجی‌ها آفلاین ساخته می‌شوند؛ تاریخ‌ها شمسی و عکس‌ها داخل فایل جاسازی می‌شوند.</p>
   </div>
 </div></div>
 
@@ -1007,6 +1064,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
   <div class="row"><span class="chip c-gold" id="lb-count">۰/۰</span><button class="btn" data-act="lb-close">بستن ✕</button></div>
 </div>
 
+<div class="jdp" id="jdp"></div>
 <div class="toasts" id="toasts"></div>
 <input type="file" id="file-photos" accept="image/*" multiple hidden>
 <input type="file" id="file-json" accept=".json,application/json" hidden>
@@ -1026,16 +1084,79 @@ const fmt=n=>Number(n||0).toLocaleString('fa-IR');
 const money=n=>fmt(n)+' تومان';
 const trim1=x=>(Math.round(x*10)/10).toLocaleString('fa-IR');
 const short=n=>{n=Number(n||0);if(n>=1e9)return trim1(n/1e9)+' میلیارد';if(n>=1e6)return trim1(n/1e6)+' میلیون';return fmt(n)};
-const dISO=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const pad2=n=>String(n).padStart(2,'0');
+const dISO=d=>{const x=new Date(d);return x.getFullYear()+'-'+pad2(x.getMonth()+1)+'-'+pad2(x.getDate())};
 const todayISO=()=>dISO(Date.now());
 const DAY=864e5;
-const faD=new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'});
-const faDate=t=>t?faD.format(new Date(t)):'—';
-const ago=t=>{if(!t)return '—';const m=Math.floor((Date.now()-t)/6e4);if(m<2)return 'لحظاتی پیش';if(m<60)return fmt(m)+' دقیقه پیش';const h=Math.floor(m/60);if(h<24)return fmt(h)+' ساعت پیش';const d=Math.floor(h/24);if(d<30)return fmt(d)+' روز پیش';return faDate(t)};
 const normPhone=p=>normDigits(p).replace(/\D/g,'');
 const waLink=p=>'https://wa.me/98'+normPhone(p).replace(/^0/,'');
 const budgetShort=c=>{const lo=+c.budgetMin||0,hi=+c.budgetMax||0;if(lo&&hi)return short(lo)+' تا '+short(hi)+' ت';if(hi)return 'تا '+short(hi)+' ت';if(lo)return 'از '+short(lo)+' ت';return '—'};
 const budgetText=c=>{const lo=+c.budgetMin||0,hi=+c.budgetMax||0;if(lo&&hi)return 'از '+money(lo)+' تا '+money(hi);if(hi)return 'تا '+money(hi);if(lo)return 'از '+money(lo);return '—'};
+/* ================= Jalali (Shamsi) engine — algorithmic, no Intl dependency ================= */
+const JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['ش','ی','د','س','چ','پ','ج'];
+const WDL=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const jDiv=(a,b)=>Math.floor(a/b);
+const jMod=(a,b)=>a-Math.floor(a/b)*b;
+const JBREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function jalCal(jy){
+  const bl=JBREAKS.length,gy=jy+621;let leapJ=-14,jp=JBREAKS[0],jm,jump=0;
+  if(jy<jp||jy>=JBREAKS[bl-1])return {gy,march:21,leap:0};
+  for(let i=1;i<bl;i++){
+    jm=JBREAKS[i];jump=jm-jp;
+    if(jy<jm)break;
+    leapJ=leapJ+jDiv(jump,33)*8+jDiv(jMod(jump,33),4);
+    jp=jm;
+  }
+  let n=jy-jp;
+  leapJ=leapJ+jDiv(n,33)*8+jDiv(jMod(n,33)+3,4);
+  if(jMod(jump,33)===4&&jump-n===4)leapJ+=1;
+  const leapG=jDiv(gy,4)-jDiv((jDiv(gy,100)+1)*3,4)-150;
+  const march=20+leapJ-leapG;
+  if(jump-n<6)n=n-jump+jDiv(jump+4,33)*33;
+  let leap=jMod(jMod(n+1,33)-1,4);
+  if(leap===-1)leap=4;
+  return {leap,gy,march};
+}
+function g2d(gy,gm,gd){
+  let d=jDiv((gy+jDiv(gm-8,6)+100100)*1461,4)+jDiv(153*jMod(gm+9,12)+2,5)+gd-34840408;
+  d=d-jDiv(jDiv(gy+100100+jDiv(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  let j=4*jdn+139361631;
+  j=j+jDiv(jDiv(4*jdn+183187720,146097)*3,4)*4-3908;
+  const i=jDiv(jMod(j,1461),4)*5+308;
+  const gd=jDiv(jMod(i,153),5)+1;
+  const gm=jMod(jDiv(i,153),12)+1;
+  const gy=jDiv(j,1461)-100100+jDiv(8-gm,6);
+  return {gy,gm,gd};
+}
+function j2d(jy,jm,jd){const r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-jDiv(jm,7)*(jm-7)+jd-1}
+function d2j(jdn){
+  const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy);
+  const jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+  if(k>=0){
+    if(k<=185)return {jy,jm:1+jDiv(k,31),jd:jMod(k,31)+1};
+    k-=186;
+  }else{jy-=1;k+=179;if(r.leap===1)k+=1}
+  return {jy,jm:7+jDiv(k,30),jd:jMod(k,30)+1};
+}
+const toJ=d=>{const x=new Date(d);return d2j(g2d(x.getFullYear(),x.getMonth()+1,x.getDate()))};
+const toG=(jy,jm,jd)=>{const g=d2g(j2d(jy,jm,jd));return new Date(g.gy,g.gm-1,g.gd,12,0,0,0)};
+const jMonthLen=(jy,jm)=>jm<12?j2d(jy,jm+1,1)-j2d(jy,jm,1):j2d(jy+1,1,1)-j2d(jy,12,1);
+const jIsLeap=jy=>jMonthLen(jy,12)===30;
+/* compat helpers used across the app */
+const jParts=d=>toJ(d);
+const firstOfMonth=d=>{const j=toJ(d);return toG(j.jy,j.jm,1)};
+const monthLen=a=>{const j=toJ(a);return jMonthLen(j.jy,j.jm)};
+const jWeekIdx=d=>(new Date(d).getDay()+1)%7; /* شنبه=0 … جمعه=6 */
+const faDate=t=>{if(!t)return '—';const j=toJ(t);return fmt(j.jd)+' '+JM[j.jm-1]+' '+fmt(j.jy)};
+const faDateNum=t=>{if(!t)return '—';const j=toJ(t);return fmt(j.jy)+'/'+fmt(pad2(j.jm))+'/'+fmt(pad2(j.jd))};
+const faDateFull=t=>{if(!t)return '—';const j=toJ(t);return WDL[jWeekIdx(t)]+' '+fmt(j.jd)+' '+JM[j.jm-1]+' '+fmt(j.jy)};
+const faMonthTitle=(jy,jm)=>JM[jm-1]+' '+fmt(jy);
+const ago=t=>{if(!t)return '—';const m=Math.floor((Date.now()-t)/6e4);if(m<2)return 'لحظاتی پیش';if(m<60)return fmt(m)+' دقیقه پیش';const h=Math.floor(m/60);if(h<24)return fmt(h)+' ساعت پیش';const d=Math.floor(h/24);if(d<30)return fmt(d)+' روز پیش';return faDate(t)};
+/* number → persian words */
 const W1=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'],
 W10=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],
 W20=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],
@@ -1043,12 +1164,6 @@ W100=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','
 SCALE=['','هزار','میلیون','میلیارد','هزار میلیارد','میلیون میلیارد'];
 function w3(n){const p=[],h=Math.floor(n/100),r=n%100;if(h)p.push(W100[h]);if(r>=10&&r<20)p.push(W10[r-10]);else{const t=Math.floor(r/10),o=r%10;if(t)p.push(W20[t]);if(o)p.push(W1[o])}return p.join(' و ')}
 function num2words(n){n=Math.floor(Math.abs(Number(n)||0));if(!n)return 'صفر';if(n>=1e18)return 'عدد بسیار بزرگ';const g=[];while(n>0){g.push(n%1000);n=Math.floor(n/1000)}const out=[];for(let i=g.length-1;i>=0;i--){if(!g[i])continue;out.push(w3(g[i])+(SCALE[i]?' '+SCALE[i]:''))}return out.join(' و ')}
-const pFmt=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
-const jParts=d=>{const o={};pFmt.formatToParts(new Date(d)).forEach(p=>{if(p.type!=='literal')o[p.type]=+p.value});return o};
-const JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const WD=['ش','ی','د','س','چ','پ','ج'];
-const firstOfMonth=d=>{const x=new Date(d);x.setHours(12,0,0,0);let g=0;while(jParts(x).jd!==1&&g++<33)x.setDate(x.getDate()-1);return x};
-const monthLen=a=>{const m=jParts(a).jm;let n=0;const x=new Date(a);while(jParts(x).jm===m&&n<32){n++;x.setDate(x.getDate()+1)}return n};
 /* ================= constants ================= */
 const TYPES={apartment:'آپارتمان',villa:'ویلایی',old:'کلنگی',land:'زمین',commercial:'تجاری',office:'اداری'};
 const TYPE_C={apartment:'#b45309',villa:'#0f766e',old:'#c2410c',land:'#6d28d9',commercial:'#0369a1',office:'#1d4ed8'};
@@ -1094,7 +1209,7 @@ function save(){
     catch(e){try{localStorage.setItem('melkyar-lite',JSON.stringify(liteCopy(db)));where+=' + نسخهٔ بدون عکس'}catch(e2){}}
     if(Date.now()-lastBackupT>30000){lastBackupT=Date.now();try{localStorage.setItem('melkyar-backup',JSON.stringify({t:Date.now(),doc:liteCopy(db)}))}catch(e){}}
     const sc=$('#storage-chip');if(sc)sc.textContent='ذخیره خودکار · '+where;
-    const ls=$('#last-save');if(ls)ls.textContent='آخرین ذخیره: '+faDate(Date.now())+' · '+new Date().toLocaleTimeString('fa-IR');
+    const ls=$('#last-save');if(ls)ls.textContent='آخرین ذخیره: '+faDateFull(Date.now())+' · '+new Date().toLocaleTimeString('fa-IR');
   },350);
 }
 function snapshot(){undoState=JSON.parse(JSON.stringify(db))}
@@ -1190,10 +1305,10 @@ function seed(){
     {id:'k4',code:'K-4004',dealId:'',propertyId:'p10',customerId:'c2',type:'rent',date:dISO(now-100*DAY),amount:7e8,mortgage:6e8,rent:2e7,commission:14e6,tracking:'TR-1405-5120',collected:true,createdAt:now-100*DAY},
     {id:'k5',code:'K-4005',dealId:'',propertyId:'p1',customerId:'c7',type:'rent',date:dISO(now-140*DAY),amount:15e8,mortgage:12e8,rent:3e7,commission:21e6,tracking:'TR-1404-9902',collected:true,createdAt:now-140*DAY}
   ];
-  return {meta:{version:'5.1',updatedAt:now,codeScheme:'typed-v1'},settings:{agency:{name:'آژانس املاک ملک‌یار',phone:'021-22334455',address:'تهران، سعادت‌آباد، میدان کاج، پلاک ۱۲'},rates:{salePct:.5,rentPct:35,convertPct:3}},agents,owners,neighborhoods:hoods,properties,customers,deals,visits,tasks,contracts,savedViews:[{id:uid(),name:'ویلایی‌های سند آماده',f:{...PF_DEF,deal:'sale',type:'villa',deed:'ready',sort:'pd'}},{id:uid(),name:'پروانه‌دارهای مشارکتی',f:{...PF_DEF,permit:'yes',sort:'new'}}],events:[{t:now-2*36e5,txt:'آگهی تریپلکس نیاوران منتشر شد',i:'📣'},{t:now-DAY,txt:'پروانه ۷ سقف کلنگی فرمانیه ثبت شد',i:'🏗'},{t:now-2*DAY,txt:'فایل مشارکت الهیه معرفی شد',i:'🤝'}]};
+  return {meta:{version:'6.0',updatedAt:now,codeScheme:'typed-v1'},settings:{agency:{name:'آژانس املاک ملک‌یار',phone:'021-22334455',address:'تهران، سعادت‌آباد، میدان کاج، پلاک ۱۲'},rates:{salePct:.5,rentPct:35,convertPct:3}},agents,owners,neighborhoods:hoods,properties,customers,deals,visits,tasks,contracts,savedViews:[{id:uid(),name:'ویلایی‌های سند آماده',f:{...PF_DEF,deal:'sale',type:'villa',deed:'ready',sort:'pd'}},{id:uid(),name:'پروانه‌دارهای مشارکتی',f:{...PF_DEF,permit:'yes',sort:'new'}}],events:[{t:now-2*36e5,txt:'آگهی تریپلکس نیاوران منتشر شد',i:'📣'},{t:now-DAY,txt:'پروانه ۷ سقف کلنگی فرمانیه ثبت شد',i:'🏗'},{t:now-2*DAY,txt:'فایل مشارکت الهیه معرفی شد',i:'🤝'}]};
 }
 function migrate(d){
-  d=d||{};d.meta=d.meta||{version:'5.1',updatedAt:Date.now()};
+  d=d||{};d.meta=d.meta||{version:'6.0',updatedAt:Date.now()};
   d.settings=d.settings||{agency:{name:'آژانس',phone:'',address:''},rates:{}};
   d.settings.agency=Object.assign({name:'آژانس',phone:'',address:''},d.settings.agency);
   d.settings.rates=Object.assign({salePct:.5,rentPct:35,convertPct:3},d.settings.rates);
@@ -1287,9 +1402,93 @@ function bindPrice(id,cb){
 const pv=id=>priceBindings[id]?priceBindings[id].get():0;
 const ps=(id,n)=>priceBindings[id]&&priceBindings[id].set(n);
 function cuBudgetSum(){const lo=pv('cu-budget-min'),hi=pv('cu-budget-max');$('#cu-budget-sum').innerHTML=(lo||hi)?`🎯 بازهٔ بودجه: <b>${budgetText({budgetMin:lo,budgetMax:hi})}</b>`:'<span class="dim">🎯 بازهٔ بودجه را مشخص کن.</span>'}
+/* ================= Shamsi date picker ================= */
+const JDF={};
+let jdpState=null;
+function initJDate(id,opt){
+  const inp=$('#'+id);if(!inp||inp.dataset.jd)return;
+  opt=opt||{};
+  inp.dataset.jd='1';inp.removeAttribute('required');
+  const wrap=document.createElement('div');wrap.className='datefield';
+  inp.parentNode.insertBefore(wrap,inp);
+  const disp=document.createElement('input');
+  disp.type='text';disp.className='inp jdp-display';disp.readOnly=true;disp.placeholder='انتخاب تاریخ شمسی';disp.id=id+'-disp';
+  const btn=document.createElement('button');btn.type='button';btn.className='jdp-btn';btn.textContent='📅';btn.title='تقویم شمسی';
+  wrap.appendChild(disp);wrap.appendChild(btn);
+  inp.type='hidden';inp.tabIndex=-1;wrap.appendChild(inp);
+  JDF[id]={inp,disp,btn,clear:!!opt.clear};
+  const open=e=>{e.preventDefault();openJDP(id)};
+  disp.addEventListener('click',open);btn.addEventListener('click',open);
+  syncJDate(id);
+}
+function syncJDate(id){const o=JDF[id];if(!o)return;o.disp.value=o.inp.value?faDateFull(o.inp.value):''}
+function syncAllJDates(){Object.keys(JDF).forEach(syncJDate)}
+function setJDate(id,iso){const o=JDF[id];if(!o)return;o.inp.value=iso||'';syncJDate(id);o.inp.dispatchEvent(new Event('change',{bubbles:true}))}
+function openJDP(id){
+  const o=JDF[id];if(!o)return;
+  const j=o.inp.value?toJ(o.inp.value):toJ(Date.now());
+  jdpState={id,jy:j.jy,jm:j.jm};
+  renderJDP();
+  const el=$('#jdp'),r=o.disp.getBoundingClientRect();
+  el.classList.add('on');
+  const w=el.offsetWidth||300,h=el.offsetHeight||330;
+  let left=r.right-w;if(left<8)left=8;if(left+w>innerWidth-8)left=innerWidth-w-8;
+  let top=r.bottom+6;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-6);
+  el.style.left=left+'px';el.style.top=top+'px';
+}
+function closeJDP(){$('#jdp').classList.remove('on');jdpState=null}
+function renderJDP(){
+  if(!jdpState)return;
+  const {id,jy,jm}=jdpState,o=JDF[id];
+  const first=toG(jy,jm,1),start=jWeekIdx(first),len=jMonthLen(jy,jm);
+  const selJ=o.inp.value?toJ(o.inp.value):null,tj=toJ(Date.now());
+  let g=WD.map((w,i)=>`<span class="wd${i===6?' we':''}">${w}</span>`).join('');
+  for(let i=0;i<start;i++)g+='<span class="jdp-d blank"></span>';
+  for(let d=1;d<=len;d++){
+    const dt=toG(jy,jm,d),we=jWeekIdx(dt)===6;
+    const isT=tj.jy===jy&&tj.jm===jm&&tj.jd===d;
+    const isS=selJ&&selJ.jy===jy&&selJ.jm===jm&&selJ.jd===d;
+    g+=`<span class="jdp-d${we?' we':''}${isT?' today':''}${isS?' sel':''}" data-jd="${d}">${fmt(d)}</span>`;
+  }
+  $('#jdp').innerHTML=`
+    <div class="jdp-h">
+      <button type="button" class="cal-nav" data-jnav="1">❯</button>
+      <b>${faMonthTitle(jy,jm)}</b>
+      <button type="button" class="cal-nav" data-jnav="-1">❮</button>
+    </div>
+    <div class="jdp-y">
+      <button type="button" class="btn sm gh" data-jy="1">سال بعد »</button>
+      <span>${fmt(jy)}</span>
+      <button type="button" class="btn sm gh" data-jy="-1">« سال قبل</button>
+    </div>
+    <div class="jdp-g">${g}</div>
+    <div class="jdp-f">
+      <button type="button" class="btn sm pr" data-jtoday="1">امروز</button>
+      ${o.clear?'<button type="button" class="btn sm gh" data-jclear="1">پاک کردن</button>':''}
+      <div class="sp"></div>
+      <button type="button" class="btn sm gh" data-jclose="1">بستن</button>
+    </div>`;
+}
+$('#jdp').addEventListener('click',e=>{
+  if(!jdpState)return;
+  const t=e.target;
+  const nav=t.closest('[data-jnav]'),yy=t.closest('[data-jy]'),day=t.closest('[data-jd]');
+  if(nav){let {jy,jm}=jdpState;jm+=+nav.dataset.jnav;if(jm>12){jm=1;jy++}if(jm<1){jm=12;jy--}jdpState.jy=jy;jdpState.jm=jm;renderJDP();return}
+  if(yy){jdpState.jy+=+yy.dataset.jy;renderJDP();return}
+  if(day){setJDate(jdpState.id,dISO(toG(jdpState.jy,jdpState.jm,+day.dataset.jd)));closeJDP();return}
+  if(t.closest('[data-jtoday]')){setJDate(jdpState.id,todayISO());closeJDP();return}
+  if(t.closest('[data-jclear]')){setJDate(jdpState.id,'');closeJDP();return}
+  if(t.closest('[data-jclose]')){closeJDP();return}
+});
+document.addEventListener('mousedown',e=>{
+  if(!$('#jdp').classList.contains('on'))return;
+  if(e.target.closest('#jdp')||e.target.closest('.datefield'))return;
+  closeJDP();
+});
+window.addEventListener('resize',()=>closeJDP());
 /* ================= navigation ================= */
 const TITLES={dashboard:'داشبورد آژانس',properties:'فایل‌های ملکی',ads:'آگهی‌ها',customers:'مشتریان و سرنخ‌ها',matching:'تطبیق هوشمند',pipeline:'کاریز معاملات',visits:'بازدید و پیگیری',contracts:'قراردادها و کمیسیون',settings:'تیم و تنظیمات'};
-function showPage(p){current=p;$$('.pg').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));$$('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===p));$('#tb-title').textContent=TITLES[p];history.replaceState(null,'','#'+p);closeSheets();renderPage(p);window.scrollTo({top:0})}
+function showPage(p){current=p;$$('.pg').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));$$('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===p));$('#tb-title').textContent=TITLES[p];history.replaceState(null,'','#'+p);closeSheets();closeJDP();renderPage(p);window.scrollTo({top:0})}
 function badges(){
   $('#nb-properties').textContent=fmt(db.properties.length);
   $('#nb-ads').textContent=fmt(db.properties.filter(isAd).length);
@@ -1297,6 +1496,7 @@ function badges(){
   $('#nb-pipeline').textContent=fmt(db.deals.filter(d=>d.stage!=='settled').length);
   $('#nb-visits').textContent=fmt(db.visits.filter(v=>v.date===todayISO()&&v.status==='scheduled').length);
   $('#agency-chip').textContent=db.settings.agency.name||'—';
+  $('#today-chip').textContent='📅 '+faDateFull(Date.now());
 }
 function renderPage(p){({dashboard:renderDash,properties:renderProps,ads:renderAds,customers:renderCusts,matching:renderMatch,pipeline:renderKanban,visits:renderVisits,contracts:renderConts,settings:renderSettings})[p]()}
 function renderAll(){badges();renderPage(current)}
@@ -1310,8 +1510,8 @@ function renderDash(){
   const vt=db.visits.filter(v=>v.date===todayISO()&&v.status==='scheduled').length;
   const col=db.contracts.filter(k=>k.collected).reduce((s,k)=>s+(+k.commission||0),0);
   const pen=db.contracts.filter(k=>!k.collected).reduce((s,k)=>s+(+k.commission||0),0);
-  const K=[['فایل‌های فعال',act,'در دست فروش / اجاره','var(--gold2)'],['آگهی‌های فعال',ads.length,'در بخش آگهی‌ها','var(--gold)'],['مشتریان در پیگیری',follow,'جدید + پیگیری + داغ','var(--cyan)'],['بازدیدهای امروز',vt,'برنامه‌ریزی‌شده','var(--teal)'],['کمیسیون وصول‌شده',col,'تومان','var(--green)',1],['کمیسیون در انتظار',pen,'تومان','var(--orange)',1]];
-  $('#kpis').innerHTML=K.map((k,i)=>`<div class="kpi" style="--kc:${k[3]}"><div class="l">${k[0]}</div><div class="v" id="kpi-${i}">۰</div><div class="s">${k[2]}</div></div>`).join('');
+  const K=[['فایل‌های فعال',act,'در دست فروش / اجاره','var(--gold2)'],['آگهی‌های فعال',ads.length,'در بخش آگهی‌ها','var(--gold)'],['مشتریان در پیگیری',follow,'جدید + پیگیری + داغ','var(--cyan)'],['بازدیدهای امروز',vt,faDate(Date.now()),'var(--teal)'],['کمیسیون وصول‌شده',col,'تومان','var(--green)',1],['کمیسیون در انتظار',pen,'تومان','var(--orange)',1]];
+  $('#kpis').innerHTML=K.map((k,i)=>`<div class="kpi" style="--kc:${k[3]}"><div class="l">${k[0]}</div><div class="v" id="kpi-${i}">۰</div><div class="s">${esc(k[2])}</div></div>`).join('');
   K.forEach((k,i)=>{const el=$('#kpi-'+i);if(k[4]){const t0=performance.now();const step=t=>{const p=clamp((t-t0)/700,0,1);el.textContent=short(Math.round(k[1]*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}else countUp(el,k[1])});
   const mx=Math.max(1,...STAGES.map(s=>db.deals.filter(d=>d.stage===s.id).length));
   $('#ch-funnel').innerHTML=STAGES.map(s=>{const n=db.deals.filter(d=>d.stage===s.id).length;return `<div class="fr"><span class="fl">${s.t}</span><div class="fb" style="width:${Math.max(9,n/mx*100)}%;background:linear-gradient(90deg,${s.c},${s.c}cc)">${fmt(n)}</div></div>`}).join('');
@@ -1319,11 +1519,11 @@ function renderDash(){
   const tot=tc.reduce((s,x)=>s+x.n,0)||1;let off=0;const C=2*Math.PI*54;
   $('#ch-donut').innerHTML=`<svg width="150" height="150" viewBox="0 0 140 140"><circle cx="70" cy="70" r="54" fill="none" stroke="rgba(43,35,20,.1)" stroke-width="16"/>${tc.map(x=>{const len=x.n/tot*C;const s=`<circle cx="70" cy="70" r="54" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return s}).join('')}<text x="70" y="66" text-anchor="middle" fill="#2b2314" font-size="22" font-weight="900" font-family="Vazirmatn">${fmt(tot)}</text><text x="70" y="86" text-anchor="middle" fill="#6f6450" font-size="10" font-family="Vazirmatn">فایل</text></svg>`;
   $('#ch-donut-lg').innerHTML=tc.map(x=>`<span><i style="background:${x.c}"></i>${TYPES[x.t]} — ${fmt(x.n)}</span>`).join('');
-  const months=[];const now=new Date();
-  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,15);const jp=jParts(d);months.push({jy:jp.jy,jm:jp.jm,label:JM[jp.jm-1],col:0,pen:0})}
-  db.contracts.forEach(k=>{const jp=jParts(k.date||k.createdAt);const m=months.find(x=>x.jy===jp.jy&&x.jm===jp.jm);if(m){if(k.collected)m.col+=+k.commission||0;else m.pen+=+k.commission||0}});
+  const nj=toJ(Date.now()),months=[];
+  for(let i=5;i>=0;i--){let jy=nj.jy,jm=nj.jm-i;while(jm<=0){jm+=12;jy--}months.push({jy,jm,label:JM[jm-1],col:0,pen:0})}
+  db.contracts.forEach(k=>{const j=toJ(k.date||k.createdAt);const m=months.find(x=>x.jy===j.jy&&x.jm===j.jm);if(m){if(k.collected)m.col+=+k.commission||0;else m.pen+=+k.commission||0}});
   const mmax=Math.max(1,...months.map(m=>m.col+m.pen));
-  $('#ch-bars').innerHTML=months.map(m=>`<div class="bc" title="${m.label}: وصول ${money(m.col)} / انتظار ${money(m.pen)}"><div class="stack" style="height:${Math.max(3,(m.col+m.pen)/mmax*100)}%"><div class="s1" style="flex:${m.col||0.0001}"></div><div class="s2" style="flex:${m.pen||0.0001}"></div></div><span class="bl">${m.label}</span></div>`).join('');
+  $('#ch-bars').innerHTML=months.map(m=>`<div class="bc" title="${m.label} ${fmt(m.jy)}: وصول ${money(m.col)} / انتظار ${money(m.pen)}"><div class="stack" style="height:${Math.max(3,(m.col+m.pen)/mmax*100)}%"><div class="s1" style="flex:${m.col||0.0001}"></div><div class="s2" style="flex:${m.pen||0.0001}"></div></div><span class="bl">${m.label}</span></div>`).join('');
   const adL=[...ads].sort((a,b)=>(b.ad.updatedAt||0)-(a.ad.updatedAt||0)).slice(0,6);
   $('#dash-ads').innerHTML=adL.length?adL.map(p=>{const ph=p.photos[p.coverIdx]||p.photos[0];
     return `<div class="ai">${ph?`<img src="${ph.data}" alt="">`:'<span class="av">🏠</span>'}<div style="flex:1"><b>${esc(adTitle(p))}</b><div class="xs dim">${esc(p.code)} · ${esc(p.neighborhood)} · ${DEED[p.deedType].t}${ORIENT[p.orientation]?' · '+ORIENT[p.orientation].t:''}${hasComm(p)?' · تجاری '+fmt(p.commercial.area)+' م²':''}${hasPermit(p)?' · پروانه '+fmt(p.permit.roofs)+' سقف':''}</div></div><span class="xs gold">${priceLine(p)}</span><button class="btn sm" data-act="prop-export" data-id="${p.id}">📤 خروجی</button><button class="btn sm gh" data-act="prop-open" data-id="${p.id}">مشاهده</button></div>`}).join(''):'<div class="empty">هنوز آگهی‌ای نداری — در فرم فایل، تیک «آگهی» را بزن یا روی کارت فایل دکمهٔ 📣 را بزن.</div>';
@@ -1693,27 +1893,42 @@ function initKanban(){
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();openDealForm(id)}
   });
 }
-/* ================= visits & tasks ================= */
+/* ================= visits & tasks (Shamsi calendar) ================= */
 function visitRow(v){
-  const p=prop(v.propertyId),c=cust(v.customerId);
+  const p=prop(v.propertyId),c=cust(v.customerId),j=toJ(v.date);
   const st=v.status==='done'?'<span class="chip c-green">انجام شد</span>':v.status==='canceled'?'<span class="chip c-muted">لغو شد</span>':'<span class="chip c-cyan">برنامه‌ریزی‌شده</span>';
-  return `<div class="vitem ${v.status}"><span class="vt">${faDate(v.date)}<br>${esc(v.time)}</span><div style="flex:1;min-width:160px"><b>${esc(p?p.title:'—')}</b><div class="xs dim">👤 ${esc(c?c.name:'—')} · 🧑‍💼 ${esc(agent(v.agentId)?.name||'—')}${v.note?' · '+esc(v.note):''}</div></div>${st}${v.status==='scheduled'?`<button class="btn sm" data-act="visit-done" data-id="${v.id}">✓ انجام شد</button><button class="btn gh sm" data-act="visit-cancel" data-id="${v.id}">لغو</button>`:''}<button class="btn dn sm" data-act="visit-del" data-id="${v.id}">🗑</button></div>`;
+  return `<div class="vitem ${v.status}"><span class="vt">${WDL[jWeekIdx(v.date)]}<br>${fmt(j.jd)} ${JM[j.jm-1]}<br>${esc(v.time)}</span><div style="flex:1;min-width:160px"><b>${esc(p?p.title:'—')}</b><div class="xs dim">👤 ${esc(c?c.name:'—')} · 🧑‍💼 ${esc(agent(v.agentId)?.name||'—')}${v.note?' · '+esc(v.note):''}</div></div>${st}${v.status==='scheduled'?`<button class="btn sm" data-act="visit-done" data-id="${v.id}">✓ انجام شد</button><button class="btn gh sm" data-act="visit-cancel" data-id="${v.id}">لغو</button>`:''}<button class="btn dn sm" data-act="visit-del" data-id="${v.id}">🗑</button></div>`;
 }
 function renderVisits(){
-  const a=cal.anchor,jp=jParts(a),len=monthLen(a),start=(a.getDay()+1)%7;
-  $('#cal-title').textContent=JM[jp.jm-1]+' '+fmt(jp.jy);
-  const vmap={};db.visits.forEach(v=>{if(v.status==='scheduled')vmap[v.date]=(vmap[v.date]||0)+1});
-  let h=WD.map(w=>`<span class="wd">${w}</span>`).join('');
-  for(let i=0;i<start;i++)h+='<span></span>';
-  for(let d=1;d<=len;d++){const dt=new Date(a);dt.setDate(d);const iso=dISO(dt),n=vmap[iso]||0;
-    h+=`<span class="cal-d${iso===todayISO()?' today':''}${iso===cal.sel?' sel':''}" data-act="cal-day" data-iso="${iso}">${fmt(d)}${n?`<span class="vd">${'<i></i>'.repeat(Math.min(n,3))}</span>`:''}</span>`}
+  const anchor=cal.anchor,aj=toJ(anchor),jy=aj.jy,jm=aj.jm;
+  const first=toG(jy,jm,1),len=jMonthLen(jy,jm),start=jWeekIdx(first);
+  const last=toG(jy,jm,len);
+  $('#cal-title').textContent=faMonthTitle(jy,jm);
+  $('#cal-sub').textContent='از '+faDate(dISO(first))+' تا '+faDate(dISO(last))+' · '+fmt(len)+' روز'+(jm===12?(jIsLeap(jy)?' · سال کبیسه':''):'');
+  const vmap={},allMap={};
+  db.visits.forEach(v=>{allMap[v.date]=(allMap[v.date]||0)+1;if(v.status==='scheduled')vmap[v.date]=(vmap[v.date]||0)+1});
+  const monthCount=db.visits.filter(v=>{const j=toJ(v.date);return j.jy===jy&&j.jm===jm}).length;
+  $('#cal-count').textContent=fmt(monthCount)+' بازدید در این ماه';
+  const tj=toJ(Date.now());
+  let h=WD.map((w,i)=>`<span class="wd${i===6?' we':''}">${w}</span>`).join('');
+  for(let i=0;i<start;i++)h+='<span class="cal-d blank"></span>';
+  for(let d=1;d<=len;d++){
+    const dt=toG(jy,jm,d),iso=dISO(dt),we=jWeekIdx(dt)===6,n=vmap[iso]||0,tot=allMap[iso]||0;
+    const isT=tj.jy===jy&&tj.jm===jm&&tj.jd===d,isS=cal.sel===iso;
+    h+=`<span class="cal-d${we?' we':''}${isT?' today':''}${isS?' sel':''}" data-act="cal-day" data-iso="${iso}" title="${faDateFull(iso)}${tot?' · '+fmt(tot)+' بازدید':''}">${fmt(d)}${tot?`<span class="cnt">${fmt(tot)}</span>`:''}${n?`<span class="vd">${'<i></i>'.repeat(Math.min(n,3))}</span>`:''}</span>`;
+  }
   $('#cal-grid').innerHTML=h;
   $('#t-cust').innerHTML=custOpts('');
   if(!$('#t-due').value)$('#t-due').value=todayISO();
-  if(cal.sel){$('#cal-day-title').textContent='بازدیدهای '+faDate(cal.sel);
-    const L=db.visits.filter(v=>v.date===cal.sel);
+  syncJDate('t-due');
+  if(cal.sel){
+    $('#cal-day-title').textContent='بازدیدهای '+faDateFull(cal.sel);
+    const L=db.visits.filter(v=>v.date===cal.sel).sort((a,b)=>a.time<b.time?-1:1);
     $('#cal-day-list').innerHTML=(L.length?L.map(visitRow).join(''):'<div class="empty">بازدیدی برای این روز نیست.</div>')+`<button class="btn sm pr mt" data-act="new" data-new="visit" data-date="${cal.sel}">+ بازدید در این روز</button>`;
-  }else{$('#cal-day-title').textContent='همه بازدیدهای پیش‌رو';$('#cal-day-list').innerHTML=''}
+  }else{
+    $('#cal-day-title').textContent='همه بازدیدهای پیش‌رو';
+    $('#cal-day-list').innerHTML='<div class="empty">روی یک روز تقویم بزن تا بازدیدهای همان روز را ببینی.</div>';
+  }
   const up=db.visits.filter(v=>cal.sel?v.date===cal.sel:(v.date>=todayISO()||v.status==='scheduled')).sort((x,y)=>(x.date+x.time)<(y.date+y.time)?-1:1);
   $('#v-list').innerHTML=up.length?up.map(visitRow).join(''):'<div class="empty">بازدیدی ثبت نشده.</div>';
   $$('#task-filters .ck').forEach(b=>b.classList.toggle('on',b.dataset.tf===taskFilter));
@@ -1721,7 +1936,7 @@ function renderVisits(){
   if(taskFilter==='open')T=T.filter(t=>!t.done);else if(taskFilter==='today')T=T.filter(t=>!t.done&&t.due===td);
   else if(taskFilter==='late')T=T.filter(t=>!t.done&&t.due<td);else if(taskFilter==='done')T=T.filter(t=>t.done);
   T.sort((x,y)=>x.due<y.due?-1:1);
-  $('#t-list').innerHTML=T.length?T.map(t=>`<div class="ti ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-act="task-toggle" data-id="${t.id}"><div style="flex:1"><span>${esc(t.title)}</span><div class="xs ${!t.done&&t.due<td?'rose':'dim'}">${faDate(t.due)}${t.customerId?' · '+esc(cust(t.customerId)?.name||''):''}</div></div><span class="chip c-${PRIO[t.priority].c}">${PRIO[t.priority].t}</span><button class="btn dn sm" data-act="task-del" data-id="${t.id}">✕</button></div>`).join(''):'<div class="empty">موردی نیست.</div>';
+  $('#t-list').innerHTML=T.length?T.map(t=>`<div class="ti ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-act="task-toggle" data-id="${t.id}"><div style="flex:1"><span>${esc(t.title)}</span><div class="xs ${!t.done&&t.due<td?'rose':'dim'}">${faDateFull(t.due)}${t.customerId?' · '+esc(cust(t.customerId)?.name||''):''}</div></div><span class="chip c-${PRIO[t.priority].c}">${PRIO[t.priority].t}</span><button class="btn dn sm" data-act="task-del" data-id="${t.id}">✕</button></div>`).join(''):'<div class="empty">موردی نیست.</div>';
 }
 /* ================= contracts ================= */
 function renderConts(){
@@ -1739,12 +1954,14 @@ function renderSettings(){
   $('#ag-list').innerHTML=db.agents.map(a=>`<span class="tag">🧑‍💼 ${esc(a.name)}<i data-act="agent-del" data-id="${a.id}">✕</i></span>`).join('')||'<span class="xs dim">—</span>';
   $('#ow-list').innerHTML=db.owners.map(o=>`<span class="tag">🔑 ${esc(o.name)}<i data-act="owner-del" data-id="${o.id}">✕</i></span>`).join('')||'<span class="xs dim">—</span>';
   $('#hd-list').innerHTML=db.neighborhoods.map(h=>`<span class="tag">📍 ${esc(h)}<i data-act="hood-del" data-id="${esc(h)}">✕</i></span>`).join('');
-  $('#last-save').textContent='آخرین ذخیره: '+faDate(db.meta.updatedAt)+' · '+new Date(db.meta.updatedAt).toLocaleTimeString('fa-IR')+(db.meta.lastExport?' · آخرین پشتیبان: '+faDate(db.meta.lastExport):' · هنوز خروجی پشتیبان نگرفته‌ای');
+  $('#last-save').textContent='آخرین ذخیره: '+faDateFull(db.meta.updatedAt)+' · '+new Date(db.meta.updatedAt).toLocaleTimeString('fa-IR')+(db.meta.lastExport?' · آخرین پشتیبان: '+faDate(db.meta.lastExport):' · هنوز خروجی پشتیبان نگرفته‌ای');
   $('#ds-where').textContent=fmt(db.properties.length)+' فایل · '+fmt(db.properties.filter(isAd).length)+' آگهی · '+fmt(db.customers.length)+' مشتری';
+  const j=toJ(Date.now()),g=new Date();
+  $('#date-info').innerHTML='امروز: <b>'+faDateFull(Date.now())+'</b><br>شمسی عددی: <b>'+faDateNum(Date.now())+'</b> · میلادی: <b>'+g.getFullYear()+'-'+pad2(g.getMonth()+1)+'-'+pad2(g.getDate())+'</b><br>سال '+fmt(j.jy)+(jIsLeap(j.jy)?' کبیسه است':' کبیسه نیست')+' · ماه '+JM[j.jm-1]+' '+fmt(jMonthLen(j.jy,j.jm))+' روز دارد.';
   $('#ds-slots').innerHTML=DATA_SLOTS.length?DATA_SLOTS.map((s2,i)=>`<div class="slot-row"><b>${esc(s2.label)}</b><span class="chip c-muted">${fmt(richness(s2.doc))} رکورد</span><span class="xs dim">${faDate(s2.t)}${s2.doc.meta?.lite?' · بدون عکس':''}</span><div class="sp"></div><button class="btn sm" data-act="data-restore" data-i="${i}">بازگردانی این نسخه</button></div>`).join(''):'<div class="empty">نسخهٔ دیگری در این مرورگر پیدا نشد.</div>';
 }
 async function refreshSlots(){DATA_SLOTS=await collectSlots();if(current==='settings')renderSettings()}
-/* ================= modals (stacked z-index) ================= */
+/* ================= modals ================= */
 function zModals(){
   modalStack.forEach((mid,i)=>{
     const el=$('#'+mid);if(!el)return;
@@ -1757,16 +1974,14 @@ function openM(id){
   const m=$('#'+id);if(!m)return;
   const i=modalStack.indexOf(id);if(i>-1)modalStack.splice(i,1);
   modalStack.push(id);m.classList.add('on');
-  document.body.style.overflow='hidden';zModals();
-  const card=m.querySelector('.mc');if(card)card.scrollTop=0;
-  m.scrollTop=0;
+  document.body.style.overflow='hidden';zModals();m.scrollTop=0;
 }
 function closeM(id){
   id=id||modalStack[modalStack.length-1];if(!id)return;
   const m=$('#'+id);
   if(m){m.classList.remove('on','under','top');m.style.zIndex=''}
   const i=modalStack.lastIndexOf(id);if(i>-1)modalStack.splice(i,1);
-  zModals();
+  zModals();closeJDP();
   if(!modalStack.length)document.body.style.overflow='';
 }
 function closeAllM(){[...modalStack].forEach(closeM);$('#lightbox').classList.remove('on')}
@@ -1904,7 +2119,7 @@ function buildDetail(){
   let payTxt=PAY[pay.method].i+' '+PAY[pay.method].t;
   if(pay.method==='install'&&pay.count)payTxt+=` — پیش‌پرداخت ${short(pay.down||0)} ت، ${fmt(pay.count)} قسط ≈ ${short(Math.max(0,Math.round(((p.price||0)-(pay.down||0))/pay.count)))} ت`;
   if(pay.method==='barter'&&pay.note)payTxt+=' — '+pay.note;
-  const specs=[['کد فایل',p.code],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['مساحت زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب / اتاق',fmt(p.bedrooms||0)],['طبقه',p.floor!==''?fmt(p.floor):'—'],['سال ساخت',p.year?fmt(p.year):'—'],['وضعیت سند',DEED[p.deedType].t],['جهت ملک',ORIENT[p.orientation]?ORIENT[p.orientation].t:'نامشخص']];
+  const specs=[['کد فایل',p.code],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['مساحت زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب / اتاق',fmt(p.bedrooms||0)],['طبقه',p.floor!==''?fmt(p.floor):'—'],['سال ساخت',p.year?fmt(p.year):'—'],['وضعیت سند',DEED[p.deedType].t],['جهت ملک',ORIENT[p.orientation]?ORIENT[p.orientation].t:'نامشخص'],['تاریخ ثبت',faDate(p.createdAt)],['آخرین تغییر',faDate(p.updatedAt)]];
   const floorsTbl=p.floors.length?`<table class="ftbl"><thead><tr><th>طبقه</th><th>متراژ</th><th>خواب / اتاق</th></tr></thead><tbody>${p.floors.map(f=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.area)} م²</td><td>${fmt(f.rooms||0)}</td></tr>`).join('')}<tr class="tot"><td>مجموع</td><td>${fmt(b)} م²</td><td>${fmt(p.floors.reduce((s,f)=>s+(+f.rooms||0),0))}</td></tr></tbody></table>`:'';
   const legal=`<div class="sec"><h4>📜 سند، جهت، تجاری و پروانه</h4>
     <div class="row mb">${deedChip(p)}${orientChip(p)}${commChip(p)||'<span class="chip c-muted">🏪 تجاری ندارد</span>'}${permitChip(p)||'<span class="chip c-muted">🏗 پروانه ندارد</span>'}</div>
@@ -1983,13 +2198,13 @@ function buildCD(){
   $('#cdetail-body').innerHTML=`<div class="cd-head"><span class="av">${esc(c.name[0]||'؟')}</span><div style="flex:1"><b style="font-size:17px">${esc(c.name)}</b><div class="row xs"><span class="chip c-muted">${ROLES[c.role]}</span><span class="chip c-${st.c}">${st.t}</span><span class="dim">${esc(c.code)} · ${esc(c.source||'—')} · ${esc(agent(c.agentId)?.name||'—')}</span></div></div>
     <div class="row"><a class="btn sm" href="tel:${esc(c.phone)}">📞 تماس</a><a class="btn sm" href="sms:${esc(c.phone)}">💬 پیامک</a><a class="btn sm" href="${waLink(c.phone)}" target="_blank" rel="noopener">🟢 واتساپ</a></div></div>
   <div class="g2 mt"><div>
-    <div class="sec"><h4>🎯 درخواست</h4><p class="sm">${esc(rq)}</p><p class="sm gold mt">💰 ${budgetText(c)}</p></div>
+    <div class="sec"><h4>🎯 درخواست</h4><p class="sm">${esc(rq)}</p><p class="sm gold mt">💰 ${budgetText(c)}</p><p class="xs dim mt">ثبت: ${faDate(c.createdAt)} · آخرین تماس: ${ago(c.lastContact)}</p></div>
     <div class="sec"><h4>🏠 فایل‌های منطبق</h4>${matches.length?matches.map(x=>matchItem(x.p,c,x.m,'cust')).join(''):'<div class="empty">فایل منطبقی نیست.</div>'}</div>
     <div class="sec"><h4>🤝 معاملات</h4>${deals.length?deals.map(d=>`<div class="match-item" data-act="deal-open" data-id="${d.id}"><div style="flex:1"><b>${esc(prop(d.propertyId)?.title||'—')}</b><div class="xs dim">${STAGES.find(s=>s.id===d.stage)?.t} · ${short(d.value||0)} ت</div></div></div>`).join(''):'<div class="empty">—</div>'}</div>
   </div><div>
     <div class="sec"><h4>📞 ثبت پیگیری</h4><div class="seg mb" id="fu-seg">${Object.entries(FU).map(([v,t])=>`<label><input type="radio" name="fu-t" value="${v}" ${v===fuType?'checked':''}><span>${t}</span></label>`).join('')}</div>
       <textarea class="inp" id="fu-text" rows="2" placeholder="شرح پیگیری..."></textarea><button class="btn pr sm mt" data-act="fu-add">ثبت</button>
-      <div class="mt">${(c.followups||[]).slice(0,8).map(f=>`<div class="fu-item"><span class="av">${({call:'📞',sms:'💬',meeting:'🤝',note:'📝'})[f.type]||'•'}</span><div style="flex:1"><span>${esc(f.txt)}</span><div class="xs dim">${FU[f.type]} · ${ago(f.t)}</div></div></div>`).join('')||'<span class="xs dim">—</span>'}</div></div>
+      <div class="mt">${(c.followups||[]).slice(0,8).map(f=>`<div class="fu-item"><span class="av">${({call:'📞',sms:'💬',meeting:'🤝',note:'📝'})[f.type]||'•'}</span><div style="flex:1"><span>${esc(f.txt)}</span><div class="xs dim">${FU[f.type]} · ${faDate(f.t)} · ${ago(f.t)}</div></div></div>`).join('')||'<span class="xs dim">—</span>'}</div></div>
     <div class="sec"><h4>📝 یادداشت</h4><textarea class="inp" id="cu-note-live" rows="3">${esc(c.note||'')}</textarea><span class="xs dim">با خروج از کادر ذخیره می‌شود.</span></div>
     <div class="actbar"><button class="btn sm" data-act="cust-edit" data-id="${c.id}">✏️ ویرایش</button><button class="btn sm" data-act="cust-deal" data-id="${c.id}">🤝 معامله</button><button class="btn sm" data-act="cust-visit" data-id="${c.id}">📅 بازدید</button><button class="btn dn sm" data-act="cust-del" data-id="${c.id}">حذف</button></div>
   </div></div>`;
@@ -2047,12 +2262,20 @@ function saveDealForm(e){
   else{db.deals.unshift(Object.assign({id:uid(),code:nextCode('D',db.deals),createdAt:Date.now(),order:0},data));logEv('معامله جدید ثبت شد','🤝');toast('معامله وارد کاریز شد','green')}
   closeM('m-deal');commit();
 }
-function openVisitForm(pre){$('#vs-prop').innerHTML=propOpts(pre?.p||'');$('#vs-cust').innerHTML=custOpts(pre?.c||'');$('#vs-agent').innerHTML=agentOpts('');$('#vs-date').value=pre?.date||todayISO();$('#vs-time').value='10:00';$('#vs-note').value='';openM('m-visit')}
+function openVisitForm(pre){
+  $('#vs-prop').innerHTML=propOpts(pre?.p||'');$('#vs-cust').innerHTML=custOpts(pre?.c||'');$('#vs-agent').innerHTML=agentOpts('');
+  $('#vs-date').value=pre?.date||todayISO();syncJDate('vs-date');
+  $('#vs-time').value='10:00';$('#vs-note').value='';
+  openM('m-visit');
+}
 function saveVisitForm(e){
   e.preventDefault();
   if(!$('#vs-prop').value||!$('#vs-cust').value)return toast('فایل و مشتری را انتخاب کن','rose');
-  db.visits.unshift({id:uid(),propertyId:$('#vs-prop').value,customerId:$('#vs-cust').value,agentId:$('#vs-agent').value,date:$('#vs-date').value,time:$('#vs-time').value,note:$('#vs-note').value.trim(),status:'scheduled',createdAt:Date.now()});
-  logEv('بازدید جدید ثبت شد','📅');closeM('m-visit');toast('بازدید ثبت شد','green');commit();
+  const date=$('#vs-date').value||todayISO();
+  db.visits.unshift({id:uid(),propertyId:$('#vs-prop').value,customerId:$('#vs-cust').value,agentId:$('#vs-agent').value,date,time:$('#vs-time').value||'10:00',note:$('#vs-note').value.trim(),status:'scheduled',createdAt:Date.now()});
+  logEv('بازدید '+faDate(date)+' ثبت شد','📅');
+  cal.sel=date;cal.anchor=firstOfMonth(date);
+  closeM('m-visit');toast('بازدید '+faDate(date)+' ثبت شد','green');commit();
 }
 function ctSync(){const r=$('#ct-type').value==='rent';$$('.ct-rent').forEach(x=>x.classList.toggle('hide',!r))}
 function openContForm(id){
@@ -2060,7 +2283,7 @@ function openContForm(id){
   $('#mk-title').textContent=k?'ویرایش قرارداد '+k.code:'قرارداد جدید';
   $('#ct-deal').innerHTML=opts(db.deals.map(d=>({v:d.id,t:d.code+' · '+(prop(d.propertyId)?.title||'')})),k?k.dealId:'','— بدون معامله —');
   $('#ct-prop').innerHTML=propOpts(k?k.propertyId:'');$('#ct-cust').innerHTML=custOpts(k?k.customerId:'');
-  $('#ct-type').value=k?k.type:'sale';$('#ct-date').value=k?k.date:todayISO();
+  $('#ct-type').value=k?k.type:'sale';$('#ct-date').value=k?k.date:todayISO();syncJDate('ct-date');
   $('#ct-track').value=k?k.tracking||'':'';$('#ct-collected').checked=k?!!k.collected:false;
   ps('ct-amount',k?k.amount:0);ps('ct-mortgage',k?k.mortgage:0);ps('ct-rent',k?k.rent:0);ps('ct-comm',k?k.commission:0);
   ctSync();openM('m-contract');
@@ -2118,6 +2341,7 @@ function listingText(p,o){
   if(p.features.length)L.push('✨ '+p.features.join('، '));
   if(o.desc&&(p.ad?.note||p.desc))L.push('📝 '+(p.ad?.note||p.desc));
   if(o.contact){if(ag)L.push('📞 '+ag.name+': '+ag.phone);L.push('🏢 '+s.agency.name+(s.agency.phone?' — '+s.agency.phone:''))}
+  L.push('📅 تاریخ: '+faDate(Date.now()));
   L.push('🔖 کد: '+p.code);
   return L.join(NL);
 }
@@ -2189,7 +2413,7 @@ async function drawPNG(p,o){
   if(o.contact){x.fillStyle=pal.footerInk;x.font='800 29px Vazirmatn,Tahoma';x.fillText(ag?('🧑‍💼 '+ag.name):db.settings.agency.name,W-M,H-112);
     x.fillStyle=pal.b1;x.font='900 36px Vazirmatn,Tahoma';x.fillText(ag&&ag.phone?ag.phone:(db.settings.agency.phone||''),W-M,H-62);
     x.fillStyle='rgba(246,241,230,.7)';x.font='500 20px Vazirmatn,Tahoma';x.fillText(fitText(x,db.settings.agency.address||'',W/2),W-M,H-26)}
-  x.textAlign='left';x.fillStyle='rgba(246,241,230,.55)';x.font='600 20px Vazirmatn,Tahoma';x.fillText('melkyar · '+p.code,M,H-26);x.textAlign='right';
+  x.textAlign='left';x.fillStyle='rgba(246,241,230,.55)';x.font='600 20px Vazirmatn,Tahoma';x.fillText('melkyar · '+p.code+' · '+faDateNum(Date.now()),M,H-26);x.textAlign='right';
   return c;
 }
 async function doPNG(p,o){toast('در حال ساخت PNG…','teal');const c=await drawPNG(p,o);const a=document.createElement('a');a.download='melkyar-'+p.code+'-'+o.format+'.png';a.href=c.toDataURL('image/png');a.click();toast('کارت PNG دانلود شد ✅','green')}
@@ -2225,7 +2449,7 @@ function sheetHTML(p,o,mode){
   '.contact{background:'+pal.footerBg+';color:'+pal.footerInk+';padding:20px 26px;display:flex;flex-direction:column;gap:4px;font-size:13px}'+
   '.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cbtns a{background:linear-gradient(135deg,'+pal.b1+','+pal.b2+');color:'+pal.bi+';border-radius:12px;padding:9px 18px;font-weight:800;text-decoration:none;font-size:13px}.cbtns a.off{background:transparent;border:1px solid rgba(255,255,255,.35);color:'+pal.footerInk+'}'+
   '.block{page-break-inside:avoid}@media print{@page{size:'+(o.paper||'A4')+';margin:9mm}body{background:#fff;padding:0}.sheet{border:none;border-radius:0}.gal img{height:88px}}'+
-  '</style></head><body><div class="sheet"><div class="hd block"><div><b>'+esc(s.agency.name)+'</b><small>مشاور املاک · '+faDate(Date.now())+'</small></div><div class="code">'+esc(p.code)+'<br>'+esc(s.agency.phone||'')+'</div></div>'+
+  '</style></head><body><div class="sheet"><div class="hd block"><div><b>'+esc(s.agency.name)+'</b><small>مشاور املاک · '+faDateFull(Date.now())+'</small></div><div class="code">'+esc(p.code)+'<br>'+esc(s.agency.phone||'')+'</div></div>'+
   (cover?'<div class="cvw block"><img class="cv" src="'+cover.data+'">'+(o.watermark?'<div class="wm"></div>':'')+'<span class="cv-tag">'+DEALS[p.dealType].t+(ORIENT[p.orientation]?' · '+ORIENT[p.orientation].t:'')+'</span></div>':'')+
   '<div class="bd"><h1>'+esc(adTitle(p))+'</h1><div class="sub">📍 '+esc(p.neighborhood)+(p.address?' · '+esc(p.address):'')+'</div>'+
   '<div class="grid block">'+specs.map(t=>'<div class="si"><small>'+esc(t[0])+'</small><b>'+esc(String(t[1]))+'</b></div>').join('')+'</div>'+
@@ -2369,8 +2593,11 @@ document.addEventListener('click',e=>{
     case 'visit-done':{const v=db.visits.find(x=>x.id===id);if(v){v.status='done';const c=cust(v.customerId);if(c)c.lastContact=Date.now();commit();toast('انجام شد ✅','green')}break}
     case 'visit-cancel':{const v=db.visits.find(x=>x.id===id);if(v){v.status='canceled';commit();toast('لغو شد','orange')}break}
     case 'visit-del':snapshot();db.visits=db.visits.filter(x=>x.id!==id);commit();toastUndo('بازدید حذف شد');break;
-    case 'cal-prev':{const d=new Date(cal.anchor);d.setDate(d.getDate()-1);cal.anchor=firstOfMonth(d);renderVisits();break}
-    case 'cal-next':{const d=new Date(cal.anchor);d.setDate(d.getDate()+monthLen(cal.anchor));cal.anchor=d;renderVisits();break}
+    case 'cal-prev':{const j=toJ(cal.anchor);let jy=j.jy,jm=j.jm-1;if(jm<1){jm=12;jy--}cal.anchor=toG(jy,jm,1);renderVisits();break}
+    case 'cal-next':{const j=toJ(cal.anchor);let jy=j.jy,jm=j.jm+1;if(jm>12){jm=1;jy++}cal.anchor=toG(jy,jm,1);renderVisits();break}
+    case 'cal-year-prev':{const j=toJ(cal.anchor);cal.anchor=toG(j.jy-1,j.jm,1);renderVisits();break}
+    case 'cal-year-next':{const j=toJ(cal.anchor);cal.anchor=toG(j.jy+1,j.jm,1);renderVisits();break}
+    case 'cal-today':cal.anchor=firstOfMonth(Date.now());cal.sel=todayISO();renderVisits();toast('امروز: '+faDateFull(Date.now()),'gold');break;
     case 'cal-day':cal.sel=cal.sel===t.dataset.iso?null:t.dataset.iso;renderVisits();break;
     case 'cal-all':cal.sel=null;renderVisits();break;
     case 'task-filter':taskFilter=t.dataset.tf;renderVisits();break;
@@ -2438,13 +2665,17 @@ $('#cust-form').addEventListener('submit',saveCustForm);
 $('#deal-form').addEventListener('submit',saveDealForm);
 $('#visit-form').addEventListener('submit',saveVisitForm);
 $('#contract-form').addEventListener('submit',saveContForm);
-$('#task-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#t-title').value.trim();if(!title)return;db.tasks.unshift({id:uid(),title,due:$('#t-due').value||todayISO(),priority:$('#t-prio').value,done:false,customerId:$('#t-cust').value,createdAt:Date.now()});$('#t-title').value='';commit();toast('وظیفه اضافه شد','green')});
+$('#task-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#t-title').value.trim();if(!title)return;const due=$('#t-due').value||todayISO();db.tasks.unshift({id:uid(),title,due,priority:$('#t-prio').value,done:false,customerId:$('#t-cust').value,createdAt:Date.now()});$('#t-title').value='';cal.sel=due;cal.anchor=firstOfMonth(due);commit();toast('وظیفه برای '+faDate(due)+' اضافه شد','green')});
 $('#agency-form').addEventListener('submit',e=>{e.preventDefault();db.settings.agency={name:$('#a-name').value.trim(),phone:$('#a-phone').value.trim(),address:$('#a-address').value.trim()};commit();toast('مشخصات ذخیره شد','green')});
 $('#rates-form').addEventListener('submit',e=>{e.preventDefault();db.settings.rates={salePct:+$('#r-sale').value||.5,rentPct:+$('#r-rent').value||35,convertPct:+$('#r-convert').value||3};commit();toast('نرخ‌ها ذخیره شد','green')});
 $$('.md').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m&&m.classList.contains('top'))closeM(m.id)}));
 $$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if($('#lightbox').classList.contains('on'))$('#lightbox').classList.remove('on');else if(modalStack.length)closeM();else closeSheets()}
+  if(e.key==='Escape'){
+    if($('#jdp').classList.contains('on')){closeJDP();return}
+    if($('#lightbox').classList.contains('on'))$('#lightbox').classList.remove('on');
+    else if(modalStack.length)closeM();else closeSheets();
+  }
   if($('#lightbox').classList.contains('on')){if(e.key==='ArrowLeft')$('[data-act=lb-next]').click();if(e.key==='ArrowRight')$('[data-act=lb-prev]').click()}
 });
 /* ================= init ================= */
@@ -2452,12 +2683,16 @@ document.addEventListener('keydown',e=>{
   ['pf-price','pf-mortgage','pf-rent','pf-value','pf-down'].forEach(id=>bindPrice(id,pfCalc));
   bindPrice('cu-budget-min',cuBudgetSum);bindPrice('cu-budget-max',cuBudgetSum);
   ['dl-value','dl-comm','ct-amount','ct-mortgage','ct-rent','ct-comm'].forEach(id=>bindPrice(id));
+  initJDate('t-due');initJDate('vs-date');initJDate('ct-date',{clear:true});
+  $('#t-due').value=todayISO();$('#vs-date').value=todayISO();$('#ct-date').value=todayISO();
+  syncAllJDates();
   buildAdvanced();initExportStudio();initKanban();
   DATA_SLOTS=await collectSlots();
   let best=null;
   DATA_SLOTS.forEach(s=>{const r=richness(s.doc);if(!best||r>richness(best.doc)||(r===richness(best.doc)&&(s.t||0)>(best.t||0)))best=s});
   if(best)db=migrate(JSON.parse(JSON.stringify(best.doc)));else db=seed();
   if(db.meta.codeScheme!=='typed-v1')applyTypedCodes(db);
+  cal={anchor:firstOfMonth(Date.now()),sel:todayISO()};
   save();badges();renderPage('dashboard');
   const hash=location.hash.replace('#','');if(hash&&TITLES[hash])showPage(hash);
   setTimeout(()=>$('#splash').classList.add('off'),400);
