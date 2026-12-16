@@ -1,5 +1,5 @@
 // MelkYar Service Worker
-const CACHE_NAME = 'melkyar-v3';
+const CACHE_NAME = 'melkyar-v4';
 const ASSETS = [
   './',
   './index.html',
