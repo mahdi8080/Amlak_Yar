@@ -197,20 +197,203 @@ b.num{font-weight:800}
 .tline .ti{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed rgba(122,105,72,.18);font-size:13px}
 .tline .ti.done span{text-decoration:line-through;color:var(--dim)}
 
-/* ===== kanban ===== */
-.kb{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
-.kcol{background:rgba(255,253,247,.72);border:1px solid var(--line2);border-radius:14px;padding:10px;min-height:300px;transition:.15s}
-.kcol.over{border-color:var(--gold);background:rgba(217,154,6,.1);box-shadow:inset 0 0 0 1px var(--gold)}
-.kcol h4{font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;padding:4px 6px 10px}
-.kcol h4 .n{margin-right:auto;background:var(--pn3);border-radius:14px;padding:0 8px;font-size:11px;color:var(--gold2)}
-.kcol .sum{font-size:10px;color:var(--dim);padding:0 6px 8px}
-.kcard{background:linear-gradient(160deg,#fff,var(--pn2));border:1px solid var(--line2);border-radius:12px;padding:11px;margin-bottom:8px;cursor:grab;transition:.15s;border-right:3px solid var(--kc,var(--gold))}
-.kcard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(120,90,20,.12)}
-.kcard.drag{opacity:.4;transform:rotate(2deg)}
-.kcard h5{font-size:13px;font-weight:800}
-.kcard .kv{font-size:12px;color:var(--gold2);font-weight:800;margin-top:4px}
-.kdrop{border:1px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;color:var(--dim);font-size:11px}
+/* ================= kanban ================= */
+/* کاریز با درگ‌ودراپ کامل: ماوس + لمس (نگه‌داشتن)، شبح شناور، خط جانمایی،
+   اسکرول خودکار لبه‌ها، لغو با Esc، بازگردانی، کیبورد و دکمهٔ مرحلهٔ بعد */
+let kbInit=false,kbSuppressClick=false;
+const KB={id:null,stage:null,idx:0,ghost:null,slot:null,src:null,col:null,pid:null,hold:0,raf:0,x:0,y:0,ox:0,oy:0,w:0,h:0,started:false,down:false,touch:false,sx:0,sy:0};
 
+function renderKanban(){
+  $('#kanban').innerHTML=STAGES.map(s=>{
+    const L=db.deals.filter(d=>d.stage===s.id).sort((a,b)=>(a.order||0)-(b.order||0));
+    const sum=L.reduce((x,d)=>x+(+d.value||0),0);
+    return `<div class="kcol" data-stage="${s.id}">
+      <h4><span class="dot" style="background:${s.c}"></span>${s.t}<span class="n">${fmt(L.length)}</span></h4>
+      <div class="sum">${sum?short(sum)+' تومان':'—'}</div>
+      <div class="kb-cards" data-stage="${s.id}">${L.map(d=>{
+        const p=prop(d.propertyId),c=cust(d.customerId),dl=p?DEALS[p.dealType]:null;
+        return `<div class="kcard" data-id="${d.id}" data-act="deal-open" tabindex="0" role="button" aria-label="${esc(p?p.title:'معامله')}" style="--kc:${s.c}">
+          <div class="kc-top"><span class="kc-grip" aria-hidden="true">⠿</span><h5>${esc(p?p.title:'فایل حذف‌شده')}</h5></div>
+          <div class="xs mut">${esc(c?c.name:'—')} · ${esc(agent(d.agentId)?.name||'بدون مشاور')}</div>
+          <div class="kv">${d.value?short(d.value)+' تومان':'—'}</div>
+          <div class="kc-foot">${dl?`<span class="chip c-${dl.c}">${dl.t}</span>`:''}<span class="xs dim">کمیسیون ${short(d.commission||0)} ت</span><button type="button" class="kc-adv" title="مرحلهٔ بعد" data-id="${d.id}">➜</button></div>
+        </div>`}).join('')||'<div class="kdrop">کارت را اینجا رها کن</div>'}</div>
+    </div>`}).join('');
+}
+
+function kbStyle(){
+  if($('#kb-style'))return;
+  const st=document.createElement('style');st.id='kb-style';
+  st.textContent=`
+  .kb-hint{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:11px;color:var(--mut)}
+  .kb-hint .chip{cursor:default}
+  .kb-cards{min-height:120px;display:flex;flex-direction:column;gap:8px}
+  .kcard{touch-action:none;position:relative;outline:none}
+  .kcard:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.22)}
+  .kc-top{display:flex;align-items:flex-start;gap:7px}
+  .kc-grip{color:var(--dim);font-size:15px;line-height:1;cursor:grab;flex:none;padding-top:2px;letter-spacing:-2px}
+  .kcard:hover .kc-grip{color:var(--gold2)}
+  .kc-foot{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);flex-wrap:wrap}
+  .kc-adv{margin-right:auto;background:var(--pn3);border:1px solid var(--line2);color:var(--gold2);width:26px;height:26px;border-radius:8px;font-size:13px;transition:.15s;flex:none}
+  .kc-adv:hover{background:linear-gradient(135deg,#ffd166,#e8a90c);color:#2b2314;border-color:transparent;transform:translateX(-2px)}
+  .kcard.drag-src{opacity:.32;border-style:dashed;transform:none!important;box-shadow:none!important}
+  .kb-ghost{position:fixed;z-index:140;pointer-events:none;margin:0;transform:rotate(2.5deg) scale(1.04);box-shadow:0 26px 60px rgba(60,45,10,.35);border-color:var(--gold)!important;opacity:.97;transition:none}
+  .kb-slot{border:2px dashed var(--gold);border-radius:12px;background:linear-gradient(90deg,rgba(217,154,6,.14),rgba(15,118,110,.08));animation:kbslot .9s ease-in-out infinite;flex:none}
+  @keyframes kbslot{50%{background:linear-gradient(90deg,rgba(217,154,6,.26),rgba(15,118,110,.14))}}
+  .kcol.over{border-color:var(--gold);background:rgba(217,154,6,.1);box-shadow:inset 0 0 0 1px var(--gold)}
+  .kcol.over h4 .n{background:var(--gold);color:#2b2314}
+  body.kb-dragging{user-select:none;cursor:grabbing}
+  body.kb-dragging .kcard{cursor:grabbing}
+  .kcard.kb-landed{animation:kbland .7s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes kbland{0%{transform:scale(.94);box-shadow:0 0 0 0 rgba(217,154,6,.55)}60%{transform:scale(1.02)}100%{transform:none;box-shadow:0 0 0 14px rgba(217,154,6,0)}}
+  .kcol .n{transition:.2s}
+  @media(max-width:640px){.kc-grip{font-size:18px}}`;
+  document.head.appendChild(st);
+}
+function kbHint(){
+  const b=$('#kanban');if(!b||$('#kb-hint'))return;
+  const h=document.createElement('div');h.className='kb-hint';h.id='kb-hint';
+  h.innerHTML=`<span class="chip c-gold">🖱 ماوس: بکش و رها کن</span><span class="chip c-teal">📱 لمس: ۰٫۲ ثانیه نگه‌دار بعد جابه‌جا کن</span><span class="chip c-blue">⌨️ فوکوس + کلیدهای جهت‌دار</span><span class="chip c-muted">Esc = لغو</span><span class="chip c-green">➜ = مرحلهٔ بعد</span>`;
+  b.parentNode.insertBefore(h,b);
+}
+function kbCards(col){return [...col.querySelectorAll('.kb-cards .kcard')].filter(c=>c.dataset.id!==KB.id)}
+function kbSlotAt(col,y){
+  const wrap=col.querySelector('.kb-cards'),cards=kbCards(col);
+  let idx=cards.length;
+  for(let i=0;i<cards.length;i++){const r=cards[i].getBoundingClientRect();if(y<r.top+r.height/2){idx=i;break}}
+  if(!KB.slot){KB.slot=document.createElement('div');KB.slot.className='kb-slot';KB.slot.style.height=KB.h+'px'}
+  const drop=wrap.querySelector('.kdrop');if(drop)drop.remove();
+  const ref=cards[idx]||null;
+  if(ref)wrap.insertBefore(KB.slot,ref);else wrap.appendChild(KB.slot);
+  KB.col=col;KB.idx=idx;
+  $$('.kcol.over').forEach(c=>c.classList.remove('over'));col.classList.add('over');
+}
+function kbGhostMove(){
+  if(!KB.ghost)return;
+  KB.ghost.style.left=(KB.x-KB.ox)+'px';KB.ghost.style.top=(KB.y-KB.oy)+'px';
+}
+function kbAutoScroll(){
+  if(!KB.started)return;
+  const b=$('#kanban'),r=b.getBoundingClientRect(),edge=70,sp=16;
+  if(KB.x<r.left+edge)b.scrollBy({left:-sp});
+  else if(KB.x>r.right-edge)b.scrollBy({left:sp});
+  if(KB.y<90)window.scrollBy({top:-12});
+  else if(KB.y>innerHeight-90)window.scrollBy({top:12});
+  KB.raf=requestAnimationFrame(kbAutoScroll);
+}
+function kbStart(card,e){
+  const d=deal(card.dataset.id);if(!d)return;
+  const r=card.getBoundingClientRect();
+  KB.id=d.id;KB.stage=d.stage;KB.src=card;KB.started=true;KB.down=true;
+  KB.w=r.width;KB.h=r.height;KB.ox=KB.x-r.left;KB.oy=KB.y-r.top;
+  const g=card.cloneNode(true);g.classList.add('kb-ghost');g.classList.remove('drag-src');
+  g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';g.removeAttribute('data-act');
+  document.body.appendChild(g);KB.ghost=g;
+  card.classList.add('drag-src');document.body.classList.add('kb-dragging');
+  card.setAttribute('aria-grabbed','true');
+  kbGhostMove();kbAutoScroll();
+  const col=card.closest('.kcol');if(col)kbSlotAt(col,KB.y);
+}
+function kbClean(){
+  cancelAnimationFrame(KB.raf);clearTimeout(KB.hold);
+  if(KB.ghost)KB.ghost.remove();
+  if(KB.slot)KB.slot.remove();
+  if(KB.src){KB.src.classList.remove('drag-src');KB.src.setAttribute('aria-grabbed','false')}
+  $$('.kcol.over').forEach(c=>c.classList.remove('over'));
+  document.body.classList.remove('kb-dragging');
+  KB.id=KB.stage=KB.src=KB.col=KB.ghost=KB.slot=null;KB.started=false;KB.down=false;KB.pid=null;
+}
+function kbCancel(){if(KB.started||KB.down){kbClean();renderKanban()}}
+function kbDrop(){
+  const id=KB.id,col=KB.col,idx=KB.idx,from=KB.stage;
+  if(!id||!col){kbClean();renderKanban();return}
+  const d=deal(id);if(!d){kbClean();renderKanban();return}
+  const stage=col.dataset.stage;
+  const ids=kbCards(col).map(c=>c.dataset.id);ids.splice(idx,0,id);
+  const changed=from!==stage||ids.join()!==db.deals.filter(x=>x.stage===from).sort((a,b)=>(a.order||0)-(b.order||0)).map(x=>x.id).join();
+  if(!changed){kbClean();renderKanban();return}
+  snapshot();
+  d.stage=stage;d.updatedAt=Date.now();
+  ids.forEach((x,i)=>{const t=deal(x);if(t)t.order=i+1});
+  db.deals.filter(x=>x.stage===from&&x.id!==id).sort((a,b)=>(a.order||0)-(b.order||0)).forEach((x,i)=>x.order=i+1);
+  kbClean();
+  if(from!==stage)logEv(`معامله ${d.code} به «${STAGES.find(s=>s.id===stage).t}» منتقل شد`,'📊');
+  commit();
+  const el=$(`.kcard[data-id="${id}"]`);if(el){el.classList.add('kb-landed');setTimeout(()=>el.classList.remove('kb-landed'),750)}
+  toastUndo(from!==stage?`به «${STAGES.find(s=>s.id===stage).t}» منتقل شد`:'ترتیب کارت‌ها تغییر کرد');
+}
+function kbMoveByKeyboard(id,dStage,dOrder){
+  const d=deal(id);if(!d)return;
+  const si=STAGES.findIndex(s=>s.id===d.stage);
+  const ni=clamp(si+dStage,0,STAGES.length-1);
+  const stage=STAGES[ni].id;
+  const L=db.deals.filter(x=>x.stage===stage&&x.id!==id).sort((a,b)=>(a.order||0)-(b.order||0));
+  let pos=L.findIndex(x=>x.id===id);
+  if(dStage!==0)pos=L.length;else pos=clamp((d.order||1)-1+dOrder,0,L.length);
+  snapshot();
+  const ids=L.map(x=>x.id);ids.splice(pos,0,id);
+  d.stage=stage;d.updatedAt=Date.now();ids.forEach((x,i)=>{const t=deal(x);if(t)t.order=i+1});
+  if(dStage!==0)logEv(`معامله ${d.code} به «${STAGES[ni].t}» منتقل شد`,'⌨️');
+  commit();
+  const el=$(`.kcard[data-id="${id}"]`);if(el){el.focus();el.classList.add('kb-landed');setTimeout(()=>el.classList.remove('kb-landed'),750)}
+  toastUndo('جابه‌جا شد');
+}
+function initKanbanDnD(){
+  if(kbInit)return;kbInit=true;
+  kbStyle();kbHint();
+  const b=$('#kanban');
+  document.addEventListener('click',e=>{if(kbSuppressClick){e.stopPropagation();e.preventDefault();kbSuppressClick=false}},true);
+  b.addEventListener('click',e=>{
+    const adv=e.target.closest('.kc-adv');if(!adv)return;
+    e.stopPropagation();e.preventDefault();
+    const d=deal(adv.dataset.id);if(!d)return;
+    const si=STAGES.findIndex(s=>s.id===d.stage);
+    if(si>=STAGES.length-1)return toast('این معامله در مرحلهٔ پایانی است','teal');
+    kbMoveByKeyboard(d.id,1,0);
+  });
+  b.addEventListener('pointerdown',e=>{
+    const card=e.target.closest('.kcard');if(!card||e.target.closest('.kc-adv'))return;
+    if(e.button!==undefined&&e.button!==0)return;
+    KB.down=true;KB.touch=e.pointerType!=='mouse';KB.sx=KB.x=e.clientX;KB.sy=KB.y=e.clientY;KB.pid=e.pointerId;KB.src=card;KB.id=card.dataset.id;
+    try{card.setPointerCapture(e.pointerId)}catch(x){}
+    if(KB.touch)KB.hold=setTimeout(()=>{if(KB.down&&!KB.started){kbStart(card,e);if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}}},200);
+  });
+  b.addEventListener('pointermove',e=>{
+    if(!KB.down||e.pointerId!==KB.pid)return;
+    KB.x=e.clientX;KB.y=e.clientY;
+    if(!KB.started){
+      const dist=Math.hypot(KB.x-KB.sx,KB.y-KB.sy);
+      if(KB.touch){if(dist>12){clearTimeout(KB.hold);KB.down=false;KB.src=null;KB.id=null}return}
+      if(dist<5)return;
+      kbStart(KB.src,e);
+    }
+    e.preventDefault();
+    kbGhostMove();
+    const el=document.elementFromPoint(KB.x,KB.y);
+    const col=el&&el.closest?el.closest('.kcol'):null;
+    if(col)kbSlotAt(col,KB.y);
+  },{passive:false});
+  const end=e=>{
+    if(!KB.down||e.pointerId!==KB.pid)return;
+    clearTimeout(KB.hold);
+    if(KB.started){kbSuppressClick=true;setTimeout(()=>kbSuppressClick=false,350);kbDrop()}
+    else{KB.down=false;KB.src=null;KB.id=null;KB.pid=null}
+  };
+  b.addEventListener('pointerup',end);
+  b.addEventListener('pointercancel',()=>kbCancel());
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&(KB.started||KB.down)){e.preventDefault();kbCancel();return}
+    const card=e.target.closest?e.target.closest('.kcard'):null;if(!card)return;
+    const id=card.dataset.id,d=deal(id);if(!d)return;
+    if(e.key==='ArrowLeft'){e.preventDefault();kbMoveByKeyboard(id,1,0)}
+    else if(e.key==='ArrowRight'){e.preventDefault();kbMoveByKeyboard(id,-1,0)}
+    else if(e.key==='ArrowUp'){e.preventDefault();kbMoveByKeyboard(id,0,-1)}
+    else if(e.key==='ArrowDown'){e.preventDefault();kbMoveByKeyboard(id,0,1)}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();openDealForm(id)}
+  });
+  window.addEventListener('blur',()=>kbCancel());
+}
+initKanbanDnD();
 /* ===== calendar / tasks ===== */
 .cal-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .cal-h b{flex:1;text-align:center;font-size:14px;color:var(--gold2)}
