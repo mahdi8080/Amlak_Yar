@@ -165,11 +165,11 @@ svg.ic{width:18px;height:18px;flex:none;vertical-align:-4px}
 .auth-brand .bl-logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--authMut)}
 .auth-brand h1{font-size:34px;font-weight:900;line-height:1.5;margin-top:34px;max-width:16ch}
 .auth-brand h1 em{font-style:normal;color:var(--accSoft)}
-.auth-brand p.lead{color:var(--authMut);font-size:14px;margin-top:10px;max-width:44ch}
+.auth-brand p.lead{color:var(--authMut);font-size:14px;margin-top:10px;max-width:46ch}
 .auth-clock{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:16px;padding:10px 16px;backdrop-filter:blur(6px);align-self:flex-start}
 .auth-clock b{font-size:16px;color:var(--accSoft);font-weight:800}
 .auth-clock span{font-size:11px;color:var(--authMut)}
-.auth-feats{margin-top:26px;display:grid;gap:10px;max-width:46ch}
+.auth-feats{margin-top:26px;display:grid;gap:10px;max-width:48ch}
 .auth-feats div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--authInk);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;animation:up .6s both}
 .auth-feats div:nth-child(2){animation-delay:.08s}.auth-feats div:nth-child(3){animation-delay:.16s}.auth-feats div:nth-child(4){animation-delay:.24s}
 .auth-feats i{font-style:normal;font-size:16px}
@@ -551,6 +551,48 @@ body.kb-dragging{user-select:none;cursor:grabbing}
 .perm-box b{color:var(--teal)}
 .front-box{background:linear-gradient(90deg,color-mix(in srgb,var(--info) 8%,transparent),color-mix(in srgb,var(--acc) 9%,transparent));border:1px solid color-mix(in srgb,var(--info) 30%,transparent);border-radius:12px;padding:9px 13px;font-size:12px;color:var(--mut);margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .front-box b{color:var(--acc2)}
+/* ===== محاسبهٔ زندهٔ کمیسیون ===== */
+.calc-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent),color-mix(in srgb,var(--teal) 9%,transparent));border:1px dashed color-mix(in srgb,var(--acc) 36%,transparent);border-radius:12px;padding:9px 13px;font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.9}
+.calc-note b{color:var(--acc2);font-weight:800}
+.calc-note .formula{direction:ltr;font-weight:800;color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:8px;padding:1px 8px}
+.calc-note .manual{color:var(--warnInk);font-weight:900;background:color-mix(in srgb,var(--warn) 14%,transparent);border-radius:8px;padding:1px 9px}
+.calc-note .auto{color:var(--ok);font-weight:900;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:8px;padding:1px 9px}
+.calc-note .btn{margin-right:auto}
+.calc-note.pulse{animation:calcp .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes calcp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+/* ===== پرداخت چندگانه ===== */
+.pay-bal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700;margin-top:12px;border:1px solid var(--line2);background:var(--pn2);color:var(--mut)}
+.pay-bal b{font-weight:900}
+.pay-bal.ok{border-color:color-mix(in srgb,var(--ok) 42%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}
+.pay-bal.left{border-color:color-mix(in srgb,var(--warn) 42%,transparent);background:color-mix(in srgb,var(--warn) 11%,transparent);color:var(--warnInk)}
+.pay-bal.over{border-color:color-mix(in srgb,var(--danger) 42%,transparent);background:color-mix(in srgb,var(--danger) 9%,transparent);color:var(--danger)}
+.pay-bal .bar{flex:1;min-width:120px;height:8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;display:flex}
+.pay-bal .bar i{display:block;height:100%}
+.pay-bal .bar .b-cash{background:var(--ok)}
+.pay-bal .bar .b-down{background:var(--cyan)}
+.pay-bal .bar .b-inst{background:var(--blue)}
+.pay-bal .bar .b-bar{background:var(--violet)}
+.pay-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--dim);margin-top:6px}
+.pay-legend span{display:inline-flex;align-items:center;gap:4px}
+.pay-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.pay-break{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pay-break .pb{display:flex;gap:10px;align-items:center;background:var(--pn2);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:12px}
+.pay-break .pb .pi{font-size:15px;flex:none}
+.pay-break .pb b{margin-right:auto;color:var(--acc2)}
+/* ===== طبقات و واحدها ===== */
+.unit-bal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700;margin-top:12px;border:1px solid var(--line2);background:var(--pn2);color:var(--mut)}
+.unit-bal b{font-weight:900}
+.unit-bal.ok{border-color:color-mix(in srgb,var(--ok) 42%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}
+.unit-bal.warn{border-color:color-mix(in srgb,var(--warn) 42%,transparent);background:color-mix(in srgb,var(--warn) 11%,transparent);color:var(--warnInk)}
+.unit-bal .formula{direction:ltr;font-weight:900;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:8px;padding:1px 9px}
+.unit-grid{display:flex;gap:3px;flex-wrap:wrap;margin-top:10px;max-height:96px;overflow:auto;padding:2px}
+.unit-grid .fl{display:flex;gap:3px;align-items:center;background:var(--pn2);border:1px solid var(--line2);border-radius:8px;padding:3px 6px}
+.unit-grid .fl small{font-size:9px;color:var(--dim);font-weight:800;min-width:26px}
+.unit-grid .fl i{width:9px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--teal) 45%,transparent);display:block}
+.unit-grid .fl.cur{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.unit-grid .fl.cur i{background:var(--acc)}
+.unit-grid .fl.cur small{color:var(--acc2)}
+.floor-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;border:1px solid color-mix(in srgb,var(--info) 40%,transparent);background:color-mix(in srgb,var(--info) 9%,transparent);color:var(--info)}
 .mapbox{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--mapBg2);position:relative}
 .map-canvas{position:relative;height:300px;overflow:hidden;cursor:grab;touch-action:none;background:linear-gradient(160deg,var(--mapBg1),var(--mapBg2))}
 .map-canvas.dragging{cursor:grabbing}
@@ -780,7 +822,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
 .fucard.done{opacity:.74}
 .fu-top{display:flex;gap:10px;align-items:flex-start}
 .fu-top img{width:66px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line2);cursor:pointer}
-.fu-top .noimg{width:66px;height:52px;border-radius:10px;flex:none;background:var(--pn3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.fu-top .noimg{width:66px;height:52px;border-radius:10px;flex:none;background:var(--pn3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
 .fu-h{flex:1;min-width:0}
 .fucard h4{font-size:14.5px;font-weight:800;cursor:pointer;line-height:1.55;margin:2px 0 5px}
 .fucard h4:hover{color:var(--acc2)}
@@ -834,6 +876,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
   .cal-d{font-size:13px}.user-chip b{display:none}
   .map-canvas{height:250px}
   .fu-grid{grid-template-columns:1fr}
+  .calc-note .btn{margin-right:0}
   #theme-pop{left:auto;right:0;width:min(296px,92vw)}
 }
 .tbl-wrap{overflow-x:auto}
@@ -858,13 +901,13 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div><b>ملک‌یار</b><small>MELKYAR · CRM</small></div>
       </div>
       <h1>دفتر املاک شما، <em>هوشمند</em> و در دسترس تیم.</h1>
-      <p class="lead">فایل‌ها، آگهی‌ها، پیگیری‌های زمان‌دار با یادآور، تطبیق هوشمند، کاریز معاملات و کمیسیون تفکیکی — با نقشهٔ بدون کلید و کش آفلاین و ۸ پوستهٔ رنگی.</p>
+      <p class="lead">کمیسیون خودکار با تغییر مبلغ معامله، پرداخت ترکیبی نقد + قسطی + تهاتر، ثبت «طبقه چند از چند» و تعداد واحد در هر طبقه و کل واحدها، پیگیری زمان‌دار و نقشهٔ بدون کلید با کش آفلاین.</p>
       <div class="auth-clock"><b id="auth-clock">—</b><span id="auth-date">—</span></div>
       <div class="auth-feats">
-        <div><i>📌</i><span>پیگیری هر فایل با مسئول، اولویت، زمان اقدام بعدی و تاریخچهٔ کامل تماس‌ها</span></div>
-        <div><i>🔔</i><span>یادآور خودکار پیگیری و بازدید + مرکز اعلان‌های اخیر</span></div>
-        <div><i>🗺</i><span>نقشهٔ بدون API با کش آفلاین — مناطق ذخیره‌شده بدون اینترنت هم باز می‌شوند</span></div>
-        <div><i>🛡</i><span>بستن تصادفی فرم ممنوع — قبل از خروج می‌پرسد «ذخیره شود؟»</span></div>
+        <div><i>💰</i><span>با تغییر مبلغ کل معامله، کمیسیون همان لحظه دوباره محاسبه می‌شود</span></div>
+        <div><i>💳</i><span>هر سه روش پرداخت را هم‌زمان انتخاب کن؛ جمع مبالغ با مبلغ معامله تطبیق داده می‌شود</span></div>
+        <div><i>🏢</i><span>طبقهٔ واحد از کل طبقات + واحد در هر طبقه + تعداد کل واحدها با محاسبهٔ خودکار</span></div>
+        <div><i>📌</i><span>پیگیری هر فایل با مسئول، اولویت، زمان اقدام بعدی و تاریخچهٔ کامل</span></div>
       </div>
       <svg class="auth-sky" viewBox="0 0 620 210" preserveAspectRatio="none">
         <g fill="var(--night3)"><rect x="0" y="96" width="52" height="114"/><rect x="58" y="52" width="42" height="158"/><rect x="106" y="112" width="58" height="98"/><rect x="170" y="26" width="46" height="184"/><rect x="222" y="80" width="36" height="130"/><rect x="264" y="124" width="62" height="86"/><rect x="332" y="44" width="42" height="166"/><rect x="380" y="98" width="52" height="112"/><rect x="438" y="66" width="36" height="144"/><rect x="480" y="116" width="58" height="94"/><rect x="544" y="86" width="42" height="124"/><rect x="592" y="120" width="28" height="90"/></g>
@@ -905,7 +948,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
             <button type="button" class="btn sm gh" id="auth-reseed">♻️ بازنشانی حساب‌ها</button>
           </div>
           <div class="row mt" style="justify-content:center"><button type="button" class="btn sm" data-act="theme-open">🎨 تغییر پوسته</button><button type="button" class="btn sm gh" data-act="theme-dark">🌙 حالت تیره</button></div>
-          <div class="auth-foot">نسخهٔ ۱۳ · پیگیری‌ها + نقشهٔ آفلاین + دونبش · <span id="lg-crypto">—</span></div>
+          <div class="auth-foot">نسخهٔ ۱۵ · کمیسیون خودکار + پرداخت چندگانه + طبقات و واحدها · <span id="lg-crypto">—</span></div>
         </div>
 
         <div id="av-signup" class="hide">
@@ -1037,7 +1080,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
 
 <div class="main">
   <header class="tb">
-    <div><h1 id="tb-title">داشبورد آژانس</h1><span class="crumb">CRM املاک · نسخهٔ ۱۳ · پیگیری‌ها + نقشهٔ آفلاین + مجموعه آپارتمان</span></div>
+    <div><h1 id="tb-title">داشبورد آژانس</h1><span class="crumb">CRM املاک · نسخهٔ ۱۵ · کمیسیون خودکار + پرداخت چندگانه + طبقات و واحدها</span></div>
     <div class="sp"></div>
     <div class="cal-switch" id="cal-switch" title="سیستم تقویم برنامه">
       <button type="button" data-act="cal-sys" data-sys="jalali">☀️ شمسی</button>
@@ -1085,7 +1128,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     <section class="pg on" id="page-dashboard">
       <div class="hero">
         <h2 id="hero-title">داشبورد آژانس</h2>
-        <p id="hero-hello">فایل‌ها، آگهی‌ها، پیگیری‌ها، تطبیق هوشمند، کاریز معاملات و کمیسیون — همه در یک نگاه.</p>
+        <p id="hero-hello">کمیسیون خودکار، پرداخت ترکیبی، طبقات و واحدها، پیگیری‌ها و کاریز معاملات — همه در یک نگاه.</p>
         <div class="row mt">
           <button class="btn pr" data-act="new" data-new="property" data-perm="create">+ فایل جدید</button>
           <button class="btn fu" data-act="page" data-page="followups">📌 پیگیری‌ها</button>
@@ -1101,6 +1144,10 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="pn"><h3>ترکیب فایل‌ها بر اساس نوع ملک</h3><div class="row" style="align-items:center"><div id="ch-donut"></div><div class="legend" id="ch-donut-lg" style="flex-direction:column;align-items:flex-start"></div></div></div>
         <div class="pn"><h3>کمیسیون ۶ ماه اخیر <small id="ch-bars-sys">تومان</small></h3><div class="bars" id="ch-bars"></div><div class="legend mt"><span><i style="background:var(--ok)"></i>وصول‌شده</span><span><i style="background:var(--warn)"></i>در انتظار</span></div><p class="xs dim mt" id="ch-bars-scope">—</p></div>
       </div>
+      <div class="g2 mt">
+        <div class="pn"><h3>💳 ترکیب روش‌های پرداخت <small>نقد / قسطی / تهاتر — قابل انتخاب هم‌زمان</small></h3><div id="dash-pay"></div></div>
+        <div class="pn"><h3>🏢 طبقات و واحدها <small>کل واحدهای ثبت‌شده در فایل‌ها</small></h3><div id="dash-units"></div></div>
+      </div>
       <div class="pn mt" style="border-color:color-mix(in srgb,var(--teal) 40%,transparent)"><h3 style="color:var(--teal)">📌 پیگیری‌های پیش‌رو <small>اقدام بعدی هر فایل — یادآور خودکار فعال است</small><button class="btn sm fu" data-act="page" data-page="followups" style="margin-right:10px">همه پیگیری‌ها</button></h3><div id="dash-follow"></div></div>
       <div class="pn mt"><h3>⏰ بازدیدهای نزدیک <small>یادآور خودکار فعال است</small><button class="btn sm gh" data-act="page" data-page="visits" style="margin-right:10px">تقویم</button></h3><div id="dash-soon"></div></div>
       <div class="pn mt"><h3>📣 آگهی‌های فعال <small>فایل‌هایی که تیک آگهی خورده‌اند</small><button class="btn sm gh" data-act="page" data-page="ads" style="margin-right:10px">مدیریت آگهی‌ها</button></h3><div class="adlist" id="dash-ads"></div></div>
@@ -1112,7 +1159,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     </section>
 
     <section class="pg" id="page-properties">
-      <div class="ph"><div><h2>فایل‌های ملکی</h2><p>روی هر کارت: 📣 آگهی و 📌 پیگیری · مجموعه آپارتمان، جهت شرقی/غربی و دونبش با دو بر، نقشه و پروانه</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="property" data-perm="create">+ فایل جدید</button></div>
+      <div class="ph"><div><h2>فایل‌های ملکی</h2><p>روی هر کارت: 📣 آگهی و 📌 پیگیری · طبقه چند از چند، واحد در هر طبقه، کل واحدها، پرداخت ترکیبی، دونبش و نقشه</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="property" data-perm="create">+ فایل جدید</button></div>
       <div class="toolbar">
         <input class="inp" id="f-q" data-f="q" placeholder="جست‌وجو (کد / عنوان / محله / آدرس)">
         <select class="sel" data-f="deal" id="f-deal"><option value="">نوع معامله: همه</option><option value="sale">فروش</option><option value="presale">پیش‌فروش</option><option value="rent">رهن و اجاره</option><option value="partner">مشارکت</option></select>
@@ -1128,7 +1175,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <span>قیمت از</span><input id="f-pmin" class="money-inp" inputmode="numeric" placeholder="۰">
           <span>تا</span><input id="f-pmax" class="money-inp" inputmode="numeric" placeholder="بی‌نهایت">
         </div>
-        <select class="sel" data-f="sort" id="f-sort"><option value="new">جدیدترین</option><option value="pd">قیمت (بیشترین)</option><option value="pa">قیمت (کمترین)</option><option value="ppa">قیمت هر متر (کمترین)</option><option value="ppd">قیمت هر متر (بیشترین)</option><option value="ad">متراژ (بیشترین)</option></select>
+        <select class="sel" data-f="sort" id="f-sort"><option value="new">جدیدترین</option><option value="pd">قیمت (بیشترین)</option><option value="pa">قیمت (کمترین)</option><option value="ppa">قیمت هر متر (کمترین)</option><option value="ppd">قیمت هر متر (بیشترین)</option><option value="ad">متراژ (بیشترین)</option><option value="ud">واحدها (بیشترین)</option></select>
         <button class="btn sm" id="adv-btn" data-act="adv-toggle">⚙️ فیلترهای بیشتر</button>
         <button class="btn gh sm" data-act="filters-clear" data-scope="p">پاک‌کردن فیلترها</button>
         <div style="position:relative"><button class="btn sm" data-act="view-save">💾 ذخیره نما</button><div class="pop hide" id="view-pop"><input class="inp" id="view-name" placeholder="نام نما" style="width:150px"><button class="btn pr sm" data-act="view-save-ok">ثبت</button></div></div>
@@ -1141,8 +1188,10 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <div class="grp"><b>🌍 مساحت زمین (م²)</b><div class="row"><input class="inp" type="number" min="0" data-af="lmin" id="af-lmin" placeholder="از"><input class="inp" type="number" min="0" data-af="lmax" id="af-lmax" placeholder="تا"></div></div>
           <div class="grp"><b>🛣 عرض معبر (متر)</b><div class="row"><input class="inp" type="number" min="0" data-af="swmin" id="af-swmin" placeholder="از"><input class="inp" type="number" min="0" data-af="swmax" id="af-swmax" placeholder="تا"></div></div>
           <div class="grp"><b>🛏 حداقل خواب / اتاق</b><select class="sel" data-af="beds" id="af-beds"><option value="0">فرقی نمی‌کند</option><option value="1">۱ به بالا</option><option value="2">۲ به بالا</option><option value="3">۳ به بالا</option><option value="4">۴ به بالا</option><option value="5">۵ به بالا</option></select></div>
-          <div class="grp"><b>🏢 طبقه</b><div class="row"><input class="inp" type="number" data-af="fmin" id="af-fmin" placeholder="از"><input class="inp" type="number" data-af="fmax" id="af-fmax" placeholder="تا"></div></div>
-          <div class="grp"><b>🏘 حداقل تعداد واحد (مجموعه)</b><input class="inp" type="number" min="0" data-af="umin" id="af-umin" placeholder="مثلاً ۱۰"></div>
+          <div class="grp"><b>🏢 طبقهٔ واحد</b><div class="row"><input class="inp" type="number" data-af="fmin" id="af-fmin" placeholder="از"><input class="inp" type="number" data-af="fmax" id="af-fmax" placeholder="تا"></div></div>
+          <div class="grp"><b>🏘 حداقل کل واحدها</b><input class="inp" type="number" min="0" data-af="umin" id="af-umin" placeholder="مثلاً ۱۰"></div>
+          <div class="grp"><b>🚪 حداقل واحد در هر طبقه</b><input class="inp" type="number" min="0" data-af="upfmin" id="af-upfmin" placeholder="مثلاً ۴"></div>
+          <div class="grp"><b>🧱 حداقل طبقات ساختمان</b><input class="inp" type="number" min="0" data-af="fcmin" id="af-fcmin" placeholder="مثلاً ۶"></div>
           <div class="grp"><b>📅 سال ساخت</b><div class="row"><input class="inp" type="number" data-af="ymin" id="af-ymin" placeholder="از ۱۳۰۰"><input class="inp" type="number" data-af="ymax" id="af-ymax" placeholder="تا ۱۴۱۰"></div></div>
           <div class="grp"><b>📏 قیمت هر متر (تومان)</b><div class="row"><input class="inp money-inp" id="af-ppmin" inputmode="numeric" placeholder="از"><input class="inp money-inp" id="af-ppmax" inputmode="numeric" placeholder="تا"></div></div>
           <div class="grp"><b>🏡 ساختار ویلا</b><select class="sel" data-af="villa" id="af-villa"><option value="">همه</option><option value="flat">فلت</option><option value="duplex">دوبلکس</option><option value="triplex">تریپلکس</option><option value="quad">کوادروپلکس</option><option value="other">سایر</option></select></div>
@@ -1153,9 +1202,10 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <div class="grp"><b>📐 متراژ تجاری از (م²)</b><input class="inp" type="number" min="0" data-af="camin" id="af-camin" placeholder="مثلاً ۲۰"></div>
           <div class="grp"><b>🏗 پروانه ساخت</b><select class="sel" data-af="permit" id="af-permit"><option value="">همه</option><option value="yes">پروانه دارد</option><option value="no">پروانه ندارد</option></select></div>
           <div class="grp"><b>🧱 حداقل تعداد سقف پروانه</b><input class="inp" type="number" min="0" data-af="rmin" id="af-rmin" placeholder="مثلاً ۵"></div>
+          <div class="grp"><b>📐 متراژ پروانه از (م²)</b><input class="inp" type="number" min="0" data-af="pamin" id="af-pamin" placeholder="مثلاً ۱۰۰۰"></div>
           <div class="grp"><b>📣 آگهی / 🗺 نقشه / 📌 پیگیری</b><div class="row"><select class="sel" data-af="ad" id="af-ad"><option value="">آگهی: همه</option><option value="yes">در آگهی‌ها</option><option value="no">بدون آگهی</option></select><select class="sel" data-af="geo" id="af-geo"><option value="">نقشه: همه</option><option value="yes">دارای موقعیت</option><option value="no">بدون موقعیت</option></select><select class="sel" data-af="follow" id="af-follow"><option value="">پیگیری: همه</option><option value="yes">در پیگیری‌ها</option><option value="no">بدون پیگیری</option></select></div></div>
         </div>
-        <div class="grp mt"><b>💳 روش پرداخت</b><div class="row" id="af-pay"></div></div>
+        <div class="grp mt"><b>💳 روش پرداخت (هر ترکیبی از نقد / قسطی / تهاتر)</b><div class="row" id="af-pay"></div><div class="row mt"><select class="sel" data-af="payMode" id="af-payMode" style="width:auto;min-width:200px"><option value="any">هر کدام از موارد انتخابی</option><option value="all">همهٔ موارد انتخابی با هم</option><option value="multi">فایل‌های چندروشی</option></select></div></div>
         <div class="grp mt"><b>✨ امکانات (همهٔ موارد انتخابی باید موجود باشد)</b><div class="feat-wrap" id="af-feats"></div></div>
         <div class="row mt">
           <label class="ck"><input type="checkbox" data-af="photo" id="af-photo"> فقط فایل‌های عکس‌دار</label>
@@ -1319,7 +1369,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     </section>
 
     <section class="pg" id="page-contracts">
-      <div class="ph"><div><h2>قراردادها و کمیسیون</h2><p>کد رهگیری، مدیریت وصول و سطح دسترسی کمیسیون</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="contract" data-perm="contracts">+ قرارداد جدید</button></div>
+      <div class="ph"><div><h2>قراردادها و کمیسیون</h2><p>کد رهگیری، کمیسیون خودکار با تغییر مبلغ، مدیریت وصول و سطح دسترسی</p></div><div class="sp"></div><button class="btn pr" data-act="new" data-new="contract" data-perm="contracts">+ قرارداد جدید</button></div>
       <div class="scope-banner" id="k-scope">—</div>
       <div class="g3 mb">
         <div class="kpi" style="--kc:var(--acc2)"><div class="l">مجموع کمیسیون‌ها</div><div class="v" id="k-total">۰</div><div class="s" id="k-total-s">تومان</div></div>
@@ -1396,7 +1446,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
     </section>
 
     <section class="pg" id="page-settings">
-      <div class="ph"><div><h2>تیم و تنظیمات</h2><p>پوسته، نقشه و کش آفلاین، تقویم، اعلان‌ها و پیگیری، امنیت داده‌ها، آژانس و نرخ کمیسیون</p></div></div>
+      <div class="ph"><div><h2>تیم و تنظیمات</h2><p>پوسته، نقشه و کش آفلاین، تقویم، اعلان‌ها، نرخ کمیسیون، امنیت داده‌ها و مشخصات آژانس</p></div></div>
       <div class="g2">
         <div class="pn" style="grid-column:1/-1">
           <h3>🎨 پوسته و رنگ برنامه <small id="theme-state">—</small></h3>
@@ -1488,6 +1538,7 @@ body.kb-dragging{user-select:none;cursor:grabbing}
             <div class="fld"><label>تبدیل رهن (٪ ماهانه)</label><input class="inp" type="number" step="0.1" id="r-convert"></div>
             <div style="grid-column:1/-1"><button class="btn pr sm" type="submit">ذخیره نرخ‌ها</button> <span class="xs dim">۳ یعنی هر ۱ میلیون رهن = ۳۰ هزار اجاره</span></div>
           </form>
+          <p class="note mt" id="rates-live">—</p>
         </div>
         <div class="pn">
           <h3>دسترسی سریع</h3>
@@ -1601,9 +1652,6 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="fld" id="row-area"><label>زیربنا (م²)</label><input class="inp" type="number" min="0" id="pf-area" data-calc="1"></div>
         <div class="fld" id="row-land"><label>مساحت زمین (م²)</label><input class="inp" type="number" min="0" id="pf-land" data-calc="1"></div>
         <div class="fld" id="row-bed"><label>تعداد خواب</label><input class="inp" type="number" min="0" max="20" id="pf-bed"></div>
-        <div class="fld" id="row-floor"><label>طبقه</label><input class="inp" type="number" min="-3" max="60" id="pf-floor"></div>
-        <div class="fld hide" id="row-units"><label>تعداد واحد <b>*</b></label><input class="inp" type="number" min="1" max="500" id="pf-units" placeholder="مثلاً ۲۴"></div>
-        <div class="fld hide" id="row-fcount"><label>تعداد طبقات</label><input class="inp" type="number" min="1" max="60" id="pf-fcount" placeholder="مثلاً ۶"></div>
         <div class="fld" id="row-year"><label>سال ساخت</label><input class="inp" type="number" min="1300" max="1420" id="pf-year"></div>
         <div class="fld hide" id="row-villa"><label>ساختار ویلا</label><select class="sel" id="pf-villa"><option value="flat">فلت (یک طبقه)</option><option value="duplex">دوبلکس</option><option value="triplex">تریپلکس</option><option value="quad">کوادروپلکس</option><option value="other">سایر</option></select></div>
       </div>
@@ -1613,6 +1661,21 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="floor-sum" id="pf-floors-sum"></div>
       </div>
     </div>
+
+    <div class="sec" id="units-box" style="border-color:color-mix(in srgb,var(--blue) 42%,transparent);background:color-mix(in srgb,var(--blue) 5%,transparent)">
+      <h4 style="color:var(--blue)">🏢 طبقات و واحدها <small class="xs dim" style="margin-right:auto">طبقهٔ این واحد از کل طبقات · واحد در هر طبقه · کل واحدها</small></h4>
+      <div class="fg4">
+        <div class="fld" id="row-floor"><label>طبقهٔ این واحد</label><input class="inp" type="number" min="-3" max="60" id="pf-floor" data-calc="1" placeholder="مثلاً ۴"></div>
+        <div class="fld" id="row-fcount"><label>از کل طبقات ساختمان</label><input class="inp" type="number" min="1" max="60" id="pf-fcount" data-calc="1" placeholder="مثلاً ۶"></div>
+        <div class="fld" id="row-upf"><label>تعداد واحد در هر طبقه</label><input class="inp" type="number" min="1" max="60" id="pf-upf" data-calc="1" placeholder="مثلاً ۴"></div>
+        <div class="fld" id="row-units"><label>تعداد کل واحدها</label><input class="inp" type="number" min="1" max="2000" id="pf-units" data-calc="1" placeholder="مثلاً ۲۴"></div>
+      </div>
+      <div class="unit-bal" id="pf-unit-bal">—</div>
+      <div class="row mt" id="pf-unit-fill"></div>
+      <div class="unit-grid hide" id="pf-unit-grid"></div>
+      <p class="xs dim mt">«طبقهٔ این واحد» و «کل طبقات» به‌صورت <b>طبقه ۴ از ۶</b> نمایش داده می‌شود. اگر «واحد در هر طبقه» و «کل طبقات» را وارد کنی، تعداد کل واحدها خودکار محاسبه می‌شود؛ می‌توانی عدد کل را دستی هم عوض کنی.</p>
+    </div>
+
     <div class="sec"><h4>🛣 معبر و حاشیه</h4>
       <div class="fg">
         <div class="fld"><label>عرض معبر (متر)</label><input class="inp" type="number" min="0" max="200" step="0.5" id="pf-street" data-calc="1" placeholder="مثلاً ۱۲"></div>
@@ -1681,20 +1744,34 @@ body.kb-dragging{user-select:none;cursor:grabbing}
         <div class="fld span2"><label>شرایط مشارکت</label><input class="inp" id="pf-cond"></div>
       </div>
       <div class="perm-box" id="pf-perm"></div>
+      <div class="calc-note" id="pf-comm-preview">—</div>
     </div>
-    <div class="sec"><h4>💳 روش پرداخت</h4>
-      <div class="seg">
-        <label><input type="radio" name="pf-pay" value="cash" checked><span>💵 نقد</span></label>
-        <label><input type="radio" name="pf-pay" value="install"><span>🗓 قسطی</span></label>
-        <label><input type="radio" name="pf-pay" value="barter"><span>🔄 تهاتر</span></label>
+
+    <div class="sec" style="border-color:color-mix(in srgb,var(--teal) 40%,transparent);background:color-mix(in srgb,var(--teal) 5%,transparent)">
+      <h4 style="color:var(--teal)">💳 روش پرداخت <small class="xs dim" style="margin-right:auto">می‌توانی هر سه روش را هم‌زمان انتخاب کنی</small></h4>
+      <div class="seg" id="pf-pay-seg">
+        <label><input type="checkbox" name="pf-pay" value="cash" checked><span>💵 نقد</span></label>
+        <label><input type="checkbox" name="pf-pay" value="install"><span>🗓 قسطی</span></label>
+        <label><input type="checkbox" name="pf-pay" value="barter"><span>🔄 تهاتر</span></label>
       </div>
-      <div id="pay-install" class="fg hide" style="margin-top:12px">
-        <div class="fld pf"><label>پیش‌پرداخت (تومان)</label><input class="inp" id="pf-down" inputmode="numeric"><div class="pw">—</div></div>
+      <div id="pay-cash" class="fg" style="margin-top:12px">
+        <div class="fld pf span2"><label>💵 مبلغ نقدی (تومان)</label><input class="inp" id="pf-cash" inputmode="numeric" placeholder="مثلاً 10,000,000,000"><div class="pw">—</div></div>
+      </div>
+      <div id="pay-install" class="fg3 hide" style="margin-top:12px">
+        <div class="fld pf"><label>🗓 پیش‌پرداخت (تومان)</label><input class="inp" id="pf-down" inputmode="numeric"><div class="pw">—</div></div>
+        <div class="fld pf"><label>مبلغ کل اقساط (تومان)</label><input class="inp" id="pf-inst-total" inputmode="numeric"><div class="pw">—</div></div>
         <div class="fld"><label>تعداد اقساط</label><input class="inp" type="number" min="1" max="120" id="pf-count" value="12" data-calc="1"></div>
-        <div class="fld span2"><span class="sm teal" id="pf-per-inst">—</span></div>
+        <div class="fld span2" style="grid-column:1/-1"><span class="sm teal" id="pf-per-inst">—</span></div>
       </div>
-      <div id="pay-barter" class="hide" style="margin-top:12px"><div class="fld"><label>شرح تهاتر</label><textarea class="inp" id="pf-barter" rows="2"></textarea></div></div>
+      <div id="pay-barter" class="fg hide" style="margin-top:12px">
+        <div class="fld pf"><label>🔄 ارزش تهاتر (تومان)</label><input class="inp" id="pf-barter-val" inputmode="numeric"><div class="pw">—</div></div>
+        <div class="fld"><label>شرح تهاتر</label><textarea class="inp" id="pf-barter" rows="2" placeholder="مثلاً تهاتر با دو واحد آپارتمان در سعادت‌آباد"></textarea></div>
+      </div>
+      <div class="pay-bal" id="pf-pay-bal">—</div>
+      <div class="pay-legend"><span><i style="background:var(--ok)"></i>نقد</span><span><i style="background:var(--cyan)"></i>پیش‌پرداخت</span><span><i style="background:var(--blue)"></i>اقساط</span><span><i style="background:var(--violet)"></i>تهاتر</span></div>
+      <div class="row mt" id="pf-pay-fill"></div>
     </div>
+
     <div class="sec"><h4>👥 مالک و مشاور <small class="xs dim" style="margin-right:auto">با جست‌وجو انتخاب کن — برای تعداد بالا راحت‌تر است</small></h4>
       <div class="fg">
         <div class="fld"><label>مالک (فروشنده / موجر)</label>
@@ -1843,10 +1920,12 @@ body.kb-dragging{user-select:none;cursor:grabbing}
       <div class="fld"><label>مشتری <b>*</b></label><select class="sel" id="dl-cust"></select></div>
       <div class="fld"><label>مشاور</label><div id="pk-dl-agent"></div><input type="hidden" id="dl-agent"></div>
       <div class="fld"><label>مرحله کاریز</label><select class="sel" id="dl-stage"></select></div>
-      <div class="fld pf"><label>ارزش معامله (تومان)</label><input class="inp" id="dl-value" inputmode="numeric"><div class="pw">—</div></div>
-      <div class="fld pf"><label>کمیسیون برآوردی (تومان)</label><input class="inp" id="dl-comm" inputmode="numeric"><div class="pw">—</div></div>
+      <div class="fld pf"><label>مبلغ کل معامله (تومان)</label><input class="inp" id="dl-value" inputmode="numeric"><div class="pw">—</div></div>
+      <div class="fld pf"><label>کمیسیون (تومان)</label><input class="inp" id="dl-comm" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld span2"><label>یادداشت</label><textarea class="inp" id="dl-note" rows="2"></textarea></div>
     </div>
+    <div class="calc-note" id="dl-calc">—</div>
+    <div class="pay-break" id="dl-pay"></div>
     <p class="xs dim mt" id="dl-scope">—</p>
   </div>
   <div class="mc-f"><button class="btn pr" type="submit">💾 ذخیره معامله</button><button class="btn dn hide" type="button" id="dl-del" data-act="deal-del">حذف معامله</button><button class="btn gh" type="button" data-act="modal-close">انصراف</button></div>
@@ -1881,13 +1960,14 @@ body.kb-dragging{user-select:none;cursor:grabbing}
       <div class="fld"><label>مشتری <b>*</b></label><select class="sel" id="ct-cust"></select></div>
       <div class="fld"><label>نوع قرارداد</label><select class="sel" id="ct-type"><option value="sale">فروش</option><option value="rent">رهن و اجاره</option></select></div>
       <div class="fld"><label>تاریخ قرارداد</label><input class="inp" type="date" id="ct-date"></div>
-      <div class="fld pf span2"><label>مبلغ معامله (تومان)</label><input class="inp" id="ct-amount" inputmode="numeric"><div class="pw">—</div></div>
+      <div class="fld pf span2"><label>مبلغ کل معامله (تومان)</label><input class="inp" id="ct-amount" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld pf ct-rent hide"><label>رهن (تومان)</label><input class="inp" id="ct-mortgage" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld pf ct-rent hide"><label>اجاره ماهانه (تومان)</label><input class="inp" id="ct-rent" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld pf"><label>کمیسیون (تومان)</label><input class="inp" id="ct-comm" inputmode="numeric"><div class="pw">—</div></div>
       <div class="fld"><label>کد رهگیری</label><input class="inp" id="ct-track" style="direction:ltr;text-align:left"></div>
       <label class="ck span2"><input type="checkbox" id="ct-collected"> کمیسیون وصول شده است</label>
     </div>
+    <div class="calc-note" id="ct-calc">—</div>
     <p class="note mt" id="ct-scope">—</p>
   </div>
   <div class="mc-f"><button class="btn pr" type="submit">💾 ثبت قرارداد</button><button class="btn gh" type="button" data-act="modal-close">انصراف</button></div>
@@ -2016,6 +2096,8 @@ body.kb-dragging{user-select:none;cursor:grabbing}
           <label class="ck"><input type="checkbox" id="ex-gallery" checked> گالری</label>
           <label class="ck"><input type="checkbox" id="ex-legal" checked> سند / تجاری / پروانه</label>
           <label class="ck"><input type="checkbox" id="ex-geo" checked> موقعیت نقشه</label>
+          <label class="ck"><input type="checkbox" id="ex-pay" checked> تفکیک پرداخت</label>
+          <label class="ck"><input type="checkbox" id="ex-units" checked> طبقات و واحدها</label>
         </div>
       </div>
     </div>
@@ -2320,20 +2402,21 @@ const DEED={ready:{t:'سند آماده',c:'green',i:'📗'},pending:{t:'سند 
 const ORIENT={north:{t:'شمالی',i:'⬆️'},south:{t:'جنوبی',i:'⬇️'},east:{t:'شرقی',i:'➡️'},west:{t:'غربی',i:'⬅️'},cnorth:{t:'دونبش شمالی',i:'↗️'},csouth:{t:'دونبش جنوبی',i:'↘️'}};
 const CKIND={temp:'موقت',perm:'دائم'};
 const VILLA={flat:'فلت',duplex:'دوبلکس',triplex:'تریپلکس',quad:'کوادروپلکس',other:'سایر'};
-const PAY={cash:{t:'نقد',i:'💵'},install:{t:'قسطی',i:'🗓'},barter:{t:'تهاتر',i:'🔄'}};
+const PAY={cash:{t:'نقد',i:'💵',c:'var(--ok)'},install:{t:'قسطی',i:'🗓',c:'var(--blue)'},barter:{t:'تهاتر',i:'🔄',c:'var(--violet)'}};
+const PAY_KEYS=['cash','install','barter'];
 const STATUS={active:{t:'فعال',c:'green'},negotiating:{t:'در مذاکره',c:'orange'},done:{t:'معامله‌شده',c:'blue'},inactive:{t:'غیرفعال',c:'muted'}};
 const ROLES={buyer:'خریدار',seller:'فروشنده',tenant:'مستأجر',landlord:'موجر',investor:'سرمایه‌گذار'};
 const CSTAGE={new:{t:'جدید',c:'blue'},follow:{t:'پیگیری',c:'orange'},hot:{t:'داغ',c:'rose'},done:{t:'نتیجه گرفته',c:'green'},cold:{t:'سرد',c:'muted'}};
 const STAGES=[{id:'lead',t:'سرنخ',c:'var(--stage1)'},{id:'contact',t:'تماس اولیه',c:'var(--stage2)'},{id:'visit',t:'بازدید',c:'var(--stage3)'},{id:'negotiate',t:'مذاکره',c:'var(--stage4)'},{id:'contract',t:'قرارداد',c:'var(--stage5)'},{id:'settled',t:'تسویه',c:'var(--stage6)'}];
 const FU={call:'تماس',sms:'پیام',meeting:'جلسه',note:'یادداشت'};
-/* ---- پیگیری ---- */
 const FSTAT={pending:{t:'در انتظار',c:'cyan',i:'🕓'},active:{t:'در حال پیگیری',c:'orange',i:'🔄'},waiting:{t:'منتظر پاسخ',c:'violet',i:'⏳'},done:{t:'انجام شد',c:'green',i:'✅'},canceled:{t:'لغو شد',c:'muted',i:'🚫'}};
 const FPRIO={urgent:{t:'فوری',c:'rose',w:0},high:{t:'بالا',c:'orange',w:1},med:{t:'متوسط',c:'cyan',w:2},low:{t:'پایین',c:'muted',w:3}};
 const FKIND={call:{t:'تماس تلفنی',i:'📞'},sms:{t:'پیام / واتساپ',i:'💬'},visit:{t:'بازدید ملک',i:'🏠'},meeting:{t:'جلسه حضوری',i:'🤝'},doc:{t:'استعلام سند',i:'📜'},price:{t:'مذاکره قیمت',i:'💰'},owner:{t:'پیگیری مالک',i:'🔑'},other:{t:'سایر',i:'📌'}};
 const FEATS=['آسانسور','پارکینگ','انباری','بالکن / تراس','استخر','سونا','جکوزی','روف‌گاردن','لابی','نگهبانی','کابینت های‌گلاس','سرمایش مرکزی'];
 const FLOOR_NAMES=['زیرزمین','همکف','طبقه ۱','طبقه ۲','طبقه ۳','طبقه ۴','طبقه ۵','طبقه ۶','پنت‌هاوس'];
 const PRIO={high:{t:'بالا',c:'rose'},med:{t:'متوسط',c:'orange'},low:{t:'پایین',c:'blue'}};
-const PF_DEF={q:'',deal:'',type:'',hood:'',status:'',sort:'new',pmin:0,pmax:0,amin:'',amax:'',lmin:'',lmax:'',swmin:'',swmax:'',beds:0,fmin:'',fmax:'',ymin:'',ymax:'',ppmin:0,ppmax:0,villa:'',agent:'',owner:'',deed:'',orient:'',comm:'',commKind:'',permit:'',ad:'',geo:'',follow:'',camin:'',rmin:'',pamin:'',umin:'',pay:[],feats:[],photo:false,floored:false};
+const UNIT_TYPES=['apartment','complex','office','commercial'];
+const PF_DEF={q:'',deal:'',type:'',hood:'',status:'',sort:'new',pmin:0,pmax:0,amin:'',amax:'',lmin:'',lmax:'',swmin:'',swmax:'',beds:0,fmin:'',fmax:'',ymin:'',ymax:'',ppmin:0,ppmax:0,villa:'',agent:'',owner:'',deed:'',orient:'',comm:'',commKind:'',permit:'',ad:'',geo:'',follow:'',camin:'',rmin:'',pamin:'',umin:'',upfmin:'',fcmin:'',pay:[],payMode:'any',feats:[],photo:false,floored:false};
 const ADF_DEF={q:'',deal:'',type:'',orient:'',deed:'',comm:'',permit:'',sort:'new'};
 const KF_DEF={q:'',cust:'',agent:'',type:'',mine:'',sort:'order'};
 const CTF_DEF={q:'',type:'',collected:'',by:''};
@@ -2345,7 +2428,7 @@ agent:{t:'مشاور',c:'teal',perms:['view','create','edit','export','contracts
 viewer:{t:'فقط مشاهده',c:'muted',perms:['view','export'],d:'مشاهده و خروجی؛ فقط کمیسیون‌های خودش'}
 };
 const AVC={gold:['#ffd166','#9a6b00'],teal:['#7ff0dd','#0b5d56'],violet:['#d8c7ff','#5b21b6'],rose:['#ffc2d1','#9f1239'],blue:['#bcd3ff','#1e40af'],green:['#b6f0d2','#047857']};
-const ACT_PERM={'new':'create','bulk-apply':'edit','bulk-ad-on':'edit','bulk-ad-off':'edit','bulk-follow-on':'edit','bulk-follow-off':'edit','bulk-del':'delete','ad-toggle':'edit','follow-toggle':'edit','follow-edit':'edit','follow-del':'edit','follow-log':'edit','follow-done':'edit','follow-snooze':'edit','follow-copy-all':'view','prop-edit':'edit','prop-del':'delete','prop-deal':'create','prop-visit':'create','cust-edit':'edit','cust-del':'delete','cust-deal':'create','cust-visit':'create','fu-add':'edit','deal-del':'delete','kb-adv':'edit','opp-deal':'create','visit-done':'edit','visit-cancel':'edit','visit-del':'delete','task-del':'delete','cont-edit':'contracts','cont-del':'delete','json-open':'settings','json-reset':'settings','json-dedupe':'settings','pc-renumber':'settings','html-data':'settings','agent-add':'settings','owner-add':'settings','hood-add':'settings','hood-del':'settings','import-apply':'settings','user-new':'users','auth-export':'users','auth-import':'users','auth-reseed2':'users','inline-owner-ok':'create','inline-agent-ok':'create','view-save':'view','view-save-ok':'view','feat-add':'create','feat-del':'settings','cat-add':'settings','cat-del':'settings','person-new':'settings','person-edit':'settings','person-del':'settings','agency-geo':'settings','map-save':'settings','map-probe':'settings','map-offline-save':'settings','map-cache-clear':'settings'};
+const ACT_PERM={'new':'create','bulk-apply':'edit','bulk-ad-on':'edit','bulk-ad-off':'edit','bulk-follow-on':'edit','bulk-follow-off':'edit','bulk-del':'delete','ad-toggle':'edit','follow-toggle':'edit','follow-edit':'edit','follow-del':'edit','follow-log':'edit','follow-done':'edit','follow-snooze':'edit','follow-copy-all':'view','prop-edit':'edit','prop-del':'delete','prop-deal':'create','prop-visit':'create','cust-edit':'edit','cust-del':'delete','cust-deal':'create','cust-visit':'create','fu-add':'edit','deal-del':'delete','kb-adv':'edit','opp-deal':'create','visit-done':'edit','visit-cancel':'edit','visit-del':'delete','task-del':'delete','cont-edit':'contracts','cont-del':'delete','json-open':'settings','json-reset':'settings','json-dedupe':'settings','pc-renumber':'settings','html-data':'settings','agent-add':'settings','owner-add':'settings','hood-add':'settings','hood-del':'settings','import-apply':'settings','user-new':'users','auth-export':'users','auth-import':'users','inline-owner-ok':'create','inline-agent-ok':'create','view-save':'view','view-save-ok':'view','feat-add':'create','feat-del':'settings','cat-add':'settings','cat-del':'settings','person-new':'settings','person-edit':'settings','person-del':'settings','agency-geo':'settings','map-save':'settings','map-probe':'settings','map-offline-save':'settings','map-cache-clear':'settings'};
 const DEMO_PW={admin:'admin1234',sara:'sara1234',guest:'guest1234'};
 /* ================= state ================= */
 let db=null,auth=null,me=null,current='dashboard',undoState=null,pendingImport=null,DATA_SLOTS=[];
@@ -2358,6 +2441,10 @@ let cal={anchor:calFirstOf(Date.now()),sel:todayISO()},taskFilter='open';
 let mSel={cust:'',prop:''},lastAct=Date.now(),lockTimer=null,coolTimer=null,authView='login',ndTimer=null;
 const modalStack=[];const PICKERS={};let formMap=null,detailMap=null,settingsMap=null;
 const LIVE_MAPS=new Set();
+/* ---- کمیسیون و واحدها: حالت دستی/خودکار ---- */
+const commManual={deal:false,cont:false};
+let unitsManual=false,calcBusy=false;
+function quietCalc(fn){if(calcBusy)return;calcBusy=true;try{fn()}finally{calcBusy=false}}
 /* ---- guard ---- */
 const GUARD_FORMS={'m-property':'prop-form','m-customer':'cust-form','m-deal':'deal-form','m-visit':'visit-form','m-contract':'contract-form','m-person':'person-form','m-user':'user-form','m-follow':'follow-form','m-flog':'flog-form'};
 const dirtyForms=new Set();let guardTarget=null;
@@ -2700,6 +2787,54 @@ function applyPerms(){
   applyAvatar(document.getElementById('uc-av'),me);
   txt('uc-name',me.name);txt('uc-role',UROLES[me.role].t+(seeAllComm()?' · همه کمیسیون‌ها':' · کمیسیون خودم'));
 }
+/* ================= payment helpers (چندروشی) ================= */
+function payMethods(p){
+  const m=(p&&p.payment)||{};
+  let L=Array.isArray(m.methods)?m.methods.filter(x=>PAY[x]):[];
+  if(!L.length&&PAY[m.method])L=[m.method];
+  if(!L.length)L=['cash'];
+  return PAY_KEYS.filter(k=>L.includes(k));
+}
+const payIcons=p=>payMethods(p).map(m=>PAY[m].i).join('');
+const payLabel=p=>payMethods(p).map(m=>PAY[m].t).join(' + ');
+const isMultiPay=p=>payMethods(p).length>1;
+function payParts(p){
+  const m=(p&&p.payment)||{};
+  return {cash:+m.cash||0,down:+m.down||0,instTotal:+m.instTotal||0,count:+m.count||0,barterValue:+m.barterValue||0,note:m.note||''};
+}
+function paySum(p){
+  const M=payMethods(p),q=payParts(p);let s=0;
+  if(M.includes('cash'))s+=q.cash;
+  if(M.includes('install'))s+=q.down+q.instTotal;
+  if(M.includes('barter'))s+=q.barterValue;
+  return s;
+}
+const dealTotal=p=>p.dealType==='rent'?(+p.mortgage||0)+(+p.rent||0):(+p.price||0);
+const payBalance=p=>dealTotal(p)-paySum(p);
+function payChips(p){
+  return payMethods(p).map(m=>`<span class="chip c-${m==='cash'?'green':m==='install'?'blue':'violet'}">${PAY[m].i} ${PAY[m].t}</span>`).join('');
+}
+/* ================= units & floors helpers ================= */
+const unitsOf=p=>+p.units||0;
+const upfOf=p=>+p.unitsPerFloor||0;
+const floorsOf=p=>+p.floorCount||0;
+const floorOf=p=>(p.floor===''||p.floor===null||p.floor===undefined)?null:+p.floor;
+const unitsCalc=p=>{const u=upfOf(p),f=floorsOf(p);return u&&f?u*f:0};
+function floorLabel(p){
+  const f=floorOf(p),fc=floorsOf(p);
+  if(f===null||isNaN(f))return fc?'ساختمان '+fmt(fc)+' طبقه':'—';
+  const fl=f<0?'زیرزمین '+fmt(Math.abs(f)):(f===0?'همکف':'طبقه '+fmt(f));
+  return fc?fl+' از '+fmt(fc):fl;
+}
+function unitsLabel(p){
+  const u=unitsOf(p),upf=upfOf(p),fc=floorsOf(p),bits=[];
+  if(u)bits.push(fmt(u)+' واحد');
+  if(fc)bits.push(fmt(fc)+' طبقه');
+  if(upf)bits.push(fmt(upf)+' واحد در هر طبقه');
+  return bits.join(' · ');
+}
+const floorChip=p=>{const f=floorOf(p),fc=floorsOf(p);return (f===null&&!fc)?'':`<span class="floor-badge">🏢 ${esc(floorLabel(p))}</span>`};
+const unitsChip=p=>unitsOf(p)?`<span class="chip c-blue">🏘 ${fmt(unitsOf(p))} واحد${upfOf(p)?' · '+fmt(upfOf(p))+' در طبقه':''}</span>`:'';
 /* ================= follow helpers ================= */
 function defFollow(){return {on:false,title:'',note:'',status:'pending',priority:'med',kind:'call',agentId:'',customerId:'',next:'',time:'10:00',createdAt:0,updatedAt:0,doneAt:0,notified:false,reminded:false,log:[]}}
 const isFollow=p=>!!(p&&p.follow&&p.follow.on);
@@ -2723,7 +2858,7 @@ function followWhenTxt(p){
   if(st==='today')return 'امروز · '+inFuture(t);
   return inFuture(t);
 }
-const followChip=p=>{if(!isFollow(p))return '';const st=followState(p),f=p.follow;
+const followChip=p=>{if(!isFollow(p))return '';const st=followState(p);
   const c=st==='late'?'rose':st==='today'?'orange':st==='done'?'green':'teal';
   return `<span class="chip c-${c}">📌 پیگیری${st==='late'?' · عقب‌افتاده':st==='today'?' · امروز':st==='done'?' · انجام شد':''}</span>`};
 const fstatChip=f=>`<span class="chip c-${FSTAT[f.status].c}">${FSTAT[f.status].i} ${FSTAT[f.status].t}</span>`;
@@ -2742,7 +2877,7 @@ function genPhoto(i,kind){
   x.fillStyle='rgba(8,12,26,.75)';for(let k=0;k<14;k++){const w=40+rnd()*60,h=60+rnd()*160;x.fillRect(k*70-10,470-h,w,h+40)}
   x.fillStyle='#0a0f1e';x.fillRect(0,470,960,150);
   const win=(bx,by,bw,bh,cols,rows)=>{x.fillStyle='#131c38';x.fillRect(bx,by,bw,bh);x.fillStyle='#1d2a52';x.fillRect(bx,by,bw,8);for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){x.fillStyle=rnd()>.42?'#f0b429':'#0e1530';x.fillRect(bx+14+a*(bw-24)/cols,by+20+b*(bh-34)/rows,(bw-24)/cols-10,(bh-34)/rows-12)}};
-  if(kind==='villa'){x.fillStyle='#16213f';x.fillRect(240,330,420,150);x.fillStyle='#0d1428';x.beginPath();x.moveTo(210,335);x.lineTo(450,225);x.lineTo(690,335);x.closePath();x.fill();x.fillStyle='#f0b429';[[280,360],[360,360],[520,360],[600,360],[280,420],[600,420]].forEach(p=>x.fillRect(p[0],p[1],44,36));x.fillStyle='#2dd4bf';x.fillRect(430,400,54,80);x.fillStyle='#0e2a22';[[150,430],[760,420]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],46,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-6,p[1],12,60);x.fillStyle='#0e2a22'});x.fillStyle='rgba(45,212,191,.35)';x.fillRect(300,505,300,26)}
+  if(kind==='villa'){x.fillStyle='#16213f';x.fillRect(240,330,420,150);x.fillStyle='#0d1428';x.beginPath();x.moveTo(210,335);x.lineTo(450,225);x.lineTo(690,335);x.closePath();x.fill();x.fillStyle='#f0b429';[[280,360],[360,360],[520,360],[600,360],[280,420],[600,420]].forEach(p=>x.fillRect(p[0],p[1],44,36));x.fillStyle='#2dd4bf';x.fillRect(430,400,54,80);x.fillStyle='#0e2a22';[[150,430],[760,420]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],46,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-6,p[1],60);x.fillStyle='#0e2a22'});x.fillStyle='rgba(45,212,191,.35)';x.fillRect(300,505,300,26)}
   else if(kind==='complex'){win(120,220,200,260,4,7);win(380,150,220,330,4,9);win(660,240,190,240,4,6);x.fillStyle='#0e2a22';[[70,440],[340,450],[630,445],[900,440]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],30,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-4,p[1],8,42);x.fillStyle='#0e2a22'});x.fillStyle='rgba(240,180,41,.28)';x.fillRect(120,486,730,14);x.fillStyle='#f0b429';x.font='700 26px Tahoma';x.textAlign='center';x.fillText('مجموعه مسکونی',480,545);x.textAlign='right'}
   else if(kind==='land'){x.strokeStyle='#f0b429';x.lineWidth=4;x.setLineDash([16,10]);x.strokeRect(180,360,600,180);x.setLineDash([]);x.fillStyle='rgba(45,212,191,.14)';x.fillRect(180,360,600,180);x.fillStyle='#f0b429';x.fillRect(430,300,10,70);x.fillStyle='#131c38';x.fillRect(360,250,150,60);x.strokeStyle='#f0b429';x.lineWidth=3;x.strokeRect(360,250,150,60)}
   else if(kind==='old'){win(220,340,520,140,7,2);x.strokeStyle='rgba(251,77,109,.5)';x.lineWidth=3;x.beginPath();x.moveTo(300,340);x.lineTo(340,480);x.moveTo(560,340);x.lineTo(530,480);x.stroke()}
@@ -2776,31 +2911,51 @@ function seed(){
     {id:'o6',name:'شرکت عمران آریا',phone:'02188665544',color:'green',note:'حقوقی — سه فایل مشارکت',createdAt:now-30*DAY}
   ];
   const hoods=['زعفرانیه','الهیه','نیاوران','فرمانیه','پاسداران','سعادت‌آباد','شهرک غرب','ولنجک','اقدسیه','قیطریه'];
-  const P=(o,i)=>({id:o.id,code:(PROP_PREFIX[o.pt]||'AP')+'-'+(1001+i),title:o.title,dealType:o.dt,propType:o.pt,neighborhood:o.hood,status:o.st||'active',address:o.addr||'',area:o.area||0,landArea:o.land||0,bedrooms:o.bed||0,floor:o.fl??'',year:o.yr||'',villaStyle:o.vs||'',floors:o.floors||[],units:o.units||0,floorCount:o.fcount||0,price:o.price||0,mortgage:o.mort||0,rent:o.rent||0,partnerShare:o.share||0,partnerNote:o.pnote||'',payment:o.pay||{method:'cash',down:0,count:0,note:''},ownerId:o.own,agentId:o.ag,features:o.feats||[],desc:o.desc||'',
+  const P=(o,i)=>({id:o.id,code:(PROP_PREFIX[o.pt]||'AP')+'-'+(1001+i),title:o.title,dealType:o.dt,propType:o.pt,neighborhood:o.hood,status:o.st||'active',address:o.addr||'',area:o.area||0,landArea:o.land||0,bedrooms:o.bed||0,floor:o.fl??'',year:o.yr||'',villaStyle:o.vs||'',floors:o.floors||[],
+    units:o.units||0,unitsPerFloor:o.upf||0,floorCount:o.fcount||0,
+    price:o.price||0,mortgage:o.mort||0,rent:o.rent||0,partnerShare:o.share||0,partnerNote:o.pnote||'',
+    payment:o.pay||{methods:['cash'],method:'cash',cash:0,down:0,instTotal:0,count:0,barterValue:0,note:''},
+    ownerId:o.own,agentId:o.ag,features:o.feats||[],desc:o.desc||'',
     streetWidth:+o.sw||0,setback:+o.sb||0,lat:o.lat||0,lng:o.lng||0,zoom:o.zoom||15,fronts:o.fronts||[0,0],
     deedType:o.deed||'ready',deedNote:o.dnote||'',orientation:o.orient||'',
     commercial:o.comm||{has:false,area:0,kind:'perm'},
-    permit:o.permit||{has:false,area:0,roofs:0,builtArea:0},
+    permit:o.permit||{has:false,area:0,roofs:0,builtArea:0,note:''},
     ad:o.ad||{on:false,title:'',note:'',updatedAt:0},
     follow:o.fu||defFollow(),
     photos:[{id:uid(),data:genPhoto(i,o.pt)},{id:uid(),data:genPhoto(i+2,o.pt)}],coverIdx:0,createdAt:now-i*3*DAY,updatedAt:now-i*DAY,history:[{t:now-i*3*DAY,txt:'فایل ایجاد شد'}]});
   const properties=[
-    P({id:'p1',title:'آپارتمان لوکس زعفرانیه',dt:'sale',pt:'apartment',hood:'زعفرانیه',area:185,bed:3,fl:4,yr:1401,price:685e8,own:'o1',ag:'a1',sw:12,sb:2,lat:35.8123,lng:51.4235,zoom:16,feats:['آسانسور','پارکینگ','انباری','بالکن / تراس','لابی','روف‌گاردن'],addr:'زعفرانیه، خیابان مقدس اردبیلی',desc:'نورگیر عالی، ویو کوهستان، مشاعات هتلینگ.',deed:'ready',dnote:'تک‌برگ آماده انتقال',orient:'north',ad:{on:true,title:'آپارتمان ۱۸۵ متری زعفرانیه — سند آماده',note:'سند تک‌برگ آماده انتقال، شمالی و نورگیر، مشاعات هتلینگ.',updatedAt:now-2*DAY},
+    P({id:'p1',title:'آپارتمان لوکس زعفرانیه',dt:'sale',pt:'apartment',hood:'زعفرانیه',area:185,bed:3,fl:4,fcount:6,upf:2,units:12,yr:1401,price:685e8,own:'o1',ag:'a1',sw:12,sb:2,lat:35.8123,lng:51.4235,zoom:16,feats:['آسانسور','پارکینگ','انباری','بالکن / تراس','لابی','روف‌گاردن'],addr:'زعفرانیه، خیابان مقدس اردبیلی',desc:'نورگیر عالی، ویو کوهستان، مشاعات هتلینگ.',deed:'ready',dnote:'تک‌برگ آماده انتقال',orient:'north',
+      pay:{methods:['cash','install'],method:'cash',cash:485e8,down:1e10,instTotal:1e10,count:10,barterValue:0,note:''},
+      ad:{on:true,title:'آپارتمان ۱۸۵ متری زعفرانیه — سند آماده',note:'سند تک‌برگ آماده انتقال، شمالی و نورگیر، طبقه ۴ از ۶، مشاعات هتلینگ.',updatedAt:now-2*DAY},
       fu:{on:true,title:'اعلام نظر نهایی خریدار زعفرانیه',status:'active',priority:'high',kind:'call',agentId:'a1',customerId:'c1',next:todayISO(),time:'12:30',note:'بعد از بازدید امروز، نظر نهایی و درصد تخفیف درخواستی را بپرس.',createdAt:now-2*DAY,updatedAt:now-4*36e5,doneAt:0,notified:false,reminded:false,log:[{id:uid(),t:now-4*36e5,kind:'visit',txt:'بازدید انجام شد؛ مشتری از نور و ویو راضی بود، دربارهٔ قیمت فکر می‌کند.',by:'سارا محمدی'},{id:uid(),t:now-2*DAY,kind:'call',txt:'بازدید برای ساعت ۱۰:۳۰ هماهنگ شد.',by:'سارا محمدی'}]}},0),
-    P({id:'p2',title:'ویلای دوبلکس ولنجک',dt:'sale',pt:'villa',hood:'ولنجک',land:420,vs:'duplex',yr:1398,price:95e9,own:'o2',ag:'a2',st:'negotiating',sw:20,sb:3,lat:35.8081,lng:51.3902,zoom:16,floors:[{id:uid(),name:'همکف',area:160,rooms:1},{id:uid(),name:'طبقه ۱',area:160,rooms:3}],feats:['استخر','سونا','جکوزی','روف‌گاردن','پارکینگ','نگهبانی'],pay:{method:'install',down:4e10,count:12,note:''},addr:'ولنجک، خیابان بیستم',desc:'محوطه مشجر، استخر چهارفصل، متریال برند.',deed:'ready',dnote:'شش‌دانگ',orient:'south',ad:{on:true,title:'ویلای دوبلکس ولنجک — استخر چهارفصل',note:'۴۲۰ متر زمین، ۳۲۰ متر بنا، جنوبی و آفتاب‌گیر.',updatedAt:now-4*DAY}},1),
-    P({id:'p3',title:'کلنگی فرمانیه — ۵۰۰ متر',dt:'sale',pt:'old',hood:'فرمانیه',land:500,area:220,yr:1375,price:15e10,own:'o3',ag:'a1',sw:20,sb:2,lat:35.7989,lng:51.4658,zoom:16,floors:[{id:uid(),name:'همکف',area:120,rooms:2},{id:uid(),name:'طبقه ۱',area:100,rooms:2}],pay:{method:'barter',down:0,count:0,note:'تهاتر با دو واحد آپارتمان در سعادت‌آباد'},addr:'فرمانیه، کوچه شهید یاسمی',desc:'بر ۲۰ متر، مناسب ساخت ۷ طبقه.',deed:'pending',dnote:'در حال تفکیک سند',orient:'north',permit:{has:true,area:3500,roofs:7,builtArea:2800,note:'پروانه ۷ سقف صادر شده؛ تمدید تا پایان سال جاری.'},ad:{on:true,title:'کلنگی ۵۰۰ متری فرمانیه با پروانه ۷ سقف',note:'پروانه ۳۵۰۰ متری، ۷ سقف، زیربنای مجاز ۲۸۰۰ متر.',updatedAt:now-DAY},
+    P({id:'p2',title:'ویلای دوبلکس ولنجک',dt:'sale',pt:'villa',hood:'ولنجک',land:420,vs:'duplex',yr:1398,price:95e9,own:'o2',ag:'a2',st:'negotiating',sw:20,sb:3,lat:35.8081,lng:51.3902,zoom:16,floors:[{id:uid(),name:'همکف',area:160,rooms:1},{id:uid(),name:'طبقه ۱',area:160,rooms:3}],feats:['استخر','سونا','جکوزی','روف‌گاردن','پارکینگ','نگهبانی'],
+      pay:{methods:['cash','install'],method:'cash',cash:3e10,down:4e10,instTotal:25e9,count:12,barterValue:0,note:''},
+      addr:'ولنجک، خیابان بیستم',desc:'محوطه مشجر، استخر چهارفصل، متریال برند.',deed:'ready',dnote:'شش‌دانگ',orient:'south',ad:{on:true,title:'ویلای دوبلکس ولنجک — استخر چهارفصل',note:'۴۲۰ متر زمین، ۳۲۰ متر بنا، جنوبی و آفتاب‌گیر.',updatedAt:now-4*DAY}},1),
+    P({id:'p3',title:'کلنگی فرمانیه — ۵۰۰ متر',dt:'sale',pt:'old',hood:'فرمانیه',land:500,area:220,yr:1375,price:15e10,own:'o3',ag:'a1',sw:20,sb:2,lat:35.7989,lng:51.4658,zoom:16,floors:[{id:uid(),name:'همکف',area:120,rooms:2},{id:uid(),name:'طبقه ۱',area:100,rooms:2}],
+      pay:{methods:['cash','barter'],method:'cash',cash:6e10,down:0,instTotal:0,count:0,barterValue:9e10,note:'تهاتر با دو واحد آپارتمان در سعادت‌آباد'},
+      addr:'فرمانیه، کوچه شهید یاسمی',desc:'بر ۲۰ متر، مناسب ساخت ۷ طبقه.',deed:'pending',dnote:'در حال تفکیک سند',orient:'north',permit:{has:true,area:3500,roofs:7,builtArea:2800,note:'پروانه ۷ سقف صادر شده؛ تمدید تا پایان سال جاری.'},ad:{on:true,title:'کلنگی ۵۰۰ متری فرمانیه با پروانه ۷ سقف',note:'پروانه ۳۵۰۰ متری، ۷ سقف، زیربنای مجاز ۲۸۰۰ متر.',updatedAt:now-DAY},
       fu:{on:true,title:'استعلام تفکیک سند کلنگی فرمانیه',status:'pending',priority:'urgent',kind:'doc',agentId:'a1',customerId:'',next:dISO(now-2*DAY),time:'09:00',note:'پرونده تفکیک در شهرداری منطقه ۱ گیر کرده؛ حضوری پیگیری شود.',createdAt:now-6*DAY,updatedAt:now-3*DAY,doneAt:0,notified:false,reminded:false,log:[{id:uid(),t:now-3*DAY,kind:'doc',txt:'به شهرداری مراجعه شد؛ گفتند نامهٔ اداره ثبت لازم است.',by:'سارا محمدی'},{id:uid(),t:now-6*DAY,kind:'owner',txt:'مالک قول داد مدارک تفکیک را تا آخر هفته برساند.',by:'سارا محمدی'}]}},2),
-    P({id:'p4',title:'پیش‌فروش برج سعادت‌آباد',dt:'presale',pt:'apartment',hood:'سعادت‌آباد',area:140,bed:2,fl:12,yr:1406,price:21e9,own:'o5',ag:'a3',sw:24,sb:0,lat:35.7802,lng:51.3722,zoom:15,feats:['آسانسور','پارکینگ','لابی','نگهبانی'],pay:{method:'install',down:7e9,count:8,note:''},addr:'سعادت‌آباد، میدان کاج',desc:'تحویل ۱۸ ماهه، سازنده نام‌آشنا.',deed:'pending',dnote:'سند پس از پایان‌کار',orient:'south',permit:{has:true,area:12000,roofs:14,builtArea:9800}},3),
-    P({id:'p5',title:'اجاره آپارتمان شهرک غرب',dt:'rent',pt:'apartment',hood:'شهرک غرب',area:110,bed:2,fl:3,yr:1395,mort:8e8,rent:25e6,own:'o4',ag:'a4',sw:10,sb:0,lat:35.7649,lng:51.3651,zoom:16,feats:['آسانسور','پارکینگ','انباری'],addr:'شهرک غرب، فاز ۲',desc:'بازسازی کامل، تخلیه فوری.',deed:'ready',orient:'east',ad:{on:true,title:'اجاره ۱۱۰ متری شهرک غرب — تخلیه فوری',note:'بازسازی کامل، شرقی و پرنور، پارکینگ و انباری.',updatedAt:now-3*DAY}},4),
-    P({id:'p6',title:'مشارکت در ساخت الهیه',dt:'partner',pt:'old',hood:'الهیه',land:600,area:260,yr:1370,price:18e10,share:60,pnote:'سهم مالک ۶۰٪ + بلاعوض ۵ میلیارد',own:'o6',ag:'a2',st:'negotiating',sw:25,sb:3,lat:35.7975,lng:51.4256,zoom:16,floors:[{id:uid(),name:'همکف',area:140,rooms:2},{id:uid(),name:'طبقه ۱',area:120,rooms:2}],addr:'الهیه، خیابان مریم شرقی',desc:'بر ۲۵ متر، دستور نقشه ۸ طبقه.',deed:'contract',dnote:'قولنامه‌ای با وکالت بلاعزل',orient:'csouth',fronts:[25,14],permit:{has:true,area:4200,roofs:8,builtArea:3600,note:'دستور نقشه ۸ طبقه؛ کمیسیون ماده ۵ تأیید شده.'},
+    P({id:'p4',title:'پیش‌فروش برج سعادت‌آباد',dt:'presale',pt:'apartment',hood:'سعادت‌آباد',area:140,bed:2,fl:12,fcount:14,upf:6,units:84,yr:1406,price:21e9,own:'o5',ag:'a3',sw:24,sb:0,lat:35.7802,lng:51.3722,zoom:15,feats:['آسانسور','پارکینگ','لابی','نگهبانی'],
+      pay:{methods:['install'],method:'install',cash:0,down:7e9,instTotal:14e9,count:8,barterValue:0,note:''},
+      addr:'سعادت‌آباد، میدان کاج',desc:'تحویل ۱۸ ماهه، سازنده نام‌آشنا.',deed:'pending',dnote:'سند پس از پایان‌کار',orient:'south',permit:{has:true,area:12000,roofs:14,builtArea:9800,note:''}},3),
+    P({id:'p5',title:'اجاره آپارتمان شهرک غرب',dt:'rent',pt:'apartment',hood:'شهرک غرب',area:110,bed:2,fl:3,fcount:5,upf:2,units:10,yr:1395,mort:8e8,rent:25e6,own:'o4',ag:'a4',sw:10,sb:0,lat:35.7649,lng:51.3651,zoom:16,feats:['آسانسور','پارکینگ','انباری'],addr:'شهرک غرب، فاز ۲',desc:'بازسازی کامل، تخلیه فوری.',deed:'ready',orient:'east',
+      pay:{methods:['cash'],method:'cash',cash:825e6,down:0,instTotal:0,count:0,barterValue:0,note:''},
+      ad:{on:true,title:'اجاره ۱۱۰ متری شهرک غرب — تخلیه فوری',note:'بازسازی کامل، شرقی و پرنور، طبقه ۳ از ۵، پارکینگ و انباری.',updatedAt:now-3*DAY}},4),
+    P({id:'p6',title:'مشارکت در ساخت الهیه',dt:'partner',pt:'old',hood:'الهیه',land:600,area:260,yr:1370,price:18e10,share:60,pnote:'سهم مالک ۶۰٪ + بلاعوض ۵ میلیارد',own:'o6',ag:'a2',st:'negotiating',sw:25,sb:3,lat:35.7975,lng:51.4256,zoom:16,floors:[{id:uid(),name:'همکف',area:140,rooms:2},{id:uid(),name:'طبقه ۱',area:120,rooms:2}],addr:'الهیه، خیابان مریم شرقی',desc:'بر ۲۵ متر، دستور نقشه ۸ طبقه.',deed:'contract',dnote:'قولنامه‌ای با وکالت بلاعزل',orient:'csouth',fronts:[25,14],
+      pay:{methods:['cash','install','barter'],method:'cash',cash:3e10,down:2e10,instTotal:4e10,count:10,barterValue:9e10,note:'تهاتر با یک واحد ۱۲۰ متری در فرمانیه'},
+      permit:{has:true,area:4200,roofs:8,builtArea:3600,note:'دستور نقشه ۸ طبقه؛ کمیسیون ماده ۵ تأیید شده.'},
       fu:{on:true,title:'پاسخ شرکت پارس درباره درصد مشارکت',status:'waiting',priority:'high',kind:'meeting',agentId:'a2',customerId:'c4',next:dISO(now+2*DAY),time:'16:00',note:'پیشنهاد ۶۰٪ ارسال شده؛ منتظر پاسخ هیئت‌مدیره هستیم.',createdAt:now-5*DAY,updatedAt:now-DAY,doneAt:0,notified:false,reminded:false,log:[{id:uid(),t:now-DAY,kind:'sms',txt:'پیشنهادنامه و نقشهٔ پیشنهادی در واتساپ ارسال شد.',by:'امیر رستمی'},{id:uid(),t:now-5*DAY,kind:'meeting',txt:'جلسهٔ اول با مدیر فنی شرکت برگزار شد.',by:'امیر رستمی'}]}},5),
     P({id:'p7',title:'ویلای تریپلکس نیاوران',dt:'sale',pt:'villa',hood:'نیاوران',land:550,vs:'triplex',yr:1400,price:21e10,own:'o2',ag:'a1',sw:16,sb:2,lat:35.8156,lng:51.4712,zoom:16,floors:[{id:uid(),name:'زیرزمین',area:150,rooms:0},{id:uid(),name:'همکف',area:150,rooms:1},{id:uid(),name:'طبقه ۱',area:140,rooms:3}],feats:['استخر','روف‌گاردن','نگهبانی','پارکینگ','بالکن / تراس','سونا'],addr:'نیاوران، خیابان پورابتهاج',desc:'زیرزمین مشاعات آبی، ۳ خواب مستر.',deed:'ready',orient:'north',ad:{on:true,title:'تریپلکس ۵۵۰ متری نیاوران — سند آماده',note:'۴۴۰ متر بنا در سه طبقه، استخر و روف‌گاردن.',updatedAt:now-5*DAY}},6),
-    P({id:'p8',title:'مغازه تجاری پاسداران',dt:'sale',pt:'commercial',hood:'پاسداران',area:85,fl:0,yr:1390,price:45e9,own:'o3',ag:'a3',st:'negotiating',sw:30,sb:0,lat:35.7625,lng:51.4498,zoom:16,feats:['پارکینگ'],addr:'پاسداران، بوستان نهم',desc:'بر ۸ متر اصلی، پاخور عالی.',deed:'ready',dnote:'ملکیت و سرقفلی یکجا',orient:'west',comm:{has:true,area:85,kind:'perm'},ad:{on:true,title:'مغازه ۸۵ متری پاسداران — تجاری دائم',note:'بر ۸ متر اصلی، تجاری دائم، ملکیت و سرقفلی یکجا.',updatedAt:now-6*DAY},
+    P({id:'p8',title:'مغازه تجاری پاسداران',dt:'sale',pt:'commercial',hood:'پاسداران',area:85,fl:0,fcount:5,upf:3,units:15,yr:1390,price:45e9,own:'o3',ag:'a3',st:'negotiating',sw:30,sb:0,lat:35.7625,lng:51.4498,zoom:16,feats:['پارکینگ'],addr:'پاسداران، بوستان نهم',desc:'بر ۸ متر اصلی، پاخور عالی.',deed:'ready',dnote:'ملکیت و سرقفلی یکجا',orient:'west',comm:{has:true,area:85,kind:'perm'},
+      pay:{methods:['cash','barter'],method:'cash',cash:3e10,down:0,instTotal:0,count:0,barterValue:15e9,note:'تهاتر با یک خودرو تجاری'},
+      ad:{on:true,title:'مغازه ۸۵ متری پاسداران — تجاری دائم',note:'بر ۸ متر اصلی، تجاری دائم، ملکیت و سرقفلی یکجا.',updatedAt:now-6*DAY},
       fu:{on:true,title:'وصول کمیسیون مغازه پاسداران',status:'pending',priority:'med',kind:'price',agentId:'a3',customerId:'c8',next:dISO(now+4*DAY),time:'11:00',note:'مبایعه‌نامه امضا شده؛ کمیسیون هنوز وصول نشده است.',createdAt:now-8*DAY,updatedAt:now-8*DAY,doneAt:0,notified:false,reminded:false,log:[{id:uid(),t:now-8*DAY,kind:'meeting',txt:'جلسهٔ مبایعه‌نامه در دفتر برگزار شد.',by:'نگار کاویانی'}]}},7),
-    P({id:'p9',title:'واحد اداری قیطریه',dt:'sale',pt:'office',hood:'قیطریه',area:120,fl:2,yr:1397,price:32e9,own:'o5',ag:'a4',st:'done',sw:18,sb:0,lat:35.7943,lng:51.4569,zoom:16,feats:['آسانسور','پارکینگ','لابی'],addr:'قیطریه، بلوار اندرزگو',desc:'موقعیت اداری، ۲ پارکینگ سندی.',deed:'ready',orient:'north',
+    P({id:'p9',title:'واحد اداری قیطریه',dt:'sale',pt:'office',hood:'قیطریه',area:120,fl:2,fcount:5,upf:4,units:20,yr:1397,price:32e9,own:'o5',ag:'a4',st:'done',sw:18,sb:0,lat:35.7943,lng:51.4569,zoom:16,feats:['آسانسور','پارکینگ','لابی'],addr:'قیطریه، بلوار اندرزگو',desc:'موقعیت اداری، ۲ پارکینگ سندی.',deed:'ready',orient:'north',
       fu:{on:true,title:'تسویه کمیسیون واحد اداری قیطریه',status:'done',priority:'low',kind:'other',agentId:'a4',customerId:'c4',next:dISO(now-6*DAY),time:'10:00',note:'کمیسیون کامل وصول و تسویه شد.',createdAt:now-70*DAY,updatedAt:now-6*DAY,doneAt:now-6*DAY,notified:true,reminded:true,log:[{id:uid(),t:now-6*DAY,kind:'other',txt:'کمیسیون ۳۲۰ میلیون تومان وصول و پرونده بسته شد.',by:'حسین فرهادی'}]}},8),
-    P({id:'p10',title:'آپارتمان اقدسیه ۱۵۵ متری',dt:'sale',pt:'apartment',hood:'اقدسیه',area:155,bed:3,fl:5,yr:1399,price:52e9,own:'o4',ag:'a5',sw:14,sb:2,lat:35.8083,lng:51.4835,zoom:16,feats:['آسانسور','پارکینگ','انباری','بالکن / تراس'],addr:'اقدسیه، خیابان موحد دانش',desc:'تک‌واحدی، نور جنوبی-شمالی.',deed:'contract',dnote:'قولنامه‌ای — سند در راه',orient:'south',comm:{has:true,area:18,kind:'temp'}},9),
-    P({id:'p11',title:'مجموعه آپارتمان ۲۴ واحدی سعادت‌آباد',dt:'sale',pt:'complex',hood:'سعادت‌آباد',land:820,area:3100,units:24,fcount:6,yr:1402,price:480e9,own:'o6',ag:'a2',sw:24,sb:2,lat:35.7815,lng:51.3705,zoom:16,orient:'cnorth',fronts:[24,15],feats:['آسانسور','پارکینگ','لابی','نگهبانی','روف‌گاردن'],addr:'سعادت‌آباد، بلوار دریا',desc:'۲۴ واحد در ۶ طبقه، دو آسانسور، پارکینگ کامل؛ فروش یکجا یا تفکیکی.',deed:'ready',dnote:'سند مادر تک‌برگ — آماده تفکیک',permit:{has:true,area:4100,roofs:6,builtArea:3100,note:'پروانه ۶ سقف روی ۸۲۰ متر زمین؛ پایان‌کار صادر شده.'},ad:{on:true,title:'مجموعه ۲۴ واحدی سعادت‌آباد — دونبش شمالی',note:'۳۱۰۰ متر بنا، ۲۴ واحد، دو بر ۲۴ و ۱۵ متری، پایان‌کار صادر.',updatedAt:now-DAY},
+    P({id:'p10',title:'آپارتمان اقدسیه ۱۵۵ متری',dt:'sale',pt:'apartment',hood:'اقدسیه',area:155,bed:3,fl:5,fcount:6,upf:3,units:18,yr:1399,price:52e9,own:'o4',ag:'a5',sw:14,sb:2,lat:35.8083,lng:51.4835,zoom:16,feats:['آسانسور','پارکینگ','انباری','بالکن / تراس'],addr:'اقدسیه، خیابان موحد دانش',desc:'تک‌واحدی، نور جنوبی-شمالی.',deed:'contract',dnote:'قولنامه‌ای — سند در راه',orient:'south',comm:{has:true,area:18,kind:'temp'}},9),
+    P({id:'p11',title:'مجموعه آپارتمان ۲۴ واحدی سعادت‌آباد',dt:'sale',pt:'complex',hood:'سعادت‌آباد',land:820,area:3100,units:24,upf:4,fcount:6,yr:1402,price:480e9,own:'o6',ag:'a2',sw:24,sb:2,lat:35.7815,lng:51.3705,zoom:16,orient:'cnorth',fronts:[24,15],feats:['آسانسور','پارکینگ','لابی','نگهبانی','روف‌گاردن'],addr:'سعادت‌آباد، بلوار دریا',desc:'۲۴ واحد در ۶ طبقه (۴ واحد در هر طبقه)، دو آسانسور، پارکینگ کامل؛ فروش یکجا یا تفکیکی.',deed:'ready',dnote:'سند مادر تک‌برگ — آماده تفکیک',
+      pay:{methods:['cash','install','barter'],method:'cash',cash:2e11,down:5e10,instTotal:13e10,count:12,barterValue:1e11,note:'تهاتر با سه واحد تجاری در پاسداران'},
+      permit:{has:true,area:4100,roofs:6,builtArea:3100,note:'پروانه ۶ سقف روی ۸۲۰ متر زمین؛ پایان‌کار صادر شده.'},ad:{on:true,title:'مجموعه ۲۴ واحدی سعادت‌آباد — دونبش شمالی',note:'۳۱۰۰ متر بنا، ۲۴ واحد در ۶ طبقه (۴ واحد در هر طبقه)، دو بر ۲۴ و ۱۵ متری.',updatedAt:now-DAY},
       fu:{on:true,title:'بازدید فنی مجموعه ۲۴ واحدی با کارشناس',status:'active',priority:'high',kind:'visit',agentId:'a2',customerId:'c4',next:dISO(now+DAY),time:'10:00',note:'کارشناس فنی شرکت پارس برای بررسی سازه و پایان‌کار می‌آید.',createdAt:now-DAY,updatedAt:now-2*36e5,doneAt:0,notified:false,reminded:false,log:[{id:uid(),t:now-2*36e5,kind:'call',txt:'بازدید فنی برای فردا ساعت ۱۰ هماهنگ شد.',by:'امیر رستمی'}]}},10)
   ];
   properties.forEach(p=>{if(p.floors.length)p.area=p.floors.reduce((s,f)=>s+(+f.area||0),0)});
@@ -2815,14 +2970,14 @@ function seed(){
     {id:'c8',code:'C-2008',name:'هومن برزگر',phone:'09128889900',role:'buyer',stage:'follow',source:'مراجعه حضوری',agentId:'a3',budgetMin:38e9,budgetMax:45e9,req:{deal:'buy',propType:'commercial',minArea:60,hoods:['پاسداران']},note:'قرارداد در انتظار وصول.',followups:[{id:uid(),t:now-DAY,type:'meeting',txt:'جلسه مبایعه‌نامه برگزار شد.'}],createdAt:now-20*DAY,lastContact:now-DAY}
   ];
   const deals=[
-    {id:'d1',code:'D-3001',propertyId:'p1',customerId:'c1',agentId:'a1',stage:'negotiate',value:685e8,commission:685e6,note:'تخفیف ۲٪ مطرح شود.',createdAt:now-6*DAY,updatedAt:now-DAY,order:1,byUsername:'sara'},
-    {id:'d2',code:'D-3002',propertyId:'p7',customerId:'c3',agentId:'a2',stage:'visit',value:21e10,commission:21e8,note:'',createdAt:now-4*DAY,updatedAt:now-6*36e5,order:1,byUsername:'admin'},
+    {id:'d1',code:'D-3001',propertyId:'p1',customerId:'c1',agentId:'a1',stage:'negotiate',value:685e8,commission:3425e5,note:'تخفیف ۲٪ مطرح شود.',createdAt:now-6*DAY,updatedAt:now-DAY,order:1,byUsername:'sara'},
+    {id:'d2',code:'D-3002',propertyId:'p7',customerId:'c3',agentId:'a2',stage:'visit',value:21e10,commission:105e7,note:'',createdAt:now-4*DAY,updatedAt:now-6*36e5,order:1,byUsername:'admin'},
     {id:'d3',code:'D-3003',propertyId:'p5',customerId:'c2',agentId:'a4',stage:'contract',value:825e6,commission:175e5,note:'',createdAt:now-5*DAY,updatedAt:now-2*DAY,order:1,byUsername:'sara'},
-    {id:'d4',code:'D-3004',propertyId:'p4',customerId:'c5',agentId:'a3',stage:'contact',value:21e9,commission:21e7,note:'',createdAt:now-3*DAY,updatedAt:now-3*DAY,order:1,byUsername:'admin'},
-    {id:'d5',code:'D-3005',propertyId:'p6',customerId:'c4',agentId:'a1',stage:'negotiate',value:18e10,commission:2e9,note:'',createdAt:now-2*DAY,updatedAt:now-DAY,order:2,byUsername:'admin'},
-    {id:'d6',code:'D-3006',propertyId:'p9',customerId:'c4',agentId:'a4',stage:'settled',value:32e9,commission:32e7,note:'',createdAt:now-70*DAY,updatedAt:now-65*DAY,order:1,byUsername:'admin'},
-    {id:'d7',code:'D-3007',propertyId:'p10',customerId:'c7',agentId:'a5',stage:'lead',value:52e9,commission:52e7,note:'مشتری جدید — بازدید هماهنگ شود.',createdAt:now-DAY,updatedAt:now-DAY,order:1,byUsername:'sara'},
-    {id:'d8',code:'D-3008',propertyId:'p11',customerId:'c4',agentId:'a2',stage:'contact',value:480e9,commission:48e8,note:'بررسی خرید یکجای مجموعه ۲۴ واحدی.',createdAt:now-DAY,updatedAt:now-DAY,order:2,byUsername:'admin'}
+    {id:'d4',code:'D-3004',propertyId:'p4',customerId:'c5',agentId:'a3',stage:'contact',value:21e9,commission:105e6,note:'',createdAt:now-3*DAY,updatedAt:now-3*DAY,order:1,byUsername:'admin'},
+    {id:'d5',code:'D-3005',propertyId:'p6',customerId:'c4',agentId:'a1',stage:'negotiate',value:18e10,commission:9e8,note:'',createdAt:now-2*DAY,updatedAt:now-DAY,order:2,byUsername:'admin'},
+    {id:'d6',code:'D-3006',propertyId:'p9',customerId:'c4',agentId:'a4',stage:'settled',value:32e9,commission:16e7,note:'',createdAt:now-70*DAY,updatedAt:now-65*DAY,order:1,byUsername:'admin'},
+    {id:'d7',code:'D-3007',propertyId:'p10',customerId:'c7',agentId:'a5',stage:'lead',value:52e9,commission:26e7,note:'مشتری جدید — بازدید هماهنگ شود.',createdAt:now-DAY,updatedAt:now-DAY,order:1,byUsername:'sara'},
+    {id:'d8',code:'D-3008',propertyId:'p11',customerId:'c4',agentId:'a2',stage:'contact',value:480e9,commission:24e8,note:'بررسی خرید یکجای مجموعه ۲۴ واحدی.',createdAt:now-DAY,updatedAt:now-DAY,order:2,byUsername:'admin'}
   ];
   const soon=new Date(Date.now()+45*6e4);
   const visits=[
@@ -2842,20 +2997,20 @@ function seed(){
   ];
   const contracts=[
     {id:'k1',code:'K-4001',dealId:'d3',propertyId:'p5',customerId:'c2',type:'rent',date:dISO(now-20*DAY),amount:825e6,mortgage:8e8,rent:25e6,commission:175e5,tracking:'TR-1405-8821',collected:true,createdAt:now-20*DAY,byUsername:'sara'},
-    {id:'k2',code:'K-4002',dealId:'d6',propertyId:'p9',customerId:'c4',type:'sale',date:dISO(now-70*DAY),amount:32e9,mortgage:0,rent:0,commission:32e7,tracking:'TR-1405-7714',collected:true,createdAt:now-70*DAY,byUsername:'admin'},
-    {id:'k3',code:'K-4003',dealId:'',propertyId:'p8',customerId:'c8',type:'sale',date:dISO(now-8*DAY),amount:45e9,mortgage:0,rent:0,commission:45e7,tracking:'',collected:false,createdAt:now-8*DAY,byUsername:'sara'},
+    {id:'k2',code:'K-4002',dealId:'d6',propertyId:'p9',customerId:'c4',type:'sale',date:dISO(now-70*DAY),amount:32e9,mortgage:0,rent:0,commission:16e7,tracking:'TR-1405-7714',collected:true,createdAt:now-70*DAY,byUsername:'admin'},
+    {id:'k3',code:'K-4003',dealId:'',propertyId:'p8',customerId:'c8',type:'sale',date:dISO(now-8*DAY),amount:45e9,mortgage:0,rent:0,commission:225e6,tracking:'',collected:false,createdAt:now-8*DAY,byUsername:'sara'},
     {id:'k4',code:'K-4004',dealId:'',propertyId:'p10',customerId:'c2',type:'rent',date:dISO(now-100*DAY),amount:7e8,mortgage:6e8,rent:2e7,commission:14e6,tracking:'TR-1405-5120',collected:true,createdAt:now-100*DAY,byUsername:'admin'},
     {id:'k5',code:'K-4005',dealId:'',propertyId:'p1',customerId:'c7',type:'rent',date:dISO(now-140*DAY),amount:15e8,mortgage:12e8,rent:3e7,commission:21e6,tracking:'TR-1404-9902',collected:true,createdAt:now-140*DAY,byUsername:'admin'},
-    {id:'k6',code:'K-4006',dealId:'',propertyId:'p2',customerId:'c3',type:'sale',date:dISO(now-14*DAY),amount:95e9,mortgage:0,rent:0,commission:95e7,tracking:'TR-1405-9931',collected:false,createdAt:now-14*DAY,byUsername:'sara'}
+    {id:'k6',code:'K-4006',dealId:'',propertyId:'p2',customerId:'c3',type:'sale',date:dISO(now-14*DAY),amount:95e9,mortgage:0,rent:0,commission:475e6,tracking:'TR-1405-9931',collected:false,createdAt:now-14*DAY,byUsername:'sara'}
   ];
-  return {meta:{version:'13.0',updatedAt:now,codeScheme:'typed-v1'},
+  return {meta:{version:'15.0',updatedAt:now,codeScheme:'typed-v1'},
     settings:{calSystem:'jalali',theme:'sand',map:{source:'google',neshanKey:'',customUrl:'',cache:true},agency:{name:'آژانس املاک ملک‌یار',phone:'021-22334455',address:'تهران، سعادت‌آباد، میدان کاج، پلاک ۱۲',lat:35.7802,lng:51.3722},rates:{salePct:.5,rentPct:35,convertPct:3},notif:{enabled:true,leadMin:15,sound:true}},
     agents,owners,neighborhoods:hoods,customFeatures:['شارژر خودرو برقی','سیستم هوشمند BMS'],properties,customers,deals,visits,tasks,contracts,notifications:[],
-    savedViews:[{id:uid(),name:'ویلایی‌های سند آماده',f:{...PF_DEF,deal:'sale',type:'villa',deed:'ready',sort:'pd'}},{id:uid(),name:'مجموعه‌های آپارتمانی',f:{...PF_DEF,type:'complex',sort:'pd'}},{id:uid(),name:'فایل‌های در پیگیری',f:{...PF_DEF,follow:'yes',sort:'new'}}],
-    events:[{t:now-2*36e5,txt:'پیگیری بازدید فنی مجموعه ۲۴ واحدی ثبت شد',i:'📌'},{t:now-DAY,txt:'پروانه ۷ سقف کلنگی فرمانیه ثبت شد',i:'🏗'},{t:now-2*DAY,txt:'موقعیت فایل‌ها روی نقشه ثبت شد',i:'🗺'}]};
+    savedViews:[{id:uid(),name:'ویلایی‌های سند آماده',f:{...PF_DEF,deal:'sale',type:'villa',deed:'ready',sort:'pd'}},{id:uid(),name:'پرداخت ترکیبی',f:{...PF_DEF,payMode:'multi',sort:'pd'}},{id:uid(),name:'مجموعه‌های ۲۰ واحد به بالا',f:{...PF_DEF,umin:'20',sort:'ud'}},{id:uid(),name:'فایل‌های در پیگیری',f:{...PF_DEF,follow:'yes',sort:'new'}}],
+    events:[{t:now-2*36e5,txt:'کمیسیون خودکار، پرداخت چندگانه و ثبت طبقات/واحدها فعال شد',i:'💰'},{t:now-DAY,txt:'پروانه ۷ سقف کلنگی فرمانیه ثبت شد',i:'🏗'},{t:now-2*DAY,txt:'موقعیت فایل‌ها روی نقشه ثبت شد',i:'🗺'}]};
 }
 function migrate(d){
-  d=d||{};d.meta=d.meta||{version:'13.0',updatedAt:Date.now()};
+  d=d||{};d.meta=d.meta||{version:'15.0',updatedAt:Date.now()};
   d.settings=d.settings||{};
   d.settings.agency=Object.assign({name:'آژانس',phone:'',address:'',lat:35.7802,lng:51.3722},d.settings.agency||{});
   d.settings.rates=Object.assign({salePct:.5,rentPct:35,convertPct:3},d.settings.rates||{});
@@ -2870,11 +3025,28 @@ function migrate(d){
   d.agents.forEach(a=>{a.color=AVC[a.color]?a.color:'teal';a.note=a.note||'';a.createdAt=a.createdAt||Date.now()});
   d.owners.forEach(o=>{o.color=AVC[o.color]?o.color:'gold';o.note=o.note||'';o.createdAt=o.createdAt||Date.now()});
   d.properties.forEach(p=>{
-    p.payment=p.payment||{method:'cash',down:0,count:0,note:''};
+    /* ---- پرداخت: سازگاری تک‌روشی قدیمی + چندروشی جدید ---- */
+    const old=p.payment||{};
+    let M=Array.isArray(old.methods)?old.methods.filter(x=>PAY[x]):[];
+    if(!M.length&&PAY[old.method])M=[old.method];
+    if(!M.length)M=['cash'];
+    M=PAY_KEYS.filter(k=>M.includes(k));
+    p.payment={methods:M,method:M[0],cash:+old.cash||0,down:+old.down||0,instTotal:+old.instTotal||0,count:+old.count||0,barterValue:+old.barterValue||0,note:old.note||''};
+    if(!Array.isArray(old.methods)){
+      const tot=p.dealType==='rent'?(+p.mortgage||0)+(+p.rent||0):(+p.price||0);
+      if(M.includes('cash')&&!p.payment.cash&&M.length===1)p.payment.cash=Math.max(0,tot);
+      if(M.includes('install')&&!p.payment.instTotal&&tot)p.payment.instTotal=Math.max(0,tot-(p.payment.down||0));
+      if(!p.payment.count&&M.includes('install'))p.payment.count=12;
+    }
     p.floors=Array.isArray(p.floors)?p.floors:[];p.photos=Array.isArray(p.photos)?p.photos:[];
     p.features=p.features||[];p.history=p.history||[];p.villaStyle=p.villaStyle||'';
     p.landArea=+p.landArea||0;p.area=+p.area||0;
-    p.units=+p.units||0;p.floorCount=+p.floorCount||0;
+    /* ---- طبقات و واحدها ---- */
+    p.units=Math.max(0,+p.units||0);
+    p.unitsPerFloor=Math.max(0,+p.unitsPerFloor||0);
+    p.floorCount=Math.max(0,+p.floorCount||0);
+    if(!p.unitsPerFloor&&p.units&&p.floorCount)p.unitsPerFloor=Math.max(1,Math.round(p.units/p.floorCount));
+    if(!p.units&&p.unitsPerFloor&&p.floorCount)p.units=p.unitsPerFloor*p.floorCount;
     p.fronts=Array.isArray(p.fronts)?p.fronts.map(x=>+x||0):[0,0];
     p.streetWidth=+p.streetWidth||0;p.setback=+p.setback||0;
     p.lat=+p.lat||0;p.lng=+p.lng||0;p.zoom=clamp(+p.zoom||15,3,19);
@@ -2948,6 +3120,7 @@ const priceOf=p=>p.dealType==='rent'?(+p.mortgage||0)+(+p.rent||0)*(100/(db.sett
 const perBuilt=p=>{const b=built(p);return b&&p.price?Math.round(p.price/b):0};
 const perLand=p=>p.landArea&&p.price?Math.round(p.price/p.landArea):0;
 const perMeter=p=>perBuilt(p)||perLand(p);
+const perUnit=p=>unitsOf(p)&&p.price?Math.round(p.price/unitsOf(p)):0;
 const hasComm=p=>!!(p.commercial&&p.commercial.has);
 const hasPermit=p=>!!(p.permit&&p.permit.has);
 const isAd=p=>!!(p.ad&&p.ad.on);
@@ -2962,6 +3135,7 @@ const isCustomFeat=f=>((db&&db.customFeatures)||[]).includes(f);
 const myContracts=()=>db.contracts.filter(k=>seeAllComm()||k.createdBy===me.id);
 const canSeeDealComm=d=>seeAllComm()||d.createdBy===me.id;
 const commOfDeal=d=>canSeeDealComm(d)?short(d.commission||0)+' ت':'محرمانه';
+const rates=()=>Object.assign({salePct:.5,rentPct:35,convertPct:3},(db&&db.settings&&db.settings.rates)||{});
 const osmLink=p=>'https://www.openstreetmap.org/?mlat='+p.lat+'&mlng='+p.lng+'#map='+(p.zoom||16)+'/'+p.lat+'/'+p.lng;
 const gmapLink=p=>'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;
 const neshanLink=p=>'https://neshan.org/maps/@'+p.lat+','+p.lng+','+(p.zoom||16)+'z';
@@ -3111,6 +3285,7 @@ async function askNotifPerm(){
 }
 /* ================= money ================= */
 const priceBindings={};
+const _priceBound=new Set();
 function formatMoneyInput(el){
   const pos=el.selectionStart??el.value.length;
   const before=el.value.slice(0,pos).replace(/\D/g,'').length;
@@ -3121,19 +3296,132 @@ function formatMoneyInput(el){
   try{el.setSelectionRange(p,p)}catch(e){}
   return n;
 }
-const _priceBound=new Set();
 function bindPrice(id,cb){
   if(_priceBound.has(id))return;
   const el=document.getElementById(id);if(!el)return;
   _priceBound.add(id);
   const holder=el.closest('.pf'),w=holder?holder.querySelector('.pw'):null;
-  const run=()=>{const n=formatMoneyInput(el);if(w)w.textContent=n?num2words(n)+' تومان':'—';if(cb)cb(n)};
+  const paint=n=>{if(w)w.textContent=n?num2words(n)+' تومان':'—'};
+  const run=()=>{const n=formatMoneyInput(el);paint(n);if(cb)cb(n)};
   el.addEventListener('input',run);
-  priceBindings[id]={get:()=>parsePrice(el.value),set:n=>{el.value=n?Number(n).toLocaleString('en-US'):'';if(w)w.textContent=n?num2words(n)+' تومان':'—';if(cb)cb(n||0)}};
+  priceBindings[id]={get:()=>parsePrice(el.value),set:n=>{el.value=n?Number(n).toLocaleString('en-US'):'';paint(n||0)}};
 }
-const pv=id=>priceBindings[id]?priceBindings[id].get():0;
-const ps=(id,n)=>priceBindings[id]&&priceBindings[id].set(n);
+const pv=id=>priceBindings[id]?priceBindings[id].get():parsePrice(val(id));
+const ps=(id,n)=>{if(priceBindings[id])priceBindings[id].set(n);else setVal(id,n?Number(n).toLocaleString('en-US'):'')};
 function cuBudgetSum(){const lo=pv('cu-budget-min'),hi=pv('cu-budget-max');html('cu-budget-sum',(lo||hi)?`🎯 بازهٔ بودجه: <b>${budgetText({budgetMin:lo,budgetMax:hi})}</b>`:'<span class="dim">🎯 بازهٔ بودجه را مشخص کن.</span>')}
+/* ================= COMMISSION ENGINE ================= */
+function pulseCalc(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse')}
+function dealCommInfo(){
+  const r=rates(),p=prop(val('dl-prop'));
+  if(p&&p.dealType==='rent'){
+    const mort=+p.mortgage||0,rent=+p.rent||0,tot=mort+rent;
+    const share=tot>0?clamp(rent/tot,0,1):1;
+    return {kind:'rent',pct:r.rentPct*2*share,rate:r.rentPct,sides:2,share,
+      base:'اجاره ماهانه (سهم '+fmt(Math.round(share*100))+'٪ از مبلغ کل)',prop:p};
+  }
+  return {kind:'sale',pct:r.salePct,rate:r.salePct,sides:1,share:1,base:'کل مبلغ معامله',prop:p};
+}
+function renderDealCalc(){
+  const box=document.getElementById('dl-calc');if(!box)return;
+  const i=dealCommInfo(),v=pv('dl-value'),c=pv('dl-comm');
+  const auto=Math.round(v*i.pct/100);
+  const pctTxt=(Math.round(i.pct*100)/100).toLocaleString('fa-IR');
+  const kindTxt=i.kind==='rent'?`اجاره · ${fmt(i.rate)}٪ هر طرف × ۲ طرف`:`فروش · ${fmt(i.rate)}٪ کل`;
+  box.innerHTML=`
+    <span>${i.kind==='rent'?'🏠':'💰'} <b>محاسبهٔ کمیسیون</b></span>
+    <span>نرخ: <b>${kindTxt}</b></span>
+    <span>مبنا: <b>${esc(i.base)}</b></span>
+    <span class="formula">${pctTxt}% × ${short(v)}</span>
+    <span>کمیسیون محاسبه‌شده: <b>${money(auto)}</b></span>
+    ${commManual.deal?`<span class="manual">✋ دستی: ${money(c)}</span>`:'<span class="auto">⚡ خودکار</span>'}
+    <button type="button" class="btn sm gh" data-act="comm-recalc" data-form="deal">↻ محاسبه مجدد</button>`;
+  const payBox=document.getElementById('dl-pay');
+  if(payBox)payBox.innerHTML=i.prop?payBreakHTML(i.prop)+unitBreakHTML(i.prop):'';
+}
+function calcDealComm(){
+  quietCalc(()=>{
+    const i=dealCommInfo(),v=pv('dl-value');
+    commManual.deal=false;
+    ps('dl-comm',Math.round(v*i.pct/100));
+    renderDealCalc();pulseCalc('dl-calc');
+  });
+}
+function ctCommInfo(){
+  const r=rates();
+  return val('ct-type')==='rent'
+    ?{kind:'rent',rate:r.rentPct,sides:2,base:'اجاره ماهانه'}
+    :{kind:'sale',rate:r.salePct,sides:1,base:'کل مبلغ معامله'};
+}
+function renderCtCalc(){
+  const box=document.getElementById('ct-calc');if(!box)return;
+  const i=ctCommInfo(),amt=pv('ct-amount'),mort=pv('ct-mortgage'),rent=pv('ct-rent'),c=pv('ct-comm');
+  const auto=i.kind==='rent'?Math.round(rent*i.rate/100*2):Math.round(amt*i.rate/100);
+  const formula=i.kind==='rent'?`${fmt(i.rate)}% × ${short(rent)} × 2`:`${fmt(i.rate)}% × ${short(amt)}`;
+  box.innerHTML=`
+    <span>${i.kind==='rent'?'🏠':'💰'} <b>محاسبهٔ کمیسیون</b></span>
+    <span>نرخ: <b>${i.kind==='rent'?fmt(i.rate)+'٪ هر طرف × ۲':fmt(i.rate)+'٪ کل'}</b></span>
+    <span>مبنا: <b>${i.base}</b></span>
+    <span class="formula">${formula}</span>
+    ${i.kind==='rent'?`<span>مبلغ کل = رهن + اجاره: <b>${money(mort+rent)}</b></span>`:''}
+    <span>کمیسیون محاسبه‌شده: <b>${money(auto)}</b></span>
+    ${commManual.cont?`<span class="manual">✋ دستی: ${money(c)}</span>`:'<span class="auto">⚡ خودکار</span>'}
+    <button type="button" class="btn sm gh" data-act="comm-recalc" data-form="cont">↻ محاسبه مجدد</button>`;
+}
+function calcCtComm(src){
+  quietCalc(()=>{
+    const i=ctCommInfo();
+    commManual.cont=false;
+    if(i.kind==='rent'){
+      let mort=pv('ct-mortgage'),rent=pv('ct-rent'),amt=pv('ct-amount');
+      if(src==='amount'){rent=Math.max(0,amt-mort);ps('ct-rent',rent)}
+      else{amt=mort+rent;ps('ct-amount',amt)}
+      ps('ct-comm',Math.round(rent*i.rate/100*2));
+    }else{
+      ps('ct-comm',Math.round(pv('ct-amount')*i.rate/100));
+    }
+    renderCtCalc();pulseCalc('ct-calc');
+  });
+}
+/* ================= PAY / UNIT BREAK ================= */
+function payBreakHTML(p){
+  const M=payMethods(p),q=payParts(p),tot=dealTotal(p),sum=paySum(p),diff=tot-sum;
+  const rows=[];
+  if(M.includes('cash'))rows.push(`<div class="pb"><span class="pi">💵</span><span>نقد</span><b>${money(q.cash)}</b></div>`);
+  if(M.includes('install')){
+    const per=q.count>0?Math.round(q.instTotal/q.count):0;
+    rows.push(`<div class="pb"><span class="pi">🗓</span><span>قسطی — پیش ${short(q.down)} + ${fmt(q.count)} قسط${per?' هر قسط '+short(per):''}</span><b>${money(q.down+q.instTotal)}</b></div>`);
+  }
+  if(M.includes('barter'))rows.push(`<div class="pb"><span class="pi">🔄</span><span>تهاتر${q.note?' — '+esc(q.note):''}</span><b>${money(q.barterValue)}</b></div>`);
+  const cls=!tot?'':diff===0?'ok':diff>0?'left':'over';
+  const state=!tot?'مبلغ معامله ثبت نشده':diff===0?'✅ کاملاً تسویه':diff>0?('باقیمانده '+money(diff)):('⚠️ اضافه بر مبلغ '+money(-diff));
+  const w=n=>tot>0?clamp(n/tot*100,0,100):0;
+  return `${rows.join('')}
+    <div class="pay-bal ${cls}"><span>جمع روش‌ها: <b>${money(sum)}</b></span><span>مبلغ معامله: <b>${money(tot)}</b></span>
+      <span class="bar">${M.includes('cash')?`<i class="b-cash" style="width:${w(q.cash)}%"></i>`:''}${M.includes('install')?`<i class="b-down" style="width:${w(q.down)}%"></i><i class="b-inst" style="width:${w(q.instTotal)}%"></i>`:''}${M.includes('barter')?`<i class="b-bar" style="width:${w(q.barterValue)}%"></i>`:''}</span>
+      <span>${state}</span></div>`;
+}
+function unitBreakHTML(p){
+  const u=unitsOf(p),upf=upfOf(p),fc=floorsOf(p),f=floorOf(p);
+  if(!u&&!upf&&!fc&&f===null)return '';
+  const calc=u&&upf&&fc?(u===upf*fc?'ok':'warn'):'';
+  const pu=perUnit(p);
+  return `<div class="unit-bal ${calc}">
+    <span>🏢 <b>${esc(floorLabel(p))}</b></span>
+    ${u?`<span>کل واحدها: <b>${fmt(u)}</b></span>`:''}
+    ${upf?`<span>واحد در هر طبقه: <b>${fmt(upf)}</b></span>`:''}
+    ${fc?`<span>طبقات: <b>${fmt(fc)}</b></span>`:''}
+    ${upf&&fc?`<span class="formula">${fmt(upf)} × ${fmt(fc)} = ${fmt(upf*fc)}</span>`:''}
+    ${pu?`<span>قیمت هر واحد ≈ <b>${money(pu)}</b></span>`:''}
+  </div>`;
+}
+function unitGridHTML(fc,upf,cur){
+  if(!fc||!upf||fc>40||upf>20)return '';
+  let h='';
+  for(let i=fc;i>=1;i--){
+    h+=`<span class="fl${cur!==null&&+cur===i?' cur':''}"><small>${fmt(i)}</small>${'<i></i>'.repeat(upf)}</span>`;
+  }
+  return h;
+}
 /* ================= MAP ENGINE ================= */
 const TILE=256;
 const MAP_SOURCES={
@@ -3651,7 +3939,7 @@ function renderAll(){badges();applyPerms();renderPage(current)}
 function countUp(el,n){if(!el)return;const t0=performance.now();const step=t=>{const k=clamp((t-t0)/650,0,1),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function renderDash(){
   txt('hero-title',db.settings.agency.name||'داشبورد آژانس');
-  txt('hero-hello',(me?me.name+' عزیز، خوش آمدید · ':'')+(seeAllComm()?'نمای مدیر: همهٔ کمیسیون‌ها · ':'کمیسیون‌های ثبت‌شدهٔ خودت · ')+'پیگیری‌ها، نقشهٔ آفلاین، آگهی‌ها و کاریز.');
+  txt('hero-hello',(me?me.name+' عزیز، خوش آمدید · ':'')+(seeAllComm()?'نمای مدیر: همهٔ کمیسیون‌ها · ':'کمیسیون‌های ثبت‌شدهٔ خودت · ')+'کمیسیون خودکار، پرداخت ترکیبی، طبقات و واحدها.');
   const act=db.properties.filter(p=>p.status==='active'||p.status==='negotiating').length;
   const ads=db.properties.filter(isAd);
   const fus=db.properties.filter(isFollow);
@@ -3675,6 +3963,25 @@ function renderDash(){
   const mmax=Math.max(1,...months.map(m=>m.col+m.pen));
   html('ch-bars',months.map(m=>`<div class="bc" title="${m.label} ${fmtY(m.y)}: وصول ${money(m.col)} / انتظار ${money(m.pen)}"><div class="stack" style="height:${Math.max(3,(m.col+m.pen)/mmax*100)}%"><div class="s1" style="flex:${m.col||0.0001}"></div><div class="s2" style="flex:${m.pen||0.0001}"></div></div><span class="bl">${m.label}</span></div>`).join(''));
   txt('ch-bars-scope',seeAllComm()?'نمای مدیر — کمیسیون همهٔ کاربران':'فقط کمیسیون‌های ثبت‌شده توسط '+me.name);
+  const totP=db.properties.length||1;
+  const pc=PAY_KEYS.map(k=>({k,n:db.properties.filter(p=>payMethods(p).includes(k)).length}));
+  const multiN=db.properties.filter(isMultiPay).length;
+  html('dash-pay',`<div class="row mb">${pc.map(x=>`<span class="chip c-${x.k==='cash'?'green':x.k==='install'?'blue':'violet'}">${PAY[x.k].i} ${PAY[x.k].t} — ${fmt(x.n)} فایل</span>`).join('')}<span class="chip c-gold">🔀 ترکیبی — ${fmt(multiN)}</span><div class="sp"></div><button class="btn sm gh" data-act="dash-pay-multi">چندروشی‌ها</button></div>
+    <div class="pay-bal"><span class="bar"><i class="b-cash" style="width:${pc[0].n/totP*100}%"></i><i class="b-inst" style="width:${pc[1].n/totP*100}%"></i><i class="b-bar" style="width:${pc[2].n/totP*100}%"></i></span><span class="xs dim">سهم هر روش از کل فایل‌ها</span></div>
+    <div class="pay-legend"><span><i style="background:var(--ok)"></i>نقد</span><span><i style="background:var(--blue)"></i>قسطی</span><span><i style="background:var(--violet)"></i>تهاتر</span></div>`);
+  const totalUnits=db.properties.reduce((s,p)=>s+unitsOf(p),0);
+  const withUnits=db.properties.filter(p=>unitsOf(p)>0);
+  const avgUpf=withUnits.length?Math.round(withUnits.reduce((s,p)=>s+(upfOf(p)||0),0)/withUnits.length):0;
+  const maxFc=db.properties.reduce((s,p)=>Math.max(s,floorsOf(p)),0);
+  html('dash-units',`<div class="row mb">
+      <span class="chip c-blue">🏘 مجموع واحدها — ${fmt(totalUnits)}</span>
+      <span class="chip c-cyan">📁 فایل دارای واحد — ${fmt(withUnits.length)}</span>
+      <span class="chip c-muted">🚪 میانگین واحد در طبقه — ${fmt(avgUpf)}</span>
+      <span class="chip c-violet">🧱 بلندترین ساختمان — ${fmt(maxFc)} طبقه</span>
+      <div class="sp"></div><button class="btn sm gh" data-act="dash-units-20">۲۰ واحد به بالا</button>
+    </div>
+    <div class="unit-bal"><span>مجموع واحدهای ثبت‌شده در همهٔ فایل‌ها: <b>${fmt(totalUnits)}</b></span><span class="xs dim">از ${fmt(withUnits.length)} فایل دارای شمارش واحد</span></div>
+    ${withUnits.length?`<div class="unit-grid">${withUnits.slice(0,6).map(p=>`<span class="fl${floorOf(p)!==null?' cur':''}"><small>${esc(p.code)}</small><span class="xs" style="font-weight:800">${fmt(unitsOf(p))} واحد</span></span>`).join('')}</div>`:''}`);
   const fuL=fus.filter(p=>p.follow.status!=='done'&&p.follow.status!=='canceled').sort((a,b)=>(followTS(a.follow)||9e15)-(followTS(b.follow)||9e15)).slice(0,4);
   html('dash-follow',fuL.length?fuL.map(p=>{const f=p.follow,st=followState(p),ag=agent(f.agentId||p.agentId);
     return `<div class="vitem${st==='late'?' canceled':st==='today'?' soon':''}"><span class="vt">${f.next?fmt(calParts(f.next).d)+' '+calNames()[calParts(f.next).m-1]:'—'}<br>${esc(f.time||'')}</span><div style="flex:1;min-width:150px"><b>${esc(followTitle(p))}</b><div class="xs dim">${esc(p.code)} · ${FKIND[f.kind].i} ${FKIND[f.kind].t} · 🧑‍💼 ${esc(ag?ag.name:'—')}</div></div>${fstatChip(f)}${fprioChip(f)}<span class="chip c-${st==='late'?'rose':st==='today'?'orange':'teal'}">${followWhenTxt(p)}</span>${can('edit')?`<button class="btn fu sm" data-act="follow-log" data-id="${p.id}">📝 ثبت</button>`:''}<button class="btn sm gh" data-act="prop-open" data-id="${p.id}">فایل</button></div>`}).join(''):'<div class="empty">پیگیری بازی نیست — روی کارت هر فایل دکمهٔ 📌 را بزن.</div>');
@@ -3683,7 +3990,7 @@ function renderDash(){
     return `<div class="vitem${t-Date.now()<36e5?' soon':''}"><span class="vt">${fmt(calParts(v.date).d)} ${calNames()[calParts(v.date).m-1]}<br>${esc(v.time)}</span><div style="flex:1"><b>${esc(p?p.title:'—')}</b><div class="xs dim">👤 ${esc(c?c.name:'—')} · ${esc(agent(v.agentId)?.name||'—')}</div></div><span class="chip c-${t-Date.now()<36e5?'orange':'cyan'}">${inFuture(t)}</span>${v.notified?'<span class="chip c-green">اعلان شد</span>':'<span class="chip c-muted">در انتظار</span>'}<button class="btn sm gh" data-act="page" data-page="visits">تقویم</button></div>`}).join(''):'<div class="empty">بازدید پیش‌رویی نیست.</div>');
   const adL=[...ads].sort((a,b)=>(b.ad.updatedAt||0)-(a.ad.updatedAt||0)).slice(0,6);
   html('dash-ads',adL.length?adL.map(p=>{const ph=p.photos[p.coverIdx]||p.photos[0];
-    return `<div class="ai">${ph?`<img src="${ph.data}" alt="">`:'<span class="av">🏠</span>'}<div style="flex:1"><b>${esc(adTitle(p))}</b><div class="xs dim">${esc(p.code)} · ${esc(p.neighborhood)} · ${DEED[p.deedType].t}${ORIENT[p.orientation]?' · '+ORIENT[p.orientation].t:''}${hasComm(p)?' · تجاری '+fmt(p.commercial.area)+' م²':''}${hasPermit(p)?' · پروانه '+fmt(p.permit.roofs)+' سقف':''}${hasGeo(p)?' · 🗺':''}${isFollow(p)?' · 📌':''}</div></div><span class="xs gold">${priceLine(p)}</span><button class="btn sm" data-act="prop-export" data-id="${p.id}">📤 خروجی</button><button class="btn sm gh" data-act="prop-open" data-id="${p.id}">مشاهده</button></div>`}).join(''):'<div class="empty">هنوز آگهی‌ای نداری — در فرم فایل تیک «آگهی» را بزن.</div>');
+    return `<div class="ai">${ph?`<img src="${ph.data}" alt="">`:'<span class="av">🏠</span>'}<div style="flex:1"><b>${esc(adTitle(p))}</b><div class="xs dim">${esc(p.code)} · ${esc(p.neighborhood)} · ${esc(floorLabel(p))}${unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':''}${hasComm(p)?' · تجاری '+fmt(p.commercial.area)+' م²':''}${hasGeo(p)?' · 🗺':''}${isFollow(p)?' · 📌':''}${isMultiPay(p)?' · 🔀':''}</div></div><span class="xs gold">${priceLine(p)}</span><button class="btn sm" data-act="prop-export" data-id="${p.id}">📤 خروجی</button><button class="btn sm gh" data-act="prop-open" data-id="${p.id}">مشاهده</button></div>`}).join(''):'<div class="empty">هنوز آگهی‌ای نداری — در فرم فایل تیک «آگهی» را بزن.</div>');
   const hot=db.customers.filter(c=>c.stage==='hot');
   html('hot-list',hot.length?hot.map(c=>`<div class="hi"><span class="av">${esc(initials(c.name))}</span><div style="flex:1"><b>${esc(c.name)}</b><div class="xs dim">${ROLES[c.role]} · بودجه ${budgetShort(c)} · ${ago(c.lastContact)}</div></div><a class="btn sm" href="tel:${esc(c.phone)}">📞 تماس</a></div>`).join(''):'<div class="empty">مشتری داغی نیست.</div>');
   const tt=db.tasks.filter(t=>!t.done&&t.due<=todayISO()).sort((a,b)=>a.due<b.due?-1:1);
@@ -3709,7 +4016,7 @@ function filteredProps(){
   if(f.pmin)L=L.filter(p=>priceOf(p)>=f.pmin);
   if(f.pmax)L=L.filter(p=>priceOf(p)<=f.pmax);
   const num=v=>v===''||v===null||v===undefined?null:+v;
-  const amin=num(f.amin),amax=num(f.amax),lmin=num(f.lmin),lmax=num(f.lmax),swmin=num(f.swmin),swmax=num(f.swmax),fmin=num(f.fmin),fmax=num(f.fmax),ymin=num(f.ymin),ymax=num(f.ymax),camin=num(f.camin),rmin=num(f.rmin),pamin=num(f.pamin),umin=num(f.umin);
+  const amin=num(f.amin),amax=num(f.amax),lmin=num(f.lmin),lmax=num(f.lmax),swmin=num(f.swmin),swmax=num(f.swmax),fmin=num(f.fmin),fmax=num(f.fmax),ymin=num(f.ymin),ymax=num(f.ymax),camin=num(f.camin),rmin=num(f.rmin),pamin=num(f.pamin),umin=num(f.umin),upfmin=num(f.upfmin),fcmin=num(f.fcmin);
   if(amin!==null)L=L.filter(p=>built(p)>=amin);
   if(amax!==null)L=L.filter(p=>built(p)<=amax);
   if(lmin!==null)L=L.filter(p=>(+p.landArea||0)>=lmin);
@@ -3717,9 +4024,11 @@ function filteredProps(){
   if(swmin!==null)L=L.filter(p=>streetOf(p)>=swmin);
   if(swmax!==null)L=L.filter(p=>streetOf(p)&&streetOf(p)<=swmax);
   if(+f.beds)L=L.filter(p=>(+p.bedrooms||0)>=+f.beds);
-  if(umin!==null)L=L.filter(p=>(+p.units||0)>=umin);
-  if(fmin!==null)L=L.filter(p=>p.floor!==''&&+p.floor>=fmin);
-  if(fmax!==null)L=L.filter(p=>p.floor!==''&&+p.floor<=fmax);
+  if(umin!==null)L=L.filter(p=>unitsOf(p)>=umin);
+  if(upfmin!==null)L=L.filter(p=>upfOf(p)>=upfmin);
+  if(fcmin!==null)L=L.filter(p=>floorsOf(p)>=fcmin);
+  if(fmin!==null)L=L.filter(p=>floorOf(p)!==null&&floorOf(p)>=fmin);
+  if(fmax!==null)L=L.filter(p=>floorOf(p)!==null&&floorOf(p)<=fmax);
   if(ymin!==null)L=L.filter(p=>(+p.year||0)>=ymin);
   if(ymax!==null)L=L.filter(p=>(+p.year||0)<=ymax);
   if(camin!==null)L=L.filter(p=>hasComm(p)&&(+p.commercial.area||0)>=camin);
@@ -3730,20 +4039,28 @@ function filteredProps(){
   if(f.villa)L=L.filter(p=>p.villaStyle===f.villa);
   if(f.agent)L=L.filter(p=>p.agentId===f.agent);
   if(f.owner)L=L.filter(p=>p.ownerId===f.owner);
-  if(f.pay.length)L=L.filter(p=>f.pay.includes(p.payment.method));
+  if(f.pay.length){
+    if(f.payMode==='all')L=L.filter(p=>f.pay.every(m=>payMethods(p).includes(m)));
+    else L=L.filter(p=>payMethods(p).some(m=>f.pay.includes(m)));
+  }
+  if(f.payMode==='multi')L=L.filter(isMultiPay);
   if(f.feats.length)L=L.filter(p=>f.feats.every(x=>p.features.includes(x)));
   if(f.photo)L=L.filter(p=>p.photos.length>0);
   if(f.floored)L=L.filter(p=>p.floors.length>0);
-  const S={new:(a,b)=>b.createdAt-a.createdAt,pd:(a,b)=>priceOf(b)-priceOf(a),pa:(a,b)=>priceOf(a)-priceOf(b),ad:(a,b)=>effArea(b)-effArea(a),ppa:(a,b)=>(perMeter(a)||1e18)-(perMeter(b)||1e18),ppd:(a,b)=>perMeter(b)-perMeter(a)};
+  const S={new:(a,b)=>b.createdAt-a.createdAt,pd:(a,b)=>priceOf(b)-priceOf(a),pa:(a,b)=>priceOf(a)-priceOf(b),ad:(a,b)=>effArea(b)-effArea(a),ud:(a,b)=>unitsOf(b)-unitsOf(a),ppa:(a,b)=>(perMeter(a)||1e18)-(perMeter(b)||1e18),ppd:(a,b)=>perMeter(b)-perMeter(a)};
   return L.sort(S[f.sort]||S.new);
 }
 function priceLine(p){if(p.dealType==='rent')return `رهن ${short(p.mortgage)} · اجاره ${short(p.rent)}`;if(p.dealType==='partner')return `ارزش ${short(p.price)} · سهم مالک ${fmt(p.partnerShare||0)}٪`;return money(p.price)}
 function metaLine(p){const b=built(p);
   if(p.propType==='land')return `${fmt(p.landArea)} م² زمین`;
-  if(p.propType==='complex')return `${fmt(p.landArea)} م² زمین · ${fmt(b)} م² بنا · ${fmt(p.units||0)} واحد${p.floorCount?' · '+fmt(p.floorCount)+' طبقه':''}`;
+  if(p.propType==='complex')return `${fmt(p.landArea)} م² زمین · ${fmt(b)} م² بنا · ${unitsLabel(p)||fmt(unitsOf(p))+' واحد'}`;
   if(p.propType==='villa')return `${fmt(p.landArea)} م² زمین · ${fmt(b)} م² بنا · ${VILLA[p.villaStyle]||'ویلایی'}`;
   if(p.propType==='old')return `${fmt(p.landArea)} م² زمین · ${fmt(b)} م² زیربنا`;
-  let s=`${fmt(b)} م²`;if(p.propType==='apartment')s+=` · ${fmt(p.bedrooms)} خواب · طبقه ${fmt(p.floor||0)}`;else if(p.floor!=='')s+=` · طبقه ${fmt(p.floor)}`;return s}
+  let s=`${fmt(b)} م²`;
+  if(p.propType==='apartment')s+=` · ${fmt(p.bedrooms)} خواب`;
+  const fl=floorLabel(p);if(fl!=='—')s+=` · ${fl}`;
+  if(unitsOf(p))s+=` · ${fmt(unitsOf(p))} واحد`;
+  return s}
 function activeChips(){
   const f=pF_,C=[],add=(k,label)=>C.push({k,label});
   if(f.q)add('q','جست‌وجو: '+f.q);
@@ -3769,6 +4086,8 @@ function activeChips(){
   if(f.swmax!=='')add('swmax','معبر تا '+fmt(f.swmax)+' م');
   if(+f.beds)add('beds',fmt(f.beds)+'+ خواب');
   if(f.umin!=='')add('umin','حداقل '+fmt(f.umin)+' واحد');
+  if(f.upfmin!=='')add('upfmin','حداقل '+fmt(f.upfmin)+' واحد در طبقه');
+  if(f.fcmin!=='')add('fcmin','حداقل '+fmt(f.fcmin)+' طبقه');
   if(f.fmin!=='')add('fmin','طبقه از '+fmt(f.fmin));
   if(f.fmax!=='')add('fmax','طبقه تا '+fmt(f.fmax));
   if(f.ymin!=='')add('ymin','ساخت از '+fmt(f.ymin));
@@ -3782,6 +4101,8 @@ function activeChips(){
   if(f.agent)add('agent','مشاور: '+(agent(f.agent)?.name||''));
   if(f.owner)add('owner','مالک: '+(owner(f.owner)?.name||''));
   f.pay.forEach(x=>C.push({k:'pay:'+x,label:'پرداخت '+PAY[x].t}));
+  if(f.payMode==='all')add('payMode','همهٔ روش‌های انتخابی با هم');
+  if(f.payMode==='multi')add('payMode','فقط فایل‌های چندروشی');
   f.feats.forEach(x=>C.push({k:'feat:'+x,label:x}));
   if(f.photo)add('photo','عکس‌دار');
   if(f.floored)add('floored','تفکیک طبقات');
@@ -3792,7 +4113,7 @@ function syncFilterInputs(){
   setVal('f-type',pF_.type);setVal('f-hood',pF_.hood);
   setVal('f-orient',pF_.orient);setVal('f-deed',pF_.deed);setVal('f-comm',pF_.comm);setVal('f-permit',pF_.permit);setVal('f-follow',pF_.follow);
   ['f-pmin','f-pmax','af-ppmin','af-ppmax'].forEach(id=>{const el=document.getElementById(id);if(el){const k=id==='f-pmin'?'pmin':id==='f-pmax'?'pmax':id==='af-ppmin'?'ppmin':'ppmax';el.value=pF_[k]?Number(pF_[k]).toLocaleString('en-US'):''}});
-  ['amin','amax','lmin','lmax','swmin','swmax','beds','fmin','fmax','ymin','ymax','villa','agent','owner','deed','orient','comm','commKind','permit','ad','geo','follow','camin','rmin','pamin','umin'].forEach(k=>setVal('af-'+k,pF_[k]));
+  ['amin','amax','lmin','lmax','swmin','swmax','beds','fmin','fmax','ymin','ymax','villa','agent','owner','deed','orient','comm','commKind','permit','ad','geo','follow','camin','rmin','pamin','umin','upfmin','fcmin','payMode'].forEach(k=>setVal('af-'+k,pF_[k]));
   setChecked('af-photo',pF_.photo);setChecked('af-floored',pF_.floored);
   $$('#af-pay .ck').forEach(b=>b.classList.toggle('on',pF_.pay.includes(b.dataset.paychip)));
   $$('#af-feats .fck').forEach(b=>b.classList.toggle('on',pF_.feats.includes(b.dataset.featchip)));
@@ -3817,10 +4138,10 @@ function renderProps(){
   const chips=activeChips();
   html('fchips',chips.length?chips.map(c=>`<span class="fchip">${esc(c.label)}<i data-act="fchip-del" data-k="${esc(c.k)}">✕</i></span>`).join('')+`<span class="fchip clear" data-act="filters-clear" data-scope="p">پاک‌کردن همه ✕</span>`:'');
   html('views-row',db.savedViews.map(v=>`<span class="view-chip" data-act="view-apply" data-id="${v.id}">📌 ${esc(v.name)}${can('settings')?`<i data-act="view-del" data-id="${v.id}">✕</i>`:''}</span>`).join(''));
-  const L=filteredProps(),sum=L.reduce((s,p)=>s+priceOf(p),0);
-  html('p-count',`<b>${fmt(L.length)}</b> فایل از ${fmt(db.properties.length)} · ${fmt(L.filter(isAd).length)} آگهی · ${fmt(L.filter(isFollow).length)} پیگیری · ${fmt(L.filter(hasGeo).length)} روی نقشه · جمع ارزش نما ≈ ${short(sum)} تومان`);
+  const L=filteredProps(),sum=L.reduce((s,p)=>s+priceOf(p),0),un=L.reduce((s,p)=>s+unitsOf(p),0);
+  html('p-count',`<b>${fmt(L.length)}</b> فایل از ${fmt(db.properties.length)} · ${fmt(L.filter(isAd).length)} آگهی · ${fmt(L.filter(isFollow).length)} پیگیری · ${fmt(L.filter(isMultiPay).length)} پرداخت ترکیبی · ${fmt(un)} واحد · جمع ارزش نما ≈ ${short(sum)} تومان`);
   html('p-grid',L.length?L.map(p=>{
-    const ph=p.photos[p.coverIdx]||p.photos[0],st=STATUS[p.status],dl=DEALS[p.dealType],pb=perBuilt(p),pl=perLand(p);
+    const ph=p.photos[p.coverIdx]||p.photos[0],st=STATUS[p.status],dl=DEALS[p.dealType],pb=perBuilt(p),pl=perLand(p),pu=perUnit(p);
     return `<article class="pcard" data-act="prop-open" data-id="${p.id}">
       <div class="tools">
         ${can('edit')?`<button class="fobtn${isFollow(p)?' on':''}" data-act="follow-toggle" data-id="${p.id}" title="${isFollow(p)?'حذف از پیگیری‌ها':'افزودن به پیگیری‌ها'}">📌</button>`:''}
@@ -3834,10 +4155,10 @@ function renderProps(){
         <h4>${esc(p.title)}</h4><div class="xs dim">📍 ${esc(p.neighborhood)}</div>
         <div class="meta">${metaLine(p)}</div>
         <div class="price">${priceLine(p)}</div>
-        ${p.dealType!=='rent'&&(pb||pl)?`<div class="perm">${pb?'هر متر بنا ≈ '+short(pb)+' ت':''}${pb&&pl?' · ':''}${pl?'هر متر زمین ≈ '+short(pl)+' ت':''}</div>`:''}
-        <div class="badges">${followChip(p)}${deedChip(p)}${orientChip(p)}${frontChip(p)}${commChip(p)}${permitChip(p)}${streetChip(p)}${setbackChip(p)}${geoChip(p)}</div>
+        ${p.dealType!=='rent'&&(pb||pl||pu)?`<div class="perm">${pb?'هر متر بنا ≈ '+short(pb)+' ت':''}${pb&&pl?' · ':''}${pl?'هر متر زمین ≈ '+short(pl)+' ت':''}${pu?' · هر واحد ≈ '+short(pu)+' ت':''}</div>`:''}
+        <div class="badges">${followChip(p)}${floorChip(p)}${unitsChip(p)}${deedChip(p)}${orientChip(p)}${frontChip(p)}${commChip(p)}${permitChip(p)}${streetChip(p)}${setbackChip(p)}${geoChip(p)}</div>
         ${p.features.length?`<div class="xs dim mt">✨ ${esc(p.features.slice(0,4).join(' · '))}${p.features.length>4?' +'+fmt(p.features.length-4):''}</div>`:''}
-        <div class="ft"><span>${PAY[p.payment.method].i} ${PAY[p.payment.method].t}</span><span>·</span><span>${esc(agent(p.agentId)?.name||'بدون مشاور')}</span><div class="sp"></div>${can('edit')?`<button class="btn sm gh" data-act="prop-edit" data-id="${p.id}">✏️ ویرایش</button>`:''}<span>🖼 ${fmt(p.photos.length)}${p.photos.some(x=>x.stock)?' · نمونه':''}</span></div>
+        <div class="ft"><span title="${esc(payLabel(p))}">${payIcons(p)} ${payLabel(p)}</span><span>·</span><span>${esc(agent(p.agentId)?.name||'بدون مشاور')}</span><div class="sp"></div>${can('edit')?`<button class="btn sm gh" data-act="prop-edit" data-id="${p.id}">✏️</button>`:''}<span>🖼 ${fmt(p.photos.length)}${p.photos.some(x=>x.stock)?' · نمونه':''}</span></div>
       </div></article>`}).join(''):'<div class="empty" style="grid-column:1/-1">فایلی با این فیلترها پیدا نشد.</div>');
   updBulk();
 }
@@ -3877,9 +4198,9 @@ function renderAds(){
         <div class="sm mut">${metaLine(p)}</div>
         <div class="price">${priceLine(p)}</div>
         ${pb?`<div class="xs teal">📐 هر متر بنا ≈ ${money(pb)}</div>`:''}
-        <div class="badges">${followChip(p)}${deedChip(p)}${orientChip(p)}${frontChip(p)}${commChip(p)}${permitChip(p)}${streetChip(p)}${geoChip(p)}</div>
+        <div class="badges">${followChip(p)}${floorChip(p)}${unitsChip(p)}${deedChip(p)}${orientChip(p)}${frontChip(p)}${commChip(p)}${permitChip(p)}${streetChip(p)}${geoChip(p)}</div>
+        <div class="xs dim">${payIcons(p)} ${payLabel(p)}</div>
         ${p.ad.note?`<div class="adnote">${esc(p.ad.note)}</div>`:''}
-        ${p.features.length?`<div class="xs dim">✨ ${esc(p.features.slice(0,4).join(' · '))}</div>`:''}
         <div class="acts">
           <button class="btn pr sm" data-act="prop-export" data-id="${p.id}">📤 خروجی</button>
           <button class="btn sm" data-act="ad-copy" data-id="${p.id}">📋 متن آگهی</button>
@@ -3939,6 +4260,7 @@ function followCard(p){
     </div>
     <div class="fu-when"><span>📅 ${f.next?dFull(f.next):'بدون موعد'}${f.next?' · '+esc(f.time||'10:00'):''}</span><span class="cd2">${followWhenTxt(p)}</span></div>
     <div class="xs mut">🧑‍💼 ${esc(ag?ag.name:'بدون مسئول')}${c?' · 👤 '+esc(c.name):''} · 💰 ${priceLine(p)}</div>
+    <div class="xs dim">🏢 ${esc(floorLabel(p))}${unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':''}</div>
     ${f.note?`<div class="fu-note">${esc(f.note)}</div>`:''}
     ${logs.length?`<div class="fu-log">${logs.map(l=>`<div class="fl"><i>${FKIND[l.kind]?.i||'📌'}</i><span class="flt">${esc(l.txt)}<div class="xs dim">${esc(l.by||'—')}</div></span><time>${ago(l.t)}</time></div>`).join('')}${f.log.length>3?`<span class="more" data-act="follow-edit" data-id="${p.id}">+ ${fmt(f.log.length-3)} پیگیری قدیمی‌تر — مشاهدهٔ همه</span>`:''}</div>`:'<div class="xs dim">هنوز اقدامی ثبت نشده — با «ثبت پیگیری» شروع کن.</div>'}
     <div class="fu-acts">
@@ -3977,10 +4299,10 @@ function renderFollows(){
   const ch=followChips();
   html('ff-chips',ch.length?ch.map(c=>`<span class="fchip">${esc(c.label)}<i data-act="follow-chip-del" data-k="${esc(c.k)}">✕</i></span>`).join('')+`<span class="fchip clear" data-act="follow-clear">پاک‌کردن همه ✕</span>`:'');
   const L=followFiltered();
-  html('fu-count',`<b>${fmt(L.length)}</b> پیگیری در نمای فعلی · ${fmt(L.reduce((s,p)=>s+(p.follow.log||[]).length,0))} اقدام ثبت‌شده · یادآور ${db.settings.notif.enabled?'روشن 🔔':'خاموش 🔕'}`);
+  html('fu-count',`<b>${fmt(L.length)}</b> پیگیری در نمای فعلی · ${fmt(L.reduce((s,p)=>s+(p.follow.log||[]).length,0))} اقدام ثبت‌شده · ${fmt(L.reduce((s,p)=>s+unitsOf(p),0))} واحد در فایل‌های پیگیری · یادآور ${db.settings.notif.enabled?'روشن 🔔':'خاموش 🔕'}`);
   html('fu-grid',L.length?L.map(followCard).join(''):`<div class="fu-empty" style="grid-column:1/-1">
     ${all.length?'پیگیری‌ای با این فیلترها نیست.':'هنوز هیچ فایلی را پیگیری نکرده‌ای.'}<br><br>
-    <button class="btn fu sm" data-act="new" data-new="follow" data-perm="edit">📌 پیگیری جدید</button>
+    <button class="btn fu sm" data-act="new" data-new="follow">📌 پیگیری جدید</button>
     <button class="btn sm gh" data-act="page" data-page="properties">🏠 رفتن به فایل‌ها</button></div>`);
 }
 function openFollowForm(pid){
@@ -3998,7 +4320,7 @@ function openFollowForm(pid){
   setVal('fu-title',f.title||'');setVal('fu-note',f.note||'');
   setVal('fu-next',f.next||todayISO());syncJDate('fu-next');
   setVal('fu-time',f.time||'10:00');
-  const ps=document.getElementById('fu-prop');if(ps)ps.disabled=!!p;
+  const psel=document.getElementById('fu-prop');if(psel)psel.disabled=!!p;
   const lb=document.getElementById('fu-logbox');if(lb)lb.classList.toggle('hide',!(p&&(f.log||[]).length));
   html('fu-log',(f.log||[]).map(l=>`<div class="ti2"><span class="dot2">${FKIND[l.kind]?.i||'📌'}</span><div class="tx"><b>${esc(l.txt)}</b><time>${dFull(l.t)} · ${ago(l.t)} · ${esc(l.by||'—')}</time></div></div>`).join(''));
   openM('m-follow');dirtyForms.delete('m-follow');
@@ -4079,9 +4401,7 @@ function toggleFollow(id){
 function followSnooze(id,d){
   if(!can('edit'))return toast('دسترسی ندارید','rose');
   const p=prop(id);if(!p)return;const f=ensureFollow(p);
-  const t=followTS(f);
-  const base=t&&t>Date.now()?t:Date.now();
-  const nx=dISO(base+d*DAY);
+  const t=followTS(f),base=t&&t>Date.now()?t:Date.now(),nx=dISO(base+d*DAY);
   snapshot();
   f.next=nx;f.notified=false;f.reminded=false;f.updatedAt=Date.now();f.on=true;
   if(f.status==='done'||f.status==='canceled'){f.status='pending';f.doneAt=0}
@@ -4119,11 +4439,13 @@ function followText(p){
   const f=p.follow,ag=agent(f.agentId||p.agentId),c=cust(f.customerId),L=[];
   L.push('📌 پیگیری: '+followTitle(p));
   L.push('🔖 کد فایل: '+p.code+' · 📍 '+p.neighborhood);
+  L.push('🏢 '+floorLabel(p)+(unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':''));
   L.push('وضعیت: '+FSTAT[f.status].t+' · اولویت: '+FPRIO[f.priority].t+' · نوع: '+FKIND[f.kind].t);
   if(f.next)L.push('📅 اقدام بعدی: '+dFull(f.next)+' ساعت '+(f.time||'10:00')+' ('+followWhenTxt(p)+')');
   if(ag)L.push('🧑‍💼 مسئول: '+ag.name+(ag.phone?' — '+ag.phone:''));
   if(c)L.push('👤 مشتری: '+c.name+' — '+c.phone);
   L.push('💰 '+priceLine(p));
+  L.push('💳 پرداخت: '+payLabel(p));
   if(f.note)L.push('📝 '+f.note);
   if((f.log||[]).length){L.push('— تاریخچه —');f.log.slice(0,8).forEach(l=>L.push('• '+dLabel(l.t)+' ['+(FKIND[l.kind]?.t||'—')+'] '+l.txt+(l.by?' ('+l.by+')':'')))}
   return L.join(NL);
@@ -4173,7 +4495,7 @@ function matchParts(c,p){
 function matchItem(p,c,m,side){
   const sc=m.score>=75?'var(--ok)':m.score>=50?'var(--acc2)':'var(--warn)';
   const title=side==='cust'?p.title+' · '+p.code:c.name+' · '+ROLES[c.role];
-  const sub=side==='cust'?priceLine(p):('بودجه '+budgetShort(c));
+  const sub=side==='cust'?priceLine(p)+' · '+floorLabel(p):('بودجه '+budgetShort(c));
   return `<div class="match-item" data-act="${side==='cust'?'prop-open':'cust-open'}" data-id="${side==='cust'?p.id:c.id}"><span class="score" style="--p:${m.score};--sc:${sc}"><b>${fmt(m.score)}</b></span><div style="flex:1;min-width:150px"><b>${esc(title)}</b><div class="xs dim">${esc(sub)}</div><div class="row xs" style="gap:4px;margin-top:3px">${m.parts.map(x=>`<span class="${x.ok?'teal':'rose'}">${x.t}</span>`).join('')}</div></div>${can('create')?`<button class="btn sm" data-act="opp-deal" data-p="${p.id}" data-c="${c.id}">🤝 معامله</button>`:''}</div>`;
 }
 function renderMatch(){
@@ -4228,7 +4550,8 @@ function renderKanban(){
         <div class="kc-top"><span class="kc-grip">⠿</span><h5>${esc(p?p.title:'فایل حذف‌شده')}</h5></div>
         <div class="xs mut">${esc(c?c.name:'—')} · ${esc(agent(d.agentId)?.name||'بدون مشاور')}</div>
         <div class="kv">${d.value?short(d.value)+' تومان':'—'}</div>
-        <div class="kc-foot">${dl?`<span class="chip c-${dl.c}">${dl.t}</span>`:''}${p&&isFollow(p)?'<span class="chip c-teal">📌</span>':''}<span class="xs dim">کمیسیون ${commOfDeal(d)}</span>${can('edit')?`<button type="button" class="kc-adv" data-act="kb-adv" data-id="${d.id}" title="مرحلهٔ بعد">➜</button>`:''}</div>
+        ${p?`<div class="xs dim">${esc(floorLabel(p))}${unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':''}</div>`:''}
+        <div class="kc-foot">${dl?`<span class="chip c-${dl.c}">${dl.t}</span>`:''}${p&&isFollow(p)?'<span class="chip c-teal">📌</span>':''}${p&&isMultiPay(p)?'<span class="chip c-gold">🔀</span>':''}<span class="xs dim">کمیسیون ${commOfDeal(d)}</span>${can('edit')?`<button type="button" class="kc-adv" data-act="kb-adv" data-id="${d.id}" title="مرحلهٔ بعد">➜</button>`:''}</div>
         <div class="xs dim mt">ثبت: ${esc(d.createdByName||'—')}</div></div>`}).join('')||'<div class="kdrop">کارت را اینجا رها کن</div>'}</div></div>`}).join(''));
 }
 const kbCards=col=>[...col.querySelectorAll('.kb-cards .kcard')].filter(c=>c.dataset.id!==KB.id);
@@ -4278,7 +4601,7 @@ function kbDrop(){
   const visIds=kbCards(col).map(c=>c.dataset.id);
   const full=db.deals.filter(x=>x.stage===stage&&x.id!==id).sort((a,b)=>(a.order||0)-(b.order||0)).map(x=>x.id);
   let insertAt=full.length;
-  if(idx<visIds.length){const beforeId=visIds[idx];const p=full.indexOf(beforeId);insertAt=p<0?full.length:p}
+  if(idx<visIds.length){const beforeId=visIds[idx];const pp=full.indexOf(beforeId);insertAt=pp<0?full.length:pp}
   const beforeAll=db.deals.filter(x=>x.stage===from).sort((a,b)=>(a.order||0)-(b.order||0)).map(x=>x.id).join();
   const nextFull=[...full];nextFull.splice(insertAt,0,id);
   if(from===stage&&beforeAll===nextFull.join()){kbClean();renderKanban();return}
@@ -4355,7 +4678,7 @@ function visitRow(v){
   const p=prop(v.propertyId),c=cust(v.customerId),cp=calParts(v.date),t=visitTS(v);
   const soon=v.status==='scheduled'&&t-Date.now()<36e5&&t>Date.now()-36e5;
   const st=v.status==='done'?'<span class="chip c-green">انجام شد</span>':v.status==='canceled'?'<span class="chip c-muted">لغو شد</span>':(v.notified?'<span class="chip c-green">🔔 اعلان شد</span>':'<span class="chip c-cyan">برنامه‌ریزی‌شده</span>');
-  return `<div class="vitem ${v.status}${soon?' soon':''}">${soon?'<span class="live-dot"></span>':''}<span class="vt">${calWDL()[weekIdx(v.date)]}<br>${fmt(cp.d)} ${calNames()[cp.m-1]}<br>${esc(v.time)}</span><div style="flex:1;min-width:160px"><b>${esc(p?p.title:'—')}</b><div class="xs dim">👤 ${esc(c?c.name:'—')} · 🧑‍💼 ${esc(agent(v.agentId)?.name||'—')}${v.note?' · '+esc(v.note):''}</div><div class="xs dim">معادل ${isJ()?'میلادی':'شمسی'}: ${altLabel(v.date)}${v.status==='scheduled'?' · '+inFuture(t):''}</div></div>${st}${hasGeo(p)?`<a class="btn sm gh" href="${gmapLink(p)}" target="_blank" rel="noopener">🗺</a>`:''}${v.status==='scheduled'&&can('edit')?`<button class="btn sm" data-act="visit-done" data-id="${v.id}">✓ انجام شد</button><button class="btn gh sm" data-act="visit-cancel" data-id="${v.id}">لغو</button>`:''}${can('delete')?`<button class="btn dn sm" data-act="visit-del" data-id="${v.id}">🗑</button>`:''}</div>`;
+  return `<div class="vitem ${v.status}${soon?' soon':''}">${soon?'<span class="live-dot"></span>':''}<span class="vt">${calWDL()[weekIdx(v.date)]}<br>${fmt(cp.d)} ${calNames()[cp.m-1]}<br>${esc(v.time)}</span><div style="flex:1;min-width:160px"><b>${esc(p?p.title:'—')}</b><div class="xs dim">👤 ${esc(c?c.name:'—')} · 🧑‍💼 ${esc(agent(v.agentId)?.name||'—')}${v.note?' · '+esc(v.note):''}</div><div class="xs dim">${p?'🏢 '+esc(floorLabel(p))+(unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':'')+' · ':''}معادل ${isJ()?'میلادی':'شمسی'}: ${altLabel(v.date)}${v.status==='scheduled'?' · '+inFuture(t):''}</div></div>${st}${hasGeo(p)?`<a class="btn sm gh" href="${gmapLink(p)}" target="_blank" rel="noopener">🗺</a>`:''}${v.status==='scheduled'&&can('edit')?`<button class="btn sm" data-act="visit-done" data-id="${v.id}">✓ انجام شد</button><button class="btn gh sm" data-act="visit-cancel" data-id="${v.id}">لغو</button>`:''}${can('delete')?`<button class="btn dn sm" data-act="visit-del" data-id="${v.id}">🗑</button>`:''}</div>`;
 }
 function renderVisits(){
   const ap=calParts(cal.anchor),y=ap.y,m=ap.m;
@@ -4419,7 +4742,7 @@ function renderConts(){
   const L=ctFiltered();
   html('ct-count',`<b>${fmt(L.length)}</b> قرارداد در نمای فعلی · کمیسیون نما ≈ ${short(L.reduce((s,k)=>s+(+k.commission||0),0))} تومان`);
   html('k-tbody',L.length?L.map(k=>{const p=prop(k.propertyId),c=cust(k.customerId);
-    return `<tr><td class="xs dim">${esc(k.code)}</td><td class="xs">${dLabel(k.date)}</td><td><span class="chip c-${k.type==='rent'?'teal':'gold'}">${k.type==='rent'?'رهن و اجاره':'فروش'}</span></td><td class="sm">${esc(p?p.title:'—')}</td><td class="sm">${esc(c?c.name:'—')}</td><td class="sm gold">${short(k.amount)} ت</td><td class="sm"><b>${short(k.commission)} ت</b></td><td class="xs">${esc(k.createdByName||'—')}${k.createdBy===me.id?' <span class="chip c-teal">من</span>':''}</td><td class="xs" style="direction:ltr;text-align:right">${esc(k.tracking||'—')}</td><td><label class="ck"><input type="checkbox" data-act="k-collect" data-id="${k.id}" ${k.collected?'checked':''} ${can('contracts')?'':'disabled'}>${k.collected?'وصول':'در انتظار'}</label></td><td><div class="row">${can('contracts')?`<button class="btn sm gh" data-act="cont-edit" data-id="${k.id}">✏️</button>`:''}${can('delete')?`<button class="btn dn sm" data-act="cont-del" data-id="${k.id}">🗑</button>`:''}</div></td></tr>`}).join(''):`<tr><td colspan="11"><div class="empty">${seeAllComm()?'قراردادی ثبت نشده.':'هنوز قراردادی ثبت نکرده‌ای — با «+ قرارداد جدید» شروع کن.'}</div></td></tr>`);
+    return `<tr><td class="xs dim">${esc(k.code)}</td><td class="xs">${dLabel(k.date)}</td><td><span class="chip c-${k.type==='rent'?'teal':'gold'}">${k.type==='rent'?'رهن و اجاره':'فروش'}</span></td><td class="sm">${esc(p?p.title:'—')}${p?`<div class="xs dim">${esc(floorLabel(p))}${unitsOf(p)?' · '+fmt(unitsOf(p))+' واحد':''}</div>`:''}</td><td class="sm">${esc(c?c.name:'—')}</td><td class="sm gold">${short(k.amount)} ت</td><td class="sm"><b>${short(k.commission)} ت</b></td><td class="xs">${esc(k.createdByName||'—')}${k.createdBy===me.id?' <span class="chip c-teal">من</span>':''}</td><td class="xs" style="direction:ltr;text-align:right">${esc(k.tracking||'—')}</td><td><label class="ck"><input type="checkbox" data-act="k-collect" data-id="${k.id}" ${k.collected?'checked':''} ${can('contracts')?'':'disabled'}>${k.collected?'وصول':'در انتظار'}</label></td><td><div class="row">${can('contracts')?`<button class="btn sm gh" data-act="cont-edit" data-id="${k.id}">✏️</button>`:''}${can('delete')?`<button class="btn dn sm" data-act="cont-del" data-id="${k.id}">🗑</button>`:''}</div></td></tr>`}).join(''):`<tr><td colspan="11"><div class="empty">${seeAllComm()?'قراردادی ثبت نشده.':'هنوز قراردادی ثبت نکرده‌ای — با «+ قرارداد جدید» شروع کن.'}</div></td></tr>`);
 }
 /* ================= people directory ================= */
 function renderPeople(){
@@ -4437,12 +4760,15 @@ function renderPeople(){
   const busyA=db.agents.filter(a=>usageTotal(usageAgent(a.id))>0).length,busyO=db.owners.filter(o=>usageTotal(usageOwner(o.id))>0).length;
   html('dir-stats',`<span class="ss">🧑‍💼 مشاوران <b>${fmt(ag)}</b> <span class="xs dim">(${fmt(busyA)} فعال)</span></span>
     <span class="ss">🔑 مالکان <b>${fmt(ow)}</b> <span class="xs dim">(${fmt(busyO)} فعال)</span></span>
-    <span class="ss">📌 فایل‌های در پیگیری <b>${fmt(db.properties.filter(isFollow).length)}</b></span>
-    <span class="ss">✨ امکانات کاتالوگ <b>${fmt(catalog().length)}</b></span>
+    <span class="ss">📌 در پیگیری <b>${fmt(db.properties.filter(isFollow).length)}</b></span>
+    <span class="ss">🔀 پرداخت ترکیبی <b>${fmt(db.properties.filter(isMultiPay).length)}</b></span>
+    <span class="ss">🏘 مجموع واحدها <b>${fmt(db.properties.reduce((s,p)=>s+unitsOf(p),0))}</b></span>
+    <span class="ss">✨ امکانات <b>${fmt(catalog().length)}</b></span>
     <span class="ss">📍 محله‌ها <b>${fmt(db.neighborhoods.length)}</b></span>`);
   const card=x=>{
     const col=x.kind==='agent'?'var(--teal)':'var(--acc)';
     const fuN=x.kind==='agent'?db.properties.filter(p=>isFollow(p)&&(p.follow.agentId||p.agentId)===x.id).length:0;
+    const unN=db.properties.filter(p=>(x.kind==='agent'?p.agentId:p.ownerId)===x.id).reduce((s,p)=>s+unitsOf(p),0);
     return `<div class="pers" style="--pc:${col}">
       <span class="av" style="${avatarStyle(x.color)}">${esc(initials(x.name))}</span>
       <div class="pb">
@@ -4451,6 +4777,7 @@ function renderPeople(){
         <div class="meta">
           <span class="chip c-${x.kind==='agent'?'teal':'gold'}">${x.kind==='agent'?'🧑‍💼 مشاور':'🔑 مالک'}</span>
           <span class="chip c-muted">${fmt(x.u.files)} فایل</span>
+          ${unN?`<span class="chip c-blue">🏘 ${fmt(unN)} واحد</span>`:''}
           ${x.kind==='agent'?`<span class="chip c-cyan">${fmt(x.u.custs)} مشتری</span><span class="chip c-violet">${fmt(x.u.deals)} معامله</span>${fuN?`<span class="chip c-orange">📌 ${fmt(fuN)} پیگیری</span>`:''}`:''}
           ${usageTotal(x.u)===0?'<span class="chip c-orange">بدون استفاده</span>':''}
         </div>
@@ -4695,8 +5022,9 @@ function renderSettings(){
   setVal('a-name',s.agency.name);setVal('a-phone',s.agency.phone);setVal('a-address',s.agency.address);
   setVal('a-lat',s.agency.lat||'');setVal('a-lng',s.agency.lng||'');
   setVal('r-sale',s.rates.salePct);setVal('r-rent',s.rates.rentPct);setVal('r-convert',s.rates.convertPct);
+  html('rates-live',`💡 مثال زنده: معاملهٔ ${short(1e10)} تومانی → کمیسیون فروش <b>${money(Math.round(1e10*s.rates.salePct/100))}</b> · اجارهٔ ${short(3e7)} تومانی → کمیسیون دوطرفه <b>${money(Math.round(3e7*s.rates.rentPct/100*2))}</b>. با ذخیرهٔ نرخ‌ها، فرم‌های باز معامله و قرارداد فوراً بازمحاسبه می‌شوند.`);
   txt('last-save','آخرین ذخیره: '+dFull(db.meta.updatedAt)+' · '+clockStr()+(db.meta.lastExport?' · آخرین پشتیبان: '+dLabel(db.meta.lastExport):' · هنوز پشتیبان نگرفته‌ای'));
-  txt('ds-where',fmt(db.properties.length)+' فایل · '+fmt(db.properties.filter(isAd).length)+' آگهی · '+fmt(db.properties.filter(isFollow).length)+' پیگیری · '+fmt(db.customers.length)+' مشتری · '+fmt(db.notifications.length)+' اعلان');
+  txt('ds-where',fmt(db.properties.length)+' فایل · '+fmt(db.properties.reduce((a,p)=>a+unitsOf(p),0))+' واحد · '+fmt(db.properties.filter(isAd).length)+' آگهی · '+fmt(db.properties.filter(isFollow).length)+' پیگیری · '+fmt(db.customers.length)+' مشتری');
   const j=toJ(Date.now()),g=new Date();
   html('date-info','سیستم فعال: <b>'+calSysName()+'</b><br>امروز: <b>'+dFull(Date.now())+'</b> · عددی: <b>'+dNum(Date.now())+'</b><br>شمسی: <b>'+fmt(j.jd)+' '+JM[j.jm-1]+' '+fmtY(j.jy)+'</b> · میلادی: <b>'+fmt(g.getDate())+' '+GM[g.getMonth()]+' '+fmtY(g.getFullYear())+'</b><br>سال '+fmtY(j.jy)+(jIsLeap(j.jy)?' کبیسه است':' کبیسه نیست')+' · ماه '+JM[j.jm-1]+' '+fmt(jMonthLen(j.jy,j.jm))+' روز دارد.');
   html('ds-slots',DATA_SLOTS.length?DATA_SLOTS.map((s2,i)=>`<div class="slot-row"><b>${esc(s2.label)}</b><span class="chip c-muted">${fmt(richness(s2.doc))} رکورد</span><span class="xs dim">${dLabel(s2.t)}${s2.doc.meta?.lite?' · بدون عکس':''}</span><div class="sp"></div><button class="btn sm" data-act="data-restore" data-i="${i}">بازگردانی این نسخه</button></div>`).join(''):'<div class="empty">نسخهٔ دیگری در این مرورگر پیدا نشد.</div>');
@@ -4728,12 +5056,14 @@ function closeSheets(){$$('.sheet').forEach(s=>s.classList.remove('on'))}
 /* ================= property form ================= */
 const radioVal=name=>{const e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:''};
 const pfDeal=()=>radioVal('pf-deal')||'sale';
-const pfPay=()=>radioVal('pf-pay')||'cash';
+const pfPays=()=>PAY_KEYS.filter(k=>{const e=document.querySelector('input[name=pf-pay][value="'+k+'"]');return e&&e.checked});
+const pfPay=()=>pfPays()[0]||'cash';
 const pfDeed=()=>radioVal('pf-deed')||'ready';
 const pfOrient=()=>radioVal('pf-orient');
 const pfCommKind=()=>radioVal('pf-commkind')||'perm';
 const pfCorner=()=>/^c/.test(pfOrient());
 function setRadio(name,v,fallback){const list=[...document.querySelectorAll('input[name="'+name+'"]')];const el=list.find(x=>x.value===String(v))||list.find(x=>x.value===String(fallback))||list[0];if(el)el.checked=true}
+function setChecks(name,vals){const S=new Set(vals||[]);$$('input[name="'+name+'"]').forEach(x=>x.checked=S.has(x.value))}
 function renderFloorRows(){
   html('pf-floors',floorsDraft.map((f,i)=>`<div class="floor-row">
     <select class="sel" data-floor="1" data-i="${i}" data-k="name">${opts(FLOOR_NAMES.map(n=>({v:n,t:n})),f.name)}</select>
@@ -4750,37 +5080,108 @@ function renderPropFeats(sel){
     return `<label class="fck${cu?' custom':''}"><input type="checkbox" name="pfeat" value="${esc(f)}" ${S.includes(f)?'checked':''}>${esc(f)}${cu?`<i class="del" data-act="feat-del" data-f="${esc(f)}" title="حذف از کاتالوگ">✕</i>`:''}</label>`}).join(''));
 }
 function pfSync(){
-  const t=val('pf-type'),d=pfDeal(),pay=pfPay();
+  const t=val('pf-type'),d=pfDeal(),M=pfPays(),uOn=UNIT_TYPES.includes(t);
   showEl('row-area',t!=='land');showEl('row-land',['villa','old','land','complex'].includes(t));showEl('row-bed',t==='apartment');
-  showEl('row-floor',['apartment','commercial','office'].includes(t));showEl('row-year',t!=='land');showEl('row-villa',t==='villa');
-  showEl('row-units',t==='complex');showEl('row-fcount',t==='complex');
+  showEl('row-year',t!=='land');showEl('row-villa',t==='villa');
+  showEl('units-box',uOn);showEl('row-floor',uOn);showEl('row-fcount',uOn);showEl('row-upf',uOn);showEl('row-units',uOn);
   showEl('floors-box',['villa','old'].includes(t));showEl('blk-sale',d==='sale'||d==='presale');showEl('blk-rent',d==='rent');
-  showEl('blk-partner',d==='partner');showEl('pay-install',pay==='install');showEl('pay-barter',pay==='barter');
+  showEl('blk-partner',d==='partner');
+  showEl('pay-cash',M.includes('cash'));showEl('pay-install',M.includes('install'));showEl('pay-barter',M.includes('barter'));
   showEl('comm-box',checked('pf-comm'));showEl('permit-box',checked('pf-permit'));showEl('ad-box',checked('pf-ad'));
-  showEl('follow-box',checked('pf-follow'));
-  showEl('corner-box',pfCorner());
+  showEl('follow-box',checked('pf-follow'));showEl('corner-box',pfCorner());
   const auto=['villa','old'].includes(t)&&floorsDraft.length>0,area=document.getElementById('pf-area');
   if(area){area.readOnly=auto;area.style.opacity=auto?.7:1;if(auto)area.value=floorsDraft.reduce((s,f)=>s+(+f.area||0),0)}
   pfCalc();refreshCodeChip();
 }
 function refreshCodeChip(){const chip=document.getElementById('pf-code');if(!chip)return;if(editPropId){chip.title='کد فایل ثبت‌شده ثابت می‌ماند';return}const t=val('pf-type')||'apartment';chip.textContent=nextPropCode(t);chip.title='پیش‌کد '+propPrefix(t)+' · '+TYPES[t]}
 function pfCalc(){
-  const t=val('pf-type'),d=pfDeal();
+  const t=val('pf-type'),d=pfDeal(),M=pfPays();
   const b=floorsDraft.length?floorsDraft.reduce((s,f)=>s+(+f.area||0),0):(+val('pf-area')||0),land=+val('pf-land')||0;
   const price=d==='rent'?0:pv(d==='partner'?'pf-value':'pf-price'),lines=[];
+  /* ---- طبقات و واحدها ---- */
+  const uOn=UNIT_TYPES.includes(t);
+  const fc=uOn?(+val('pf-fcount')||0):0,upf=uOn?(+val('pf-upf')||0):0;
+  const calc=fc&&upf?fc*upf:0;
+  if(uOn&&!unitsManual&&calc)setVal('pf-units',calc);
+  const un=uOn?(+val('pf-units')||0):0;
+  const flRaw=val('pf-floor'),fl=(uOn&&flRaw!=='')?+flRaw:null;
+  const ub=document.getElementById('pf-unit-bal');
+  if(ub){
+    const bits=[];
+    if(fl!==null)bits.push(`<span>🏢 <b>${esc(floorLabel({floor:fl,floorCount:fc}))}</b></span>`);
+    if(fc)bits.push(`<span>طبقات: <b>${fmt(fc)}</b></span>`);
+    if(upf)bits.push(`<span>واحد در طبقه: <b>${fmt(upf)}</b></span>`);
+    if(un)bits.push(`<span>کل واحدها: <b>${fmt(un)}</b></span>`);
+    if(calc)bits.push(`<span class="formula">${fmt(upf)} × ${fmt(fc)} = ${fmt(calc)}</span>`);
+    let cls='',state='';
+    if(fl!==null&&fc&&fl>fc){cls='warn';state='⚠️ طبقهٔ واحد از کل طبقات بیشتر است'}
+    else if(calc&&un===calc){cls='ok';state='✅ کل واحدها با «واحد در طبقه × طبقات» برابر است'}
+    else if(calc&&un&&un!==calc){cls='warn';state='⚠️ اختلاف '+fmt(Math.abs(un-calc))+' واحد با محاسبهٔ خودکار (دستی مجاز است)'}
+    else if(calc&&!un){cls='warn';state='کل واحدها هنوز خالی است'}
+    else if(!fc&&!upf&&!un){state='طبقات و واحدها را وارد کن — محاسبه خودکار انجام می‌شود'}
+    else state='برای محاسبهٔ خودکار، «طبقات» و «واحد در هر طبقه» را پر کن';
+    ub.className='unit-bal '+cls;
+    ub.innerHTML=bits.join('')+`<span>${state}</span>`;
+  }
+  const uf=document.getElementById('pf-unit-fill');
+  if(uf){
+    const btns=[];
+    if(calc&&un!==calc)btns.push(`<button type="button" class="btn sm gh" data-act="unit-fill" data-m="units">⚖️ کل واحدها = ${fmt(calc)}</button>`);
+    if(un&&fc&&!upf)btns.push(`<button type="button" class="btn sm gh" data-act="unit-fill" data-m="upf">↩ استخراج واحد در هر طبقه ≈ ${fmt(Math.round(un/fc))}</button>`);
+    if(un&&upf&&!fc)btns.push(`<button type="button" class="btn sm gh" data-act="unit-fill" data-m="fc">↩ استخراج طبقات ≈ ${fmt(Math.round(un/upf))}</button>`);
+    uf.innerHTML=btns.join('');
+  }
+  const ug=document.getElementById('pf-unit-grid');
+  if(ug){const g=uOn?unitGridHTML(fc,upf,fl):'';ug.innerHTML=g;ug.classList.toggle('hide',!g)}
+  /* ---- محاسبات متراژ و قیمت ---- */
   if(d==='rent'){const r=pv('pf-rent');if(r&&b)lines.push(`اجاره هر متر بنا ≈ <b>${money(Math.round(r/b))}</b>`)}
   else{if(price&&b)lines.push(`قیمت هر متر زیربنا ≈ <b>${money(Math.round(price/b))}</b>`);if(price&&land&&t!=='apartment')lines.push(`قیمت هر متر زمین ≈ <b>${money(Math.round(price/land))}</b>`)}
-  if(t==='complex'){const un=+val('pf-units')||0;
-    if(un&&b)lines.push(`میانگین متراژ هر واحد ≈ <b>${fmt(Math.round(b/un))} م²</b>`);
-    if(un&&price)lines.push(`قیمت هر واحد ≈ <b>${money(Math.round(price/un))}</b>`)}
+  if(uOn&&un){
+    if(b)lines.push(`میانگین متراژ هر واحد ≈ <b>${fmt(Math.round(b/un))} م²</b>`);
+    if(price)lines.push(`قیمت هر واحد ≈ <b>${money(Math.round(price/un))}</b>`);
+  }
   if(d==='partner'){const sh=+val('pf-share')||0;if(price&&sh)lines.push(`ارزش سهم مالک (${fmt(sh)}٪) ≈ <b>${money(Math.round(price*sh/100))}</b>`)}
   if(checked('pf-comm')){const ca=+val('pf-comm-area')||0;if(ca&&price)lines.push(`قیمت هر متر تجاری ≈ <b>${money(Math.round(price/ca))}</b>`)}
   if(checked('pf-permit')){const pa=+val('pf-permit-area')||0,roofs=+val('pf-permit-roofs')||0;
     if(pa&&land)lines.push(`تراکم پروانه ≈ <b>${fmt(Math.round(pa/land*100))}٪ زمین</b>`);
-    if(pa&&roofs)lines.push(`میانگین هر سقف ≈ <b>${fmt(Math.round(pa/roofs))} م²</b>`)}
+    if(pa&&roofs)lines.push(`میانگین هر سقف ≈ <b>${fmt(Math.round(pa/roofs))} م²</b>`);
+    if(pa&&un)lines.push(`سهم پروانه هر واحد ≈ <b>${fmt(Math.round(pa/un))} م²</b>`)}
   html('pf-perm',lines.length?lines.map(l=>`<span>📐 ${l}</span>`).join(''):'<span class="dim">📐 با وارد کردن قیمت و متراژ، محاسبات خودکار نمایش داده می‌شود.</span>');
-  if(pfPay()==='install'){const down=pv('pf-down'),cnt=+val('pf-count')||0,per=cnt>0?Math.max(0,Math.round((price-down)/cnt)):0;
-    html('pf-per-inst',cnt&&price?`هر قسط ≈ <b class="gold">${money(per)}</b> <span class="xs dim">(${num2words(per)} تومان)</span>`:'قیمت و تعداد اقساط را وارد کن.')}
+  /* ---- کمیسیون برآوردی ---- */
+  const cp=document.getElementById('pf-comm-preview');
+  if(cp){const r=rates();
+    if(d==='rent'){const rent=pv('pf-rent');
+      cp.innerHTML=`💰 کمیسیون برآوردی این فایل (اجاره): <b>${money(Math.round(rent*r.rentPct/100*2))}</b> <span class="formula">${fmt(r.rentPct)}% × اجاره × ۲ طرف</span> <span class="xs dim">در فرم معامله/قرارداد، با تغییر مبلغ کل، کمیسیون همان لحظه بازمحاسبه می‌شود.</span>`}
+    else{const v=pv(d==='partner'?'pf-value':'pf-price');
+      cp.innerHTML=`💰 کمیسیون برآوردی این فایل: <b>${money(Math.round(v*r.salePct/100))}</b> <span class="formula">${fmt(r.salePct)}% × ${short(v)}</span> <span class="xs dim">در فرم معامله/قرارداد، با تغییر مبلغ کل، کمیسیون همان لحظه بازمحاسبه می‌شود.</span>`}}
+  /* ---- قسطی ---- */
+  if(M.includes('install')){
+    const cnt=+val('pf-count')||0,it=pv('pf-inst-total'),per=cnt>0?Math.round(it/cnt):0;
+    html('pf-per-inst',cnt?(it?`هر قسط ≈ <b class="gold">${money(per)}</b> <span class="xs dim">(${num2words(per)} تومان)</span>`:'مبلغ کل اقساط را وارد کن یا «تکمیل باقیمانده» را بزن.'):'تعداد اقساط را وارد کن.');
+  }
+  /* ---- تراز پرداخت ترکیبی ---- */
+  const total=d==='rent'?pv('pf-mortgage')+pv('pf-rent'):pv(d==='partner'?'pf-value':'pf-price');
+  const cash=M.includes('cash')?pv('pf-cash'):0;
+  const down=M.includes('install')?pv('pf-down'):0;
+  const inst=M.includes('install')?pv('pf-inst-total'):0;
+  const bar=M.includes('barter')?pv('pf-barter-val'):0;
+  const sum=cash+down+inst+bar,diff=total-sum;
+  const bal=document.getElementById('pf-pay-bal');
+  if(bal){
+    if(!M.length){bal.className='pay-bal over';bal.innerHTML='<span>⚠️ حداقل یک روش پرداخت انتخاب کن — می‌توانی هر سه را هم‌زمان داشته باشی.</span>'}
+    else{
+      const cls=!total?'':diff===0?'ok':diff>0?'left':'over';
+      const state=!total?'مبلغ معامله را وارد کن':diff===0?'✅ کاملاً تسویه':diff>0?'باقیمانده: '+money(diff):'⚠️ اضافه بر مبلغ: '+money(-diff);
+      const w=n=>total>0?clamp(n/total*100,0,100):0;
+      bal.className='pay-bal '+cls;
+      bal.innerHTML=`<span>جمع روش‌ها: <b>${money(sum)}</b></span><span>مبلغ معامله: <b>${money(total)}</b></span>
+        <span class="bar">${M.includes('cash')?`<i class="b-cash" style="width:${w(cash)}%"></i>`:''}${M.includes('install')?`<i class="b-down" style="width:${w(down)}%"></i><i class="b-inst" style="width:${w(inst)}%"></i>`:''}${M.includes('barter')?`<i class="b-bar" style="width:${w(bar)}%"></i>`:''}</span>
+        <span>${state}</span>`;
+    }
+  }
+  const fill=document.getElementById('pf-pay-fill');
+  if(fill)fill.innerHTML=(M.length&&total&&diff>0)?M.map(m=>`<button type="button" class="btn sm gh" data-act="pay-fill" data-m="${m}">⚖️ تکمیل باقیمانده در ${PAY[m].i} ${PAY[m].t}</button>`).join(''):'';
+  /* ---- معبر و دونبش ---- */
   const sw=+val('pf-street')||0,sb=+val('pf-setback')||0,f1=+val('pf-front1')||0,f2=+val('pf-front2')||0;
   const fn=document.getElementById('pf-front-note');
   if(fn){
@@ -4795,6 +5196,7 @@ function openPropForm(id){
   if(!can(id?'edit':'create'))return toast('دسترسی ندارید','rose');
   editPropId=id||null;const p=id?prop(id):null;
   if(id&&!p)return toast('این فایل پیدا نشد','rose');
+  unitsManual=!!(p&&unitsOf(p)&&upfOf(p)&&floorsOf(p)&&unitsOf(p)!==upfOf(p)*floorsOf(p));
   txt('mp-title',p?'ویرایش فایل '+p.code:'فایل ملکی جدید');
   txt('pf-code',p?p.code:nextPropCode('apartment'));
   html('pf-type',opts(Object.entries(TYPES).map(([v,t])=>({v,t})),p?p.propType:'apartment'));
@@ -4802,8 +5204,11 @@ function openPropForm(id){
   renderPicker('pf-owner','owner',p?p.ownerId:'');renderPicker('pf-agent','agent',p?p.agentId:'');
   setVal('pf-title',p?p.title:'');setVal('pf-address',p?p.address:'');
   setVal('pf-area',p?(p.floors.length?'':p.area||''):'');setVal('pf-land',p?p.landArea||'':'');
-  setVal('pf-bed',p?p.bedrooms||'':'');setVal('pf-floor',p&&p.floor!==''?p.floor:'');setVal('pf-year',p?p.year||'':'');
-  setVal('pf-units',p&&p.units?p.units:'');setVal('pf-fcount',p&&p.floorCount?p.floorCount:'');
+  setVal('pf-bed',p?p.bedrooms||'':'');setVal('pf-year',p?p.year||'':'');
+  setVal('pf-floor',p&&floorOf(p)!==null?floorOf(p):'');
+  setVal('pf-fcount',p&&floorsOf(p)?floorsOf(p):'');
+  setVal('pf-upf',p&&upfOf(p)?upfOf(p):'');
+  setVal('pf-units',p&&unitsOf(p)?unitsOf(p):'');
   setVal('pf-street',p&&streetOf(p)?streetOf(p):'');setVal('pf-setback',p&&setbackOf(p)?setbackOf(p):'');
   const pf=p?frontsOf(p):[0,0];
   setVal('pf-front1',pf[0]||'');setVal('pf-front2',pf[1]||'');
@@ -4828,10 +5233,11 @@ function openPropForm(id){
   setVal('pf-follow-title',f.title||'');setVal('pf-follow-note',f.note||'');
   setVal('pf-follow-next',f.next||todayISO());syncJDate('pf-follow-next');
   setVal('pf-follow-time',f.time||'10:00');
-  const pay=p?p.payment:{method:'cash',down:0,count:12,note:''};
-  setRadio('pf-pay',pay.method||'cash','cash');
+  const pay=p?payParts(p):{cash:0,down:0,instTotal:0,count:12,barterValue:0,note:''};
+  setChecks('pf-pay',p?payMethods(p):['cash']);
   setVal('pf-count',pay.count||12);setVal('pf-barter',pay.note||'');
-  ps('pf-price',p?p.price:0);ps('pf-mortgage',p?p.mortgage:0);ps('pf-rent',p?p.rent:0);ps('pf-value',p&&p.dealType==='partner'?p.price:0);ps('pf-down',pay.down||0);
+  ps('pf-price',p?p.price:0);ps('pf-mortgage',p?p.mortgage:0);ps('pf-rent',p?p.rent:0);ps('pf-value',p&&p.dealType==='partner'?p.price:0);
+  ps('pf-down',pay.down);ps('pf-cash',pay.cash);ps('pf-inst-total',pay.instTotal);ps('pf-barter-val',pay.barterValue);
   renderPropFeats(p?p.features:[]);
   floorsDraft=p?JSON.parse(JSON.stringify(p.floors)):[];
   const op=document.getElementById('own-panel');if(op)op.classList.add('hide');
@@ -4856,10 +5262,22 @@ function savePropForm(e){
   const b=floorsDraft.length?floorsDraft.reduce((s,f)=>s+(+f.area||0),0):(+val('pf-area')||0),land=+val('pf-land')||0;
   if(['apartment','complex','commercial','office'].includes(t)&&!b)return toast('زیربنا (متراژ) الزامی است','rose');
   if(['land','villa','old','complex'].includes(t)&&!land)return toast('مساحت زمین را وارد کن','rose');
-  if(t==='complex'&&!(+val('pf-units')||0))return toast('تعداد واحد مجموعه آپارتمان را وارد کن','rose');
   if((d==='sale'||d==='presale')&&!pv('pf-price'))return toast('قیمت فروش را وارد کن','rose');
   if(d==='rent'&&!pv('pf-mortgage')&&!pv('pf-rent'))return toast('رهن یا اجاره را وارد کن','rose');
   if(d==='partner'&&!pv('pf-value'))return toast('ارزش ملک را وارد کن','rose');
+  /* طبقات و واحدها */
+  const uOn=UNIT_TYPES.includes(t);
+  const fc=uOn?Math.max(0,+val('pf-fcount')||0):0;
+  const upf=uOn?Math.max(0,+val('pf-upf')||0):0;
+  let un=uOn?Math.max(0,+val('pf-units')||0):0;
+  if(uOn&&!un&&fc&&upf)un=fc*upf;
+  const flRaw=val('pf-floor'),fl=(uOn&&flRaw!=='')?(+flRaw||0):'';
+  if(t==='complex'&&!un)return toast('تعداد کل واحدهای مجموعه آپارتمان را وارد کن','rose');
+  if(fl!==''&&fc&&fl>fc)return toast('طبقهٔ واحد ('+fmt(fl)+') نمی‌تواند از کل طبقات ('+fmt(fc)+') بیشتر باشد','rose');
+  /* پرداخت */
+  const M=pfPays();
+  if(!M.length)return toast('حداقل یک روش پرداخت را انتخاب کن — هر سه هم مجاز است','rose');
+  if(M.includes('install')&&!(+val('pf-count')||0))return toast('تعداد اقساط را وارد کن','rose');
   const commOn=checked('pf-comm'),commArea=+val('pf-comm-area')||0;
   if(commOn&&!commArea)return toast('متراژ تجاری را وارد کن','rose');
   const permOn=checked('pf-permit'),permArea=+val('pf-permit-area')||0,permRoofs=+val('pf-permit-roofs')||0,permBuilt=+val('pf-permit-built')||0;
@@ -4871,8 +5289,8 @@ function savePropForm(e){
   const adOn=checked('pf-ad'),prev=editPropId?prop(editPropId):null;
   const data={title,dealType:d,propType:t,neighborhood:val('pf-hood'),status:val('pf-status'),address:val('pf-address').trim(),
     area:b,landArea:land,bedrooms:t==='apartment'?(+val('pf-bed')||0):floorsDraft.reduce((s,f)=>s+(+f.rooms||0),0),
-    units:t==='complex'?(+val('pf-units')||0):0,floorCount:t==='complex'?(+val('pf-fcount')||0):0,
-    floor:['apartment','commercial','office'].includes(t)?(+val('pf-floor')||0):'',year:+val('pf-year')||'',
+    units:un,unitsPerFloor:upf,floorCount:fc,floor:fl,
+    year:+val('pf-year')||'',
     streetWidth:Math.max(0,+val('pf-street')||0),setback:Math.max(0,+val('pf-setback')||0),
     fronts:pfCorner()?[Math.max(0,+val('pf-front1')||0),Math.max(0,+val('pf-front2')||0)]:[0,0],
     lat:+g.lat||0,lng:+g.lng||0,zoom:clamp(+g.zoom||15,3,19),
@@ -4883,7 +5301,13 @@ function savePropForm(e){
     ad:{on:adOn,title:val('pf-ad-title').trim(),note:val('pf-ad-note').trim(),updatedAt:adOn?((prev&&prev.ad.on&&prev.ad.updatedAt)||Date.now()):0},
     price:d==='rent'?0:pv(d==='partner'?'pf-value':'pf-price'),mortgage:pv('pf-mortgage'),rent:pv('pf-rent'),
     partnerShare:+val('pf-share')||0,partnerNote:val('pf-cond').trim(),
-    payment:{method:pfPay(),down:pv('pf-down'),count:+val('pf-count')||0,note:val('pf-barter').trim()},
+    payment:{methods:M,method:M[0],
+      cash:M.includes('cash')?pv('pf-cash'):0,
+      down:M.includes('install')?pv('pf-down'):0,
+      instTotal:M.includes('install')?pv('pf-inst-total'):0,
+      count:M.includes('install')?(+val('pf-count')||0):0,
+      barterValue:M.includes('barter')?pv('pf-barter-val'):0,
+      note:M.includes('barter')?val('pf-barter').trim():''},
     ownerId:val('pf-owner'),agentId:val('pf-agent'),features:$$('input[name=pfeat]:checked').map(x=>x.value),desc:val('pf-desc').trim(),updatedAt:Date.now()};
   const applyFollow=p=>{
     const f=ensureFollow(p),wasOn=f.on;
@@ -4915,19 +5339,24 @@ function savePropForm(e){
 /* ================= detail ================= */
 function openDetail(pid){const p=prop(pid);if(!p)return;gal={pid,idx:p.coverIdx||0,fit:'cover',zoom:1,bright:100};
   txt('det-title',p.title);detChips(p);buildDetail();openM('m-detail');applyGal()}
-function detChips(p){html('det-chips',`<span class="chip c-gold">${esc(p.code)}</span><span class="chip c-${DEALS[p.dealType].c}">${DEALS[p.dealType].t}</span><span class="chip c-${STATUS[p.status].c}">${STATUS[p.status].t}</span>${isAd(p)?'<span class="chip c-gold">📣 آگهی فعال</span>':''}${followChip(p)}${hasGeo(p)?'<span class="chip c-teal">🗺 نقشه</span>':''}`)}
+function detChips(p){html('det-chips',`<span class="chip c-gold">${esc(p.code)}</span><span class="chip c-${DEALS[p.dealType].c}">${DEALS[p.dealType].t}</span><span class="chip c-${STATUS[p.status].c}">${STATUS[p.status].t}</span>${isAd(p)?'<span class="chip c-gold">📣 آگهی فعال</span>':''}${followChip(p)}${isMultiPay(p)?'<span class="chip c-gold">🔀 پرداخت ترکیبی</span>':''}${hasGeo(p)?'<span class="chip c-teal">🗺 نقشه</span>':''}`)}
 function refreshDetail(){if($('#m-detail').classList.contains('on')&&gal&&prop(gal.pid)){const p=prop(gal.pid);txt('det-title',p.title);detChips(p);buildDetail();applyGal()}else if($('#m-detail').classList.contains('on'))closeM('m-detail')}
 function buildDetail(){
   const p=prop(gal.pid);if(!p)return;
   destroyDetailMap();
-  const b=built(p),pb=perBuilt(p),pl=perLand(p),ag=agent(p.agentId),ow=owner(p.ownerId),pay=p.payment,fr=frontsOf(p);
-  let payTxt=PAY[pay.method].i+' '+PAY[pay.method].t;
-  if(pay.method==='install'&&pay.count)payTxt+=` — پیش‌پرداخت ${short(pay.down||0)} ت، ${fmt(pay.count)} قسط ≈ ${short(Math.max(0,Math.round(((p.price||0)-(pay.down||0))/pay.count)))} ت`;
-  if(pay.method==='barter'&&pay.note)payTxt+=' — '+pay.note;
-  const specs=[['کد فایل',p.code],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['مساحت زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب / اتاق',fmt(p.bedrooms||0)],['طبقه',p.floor!==''?fmt(p.floor):'—'],['سال ساخت',p.year?fmt(p.year):'—'],['عرض معبر',streetOf(p)?fmt(streetOf(p))+' متر':'—'],['حاشیه ملک',setbackOf(p)?fmt(setbackOf(p))+' متر':'—'],['وضعیت سند',DEED[p.deedType].t],['جهت ملک',ORIENT[p.orientation]?ORIENT[p.orientation].t:'نامشخص'],['تاریخ ثبت',dLabel(p.createdAt)],['آخرین تغییر',dLabel(p.updatedAt)]];
-  if(p.propType==='complex')specs.splice(4,0,['تعداد واحد',fmt(p.units||0)+' واحد'],['تعداد طبقات',p.floorCount?fmt(p.floorCount)+' طبقه':'—']);
+  const b=built(p),pb=perBuilt(p),pl=perLand(p),pu=perUnit(p),ag=agent(p.agentId),ow=owner(p.ownerId),fr=frontsOf(p);
+  const specs=[['کد فایل',p.code],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['مساحت زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب / اتاق',fmt(p.bedrooms||0)],['طبقه',floorLabel(p)],['سال ساخت',p.year?fmt(p.year):'—'],['عرض معبر',streetOf(p)?fmt(streetOf(p))+' متر':'—'],['حاشیه ملک',setbackOf(p)?fmt(setbackOf(p))+' متر':'—'],['وضعیت سند',DEED[p.deedType].t],['جهت ملک',ORIENT[p.orientation]?ORIENT[p.orientation].t:'نامشخص'],['تاریخ ثبت',dLabel(p.createdAt)],['آخرین تغییر',dLabel(p.updatedAt)]];
+  if(unitsOf(p))specs.splice(7,0,['تعداد کل واحدها',fmt(unitsOf(p))+' واحد']);
+  if(upfOf(p))specs.splice(8,0,['واحد در هر طبقه',fmt(upfOf(p))+' واحد']);
   if(isCorner(p))specs.splice(specs.findIndex(s=>s[0]==='جهت ملک')+1,0,['بر اول',fr[0]?fmt(fr[0])+' متر':'—'],['بر دوم',fr[1]?fmt(fr[1])+' متر':'—']);
   const floorsTbl=p.floors.length?`<table class="ftbl"><thead><tr><th>طبقه</th><th>متراژ</th><th>خواب / اتاق</th></tr></thead><tbody>${p.floors.map(f=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.area)} م²</td><td>${fmt(f.rooms||0)}</td></tr>`).join('')}<tr class="tot"><td>مجموع</td><td>${fmt(b)} م²</td><td>${fmt(p.floors.reduce((s,f)=>s+(+f.rooms||0),0))}</td></tr></tbody></table>`:'';
+  const uGrid=unitGridHTML(floorsOf(p),upfOf(p),floorOf(p));
+  const unitSec=(unitsOf(p)||upfOf(p)||floorsOf(p)||floorOf(p)!==null)?`<div class="sec" style="border-color:color-mix(in srgb,var(--blue) 40%,transparent);background:color-mix(in srgb,var(--blue) 5%,transparent)"><h4 style="color:var(--blue)">🏢 طبقات و واحدها</h4>
+    <div class="row mb">${floorChip(p)}${unitsChip(p)}</div>
+    ${unitBreakHTML(p)}
+    ${uGrid?`<div class="unit-grid">${uGrid}</div><p class="xs dim mt">هر خانه = یک واحد · طبقهٔ این فایل با رنگ طلایی مشخص است.</p>`:''}
+    ${unitsOf(p)&&b?`<p class="xs teal mt">میانگین متراژ هر واحد ≈ ${fmt(Math.round(b/unitsOf(p)))} م²${pu?' · قیمت هر واحد ≈ '+money(pu):''}</p>`:''}
+  </div>`:'';
   const geoSec=`<div class="sec"><h4>🗺 موقعیت ملک</h4>
     ${hasGeo(p)?`<div class="mapbox"><div class="map-canvas mini" id="det-map"></div></div>
       <div class="map-coord"><span class="cd">${p.lat.toFixed(5)}</span><span class="cd">${p.lng.toFixed(5)}</span><span class="chip c-teal">زوم ${fmt(p.zoom||16)}</span><div class="sp"></div><a class="btn sm gh" href="${gmapLink(p)}" target="_blank" rel="noopener">🧭 Google</a><a class="btn sm gh" href="${neshanLink(p)}" target="_blank" rel="noopener">🟠 نشان</a><a class="btn sm gh" href="${osmLink(p)}" target="_blank" rel="noopener">🌍 OSM</a><button class="btn sm" data-act="copy-geo" data-id="${p.id}">کپی مختصات</button></div>`
@@ -4942,6 +5371,9 @@ function buildDetail(){
     ${hasComm(p)?`<p class="sm">🏪 متراژ تجاری: <b>${fmt(p.commercial.area)} م²</b> · نوع: <b>${CKIND[p.commercial.kind]}</b>${p.price&&p.commercial.area?` · هر متر تجاری ≈ <b>${money(Math.round(p.price/p.commercial.area))}</b>`:''}</p>`:''}
     ${hasPermit(p)?`<table class="ftbl"><thead><tr><th>متراژ پروانه</th><th>تعداد سقف</th><th>زیربنای مجاز</th></tr></thead><tbody><tr><td>${fmt(p.permit.area)} م²</td><td>${fmt(p.permit.roofs)} سقف</td><td>${p.permit.builtArea?fmt(p.permit.builtArea)+' م²':'—'}</td></tr></tbody></table>${p.permit.area&&p.landArea?`<p class="xs teal mt">تراکم ≈ ${fmt(Math.round(p.permit.area/p.landArea*100))}٪ مساحت زمین${p.permit.roofs?' · میانگین هر سقف '+fmt(Math.round(p.permit.area/p.permit.roofs))+' م²':''}</p>`:''}${p.permit.note?`<p class="sm mut mt">📝 توضیحات پروانه: ${esc(p.permit.note)}</p>`:''}`:''}
   </div>`;
+  const paySec=`<div class="sec" style="border-color:color-mix(in srgb,var(--teal) 38%,transparent);background:color-mix(in srgb,var(--teal) 5%,transparent)"><h4 style="color:var(--teal)">💳 روش پرداخت ${isMultiPay(p)?'<span class="chip c-gold">🔀 ترکیبی</span>':''}</h4>
+    <div class="row mb">${payChips(p)}</div>${payBreakHTML(p)}
+    <div class="pay-legend"><span><i style="background:var(--ok)"></i>نقد</span><span><i style="background:var(--cyan)"></i>پیش‌پرداخت</span><span><i style="background:var(--blue)"></i>اقساط</span><span><i style="background:var(--violet)"></i>تهاتر</span></div></div>`;
   const adSec=`<div class="sec" style="border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 6%,transparent)"><h4 style="color:var(--acc2)">📣 آگهی</h4>
     <p class="sm">${isAd(p)?'این فایل در بخش آگهی‌ها نمایش داده می‌شود.':'این فایل در آگهی‌ها نیست.'}</p>
     ${isAd(p)&&p.ad.title?`<p class="sm mt"><b>عنوان آگهی:</b> ${esc(p.ad.title)}</p>`:''}
@@ -4988,10 +5420,9 @@ function buildDetail(){
     <div>
       <div class="spec">${specs.map(s=>`<div class="si"><small>${s[0]}</small><b>${esc(String(s[1]))}</b></div>`).join('')}</div>
       ${floorsTbl}
-      <div class="perm-box mt">${p.dealType==='rent'?`<span>💰 رهن <b>${money(p.mortgage)}</b></span><span>📅 اجاره <b>${money(p.rent)}</b></span>`:`<span>💰 ${p.dealType==='partner'?'ارزش ملک':'قیمت'} <b>${money(p.price)}</b></span>`}${p.dealType==='partner'?`<span>🤝 سهم مالک <b>${fmt(p.partnerShare||0)}٪</b></span>`:''}${pb?`<span>📐 هر متر بنا <b>${money(pb)}</b></span>`:''}${pl?`<span>🌍 هر متر زمین <b>${money(pl)}</b></span>`:''}${p.propType==='complex'&&p.units&&p.price?`<span>🏘 هر واحد ≈ <b>${money(Math.round(p.price/p.units))}</b></span>`:''}</div>
+      <div class="perm-box mt">${p.dealType==='rent'?`<span>💰 رهن <b>${money(p.mortgage)}</b></span><span>📅 اجاره <b>${money(p.rent)}</b></span>`:`<span>💰 ${p.dealType==='partner'?'ارزش ملک':'قیمت'} <b>${money(p.price)}</b></span>`}${p.dealType==='partner'?`<span>🤝 سهم مالک <b>${fmt(p.partnerShare||0)}٪</b></span>`:''}${pb?`<span>📐 هر متر بنا <b>${money(pb)}</b></span>`:''}${pl?`<span>🌍 هر متر زمین <b>${money(pl)}</b></span>`:''}${pu?`<span>🏘 هر واحد ≈ <b>${money(pu)}</b></span>`:''}</div>
       ${p.partnerNote?`<p class="sm mut mt">📋 ${esc(p.partnerNote)}</p>`:''}
-      <p class="sm mt"><b class="teal">💳 پرداخت:</b> ${esc(payTxt)}</p>
-      ${geoSec}${frontSec}${legal}${adSec}${followSec}
+      ${unitSec}${paySec}${geoSec}${frontSec}${legal}${adSec}${followSec}
       ${p.features.length?`<div class="sec"><h4>✨ امکانات (${fmt(p.features.length)})</h4><div class="feat-wrap">${p.features.map(f2=>`<span class="fck${isCustomFeat(f2)?' custom':''}" style="cursor:default">${esc(f2)}</span>`).join('')}</div></div>`:''}
       <div class="sec"><h4>👥 مالک و مشاور</h4><p class="sm">🔑 ${esc(ow?ow.name:'—')} ${ow&&ow.phone?`<a class="teal" href="tel:${esc(ow.phone)}" style="direction:ltr">${esc(ow.phone)}</a>`:''}</p><p class="sm">🧑‍💼 ${esc(ag?ag.name:'—')} ${ag&&ag.phone?`<a class="teal" href="tel:${esc(ag.phone)}" style="direction:ltr">${esc(ag.phone)}</a>`:''}</p><p class="sm">📍 ${esc(p.address||'—')}</p></div>
       ${p.desc?`<div class="sec"><h4>📝 توضیحات</h4><p class="sm mut">${esc(p.desc)}</p></div>`:''}
@@ -5084,9 +5515,14 @@ function saveCustForm(e){
   else{db.customers.unshift(Object.assign({id:uid(),code:nextCode('C',db.customers),followups:[],createdAt:Date.now(),lastContact:0},data));logEv('مشتری جدید '+name,'👤');toast('مشتری ثبت شد','green')}
   closeM('m-customer');commit();
 }
-function suggestDeal(){const p=prop(val('dl-prop'));if(!p)return;const r=db.settings.rates;
-  let v,comm;if(p.dealType==='rent'){v=(p.mortgage||0)+(p.rent||0);comm=Math.round((p.rent||0)*r.rentPct/100*2)}else{v=p.price||0;comm=Math.round(v*r.salePct/100)}
-  ps('dl-value',v);ps('dl-comm',comm)}
+function suggestDeal(){
+  const p=prop(val('dl-prop'));if(!p)return;const r=rates();
+  let v,comm;
+  if(p.dealType==='rent'){v=(p.mortgage||0)+(p.rent||0);comm=Math.round((p.rent||0)*r.rentPct/100*2)}
+  else{v=p.price||0;comm=Math.round(v*r.salePct/100)}
+  ps('dl-value',v);ps('dl-comm',comm);
+  commManual.deal=false;renderDealCalc();
+}
 function openDealForm(id,pre){
   if(!can(id?'edit':'create'))return toast('دسترسی ندارید','rose');
   editDealId=id||null;const d=id?deal(id):null;
@@ -5098,8 +5534,10 @@ function openDealForm(id,pre){
   setVal('dl-note',d?d.note||'':'');
   const dd=document.getElementById('dl-del');if(dd)dd.classList.toggle('hide',!d||!can('delete'));
   ps('dl-value',d?d.value:0);ps('dl-comm',d?d.commission:0);
+  commManual.deal=false;
   txt('dl-scope',d?('ثبت‌کننده: '+(d.createdByName||'—')+(canSeeDealComm(d)?' · کمیسیون برای شما قابل مشاهده است':' · کمیسیون این معامله برای شما محرمانه است')):('این معامله به نام «'+me.name+'» ثبت می‌شود؛ کمیسیون آن در نمای شخصی شما دیده می‌شود.'));
   if(!d&&pre?.p)suggestDeal();
+  renderDealCalc();
   openM('m-deal');
 }
 function saveDealForm(e){
@@ -5141,8 +5579,9 @@ function openContForm(id){
   setVal('ct-type',k?k.type:'sale');setVal('ct-date',k?k.date:todayISO());syncJDate('ct-date');
   setVal('ct-track',k?k.tracking||'':'');setChecked('ct-collected',k?!!k.collected:false);
   ps('ct-amount',k?k.amount:0);ps('ct-mortgage',k?k.mortgage:0);ps('ct-rent',k?k.rent:0);ps('ct-comm',k?k.commission:0);
+  commManual.cont=false;
   txt('ct-scope',k?('ثبت‌کننده: '+(k.createdByName||'—')):('این قرارداد و کمیسیون آن به نام «'+me.name+'» ثبت می‌شود.'+(seeAllComm()?' مدیر همهٔ کمیسیون‌ها را می‌بیند.':' فقط خودت آن را می‌بینی.')));
-  ctSync();openM('m-contract');
+  ctSync();renderCtCalc();openM('m-contract');
 }
 function saveContForm(e){
   e.preventDefault();
@@ -5172,17 +5611,21 @@ teal:{a:'#0f766e',deep:'#0b5d56',soft:'#7ff0dd',dark:'#2dd4bf',b1:'#14b8a6',b2:'
 violet:{a:'#6d28d9',deep:'#5b21b6',soft:'#d8c7ff',dark:'#a78bfa',b1:'#8b5cf6',b2:'#5b21b6',bi:'#fff',t:'بنفش'},
 rose:{a:'#be123c',deep:'#9f1239',soft:'#ffc2d1',dark:'#fb7185',b1:'#fb7185',b2:'#9f1239',bi:'#fff',t:'زرشکی'},
 blue:{a:'#1d4ed8',deep:'#1e40af',soft:'#bcd3ff',dark:'#60a5fa',b1:'#60a5fa',b2:'#1e40af',bi:'#fff',t:'آبی'}};
-const EXPX={tpl:'light',accent:'gold',format:'card',paper:'A4',watermark:true,brand:true,legal:true,geo:true};
+const EXPX={tpl:'light',accent:'gold',format:'card',paper:'A4',watermark:true,brand:true};
 function exPal(o,forPrint){
   const a=EX_ACCENTS[o.accent]||EX_ACCENTS.gold,dark=o.tpl==='dark'&&!forPrint,clean=o.tpl==='clean';
   const base=dark?{bg:'#161210',surface:'#221c15',ink:'#f6f0e2',mut:'#b9ab90',line:'rgba(246,240,226,.16)',acc:a.dark,accDeep:a.soft,chipBg:'rgba(255,255,255,.06)',priceBg:'rgba(255,255,255,.05)',footerBg:'#0d0a07',footerInk:'#f6f0e2'}
   :{bg:clean?'#fff':'#f6f1e6',surface:clean?'#fff':'#fffdf7',ink:'#241c08',mut:'#8a7a4d',line:clean?'#e9e9e6':'#e7dcc0',acc:a.a,accDeep:a.deep,chipBg:clean?'#f6f6f3':'#f7ecd2',priceBg:clean?'#fafaf7':'#fff3d0',footerBg:'#241c08',footerInk:'#f6f1e6'};
   base.b1=a.b1;base.b2=a.b2;base.bi=a.bi;return base;
 }
-const expOpts=()=>({price:checked('ex-price'),desc:checked('ex-desc'),contact:checked('ex-contact'),gallery:checked('ex-gallery'),legal:checked('ex-legal'),geo:checked('ex-geo'),tpl:EXPX.tpl,accent:EXPX.accent,format:EXPX.format,paper:EXPX.paper,watermark:EXPX.watermark,brand:EXPX.brand});
-function payShort(p){const pay=p.payment||{method:'cash'};let s=PAY[pay.method].t;
-  if(pay.method==='install'&&pay.count)s+=` (پیش ${short(pay.down||0)} + ${fmt(pay.count)} قسط ${short(Math.max(0,Math.round(((p.price||0)-(pay.down||0))/pay.count)))} ت)`;
-  if(pay.method==='barter'&&pay.note)s+=' — '+pay.note;return s}
+const expOpts=()=>({price:checked('ex-price'),desc:checked('ex-desc'),contact:checked('ex-contact'),gallery:checked('ex-gallery'),legal:checked('ex-legal'),geo:checked('ex-geo'),pay:checked('ex-pay'),units:checked('ex-units'),tpl:EXPX.tpl,accent:EXPX.accent,format:EXPX.format,paper:EXPX.paper,watermark:EXPX.watermark,brand:EXPX.brand});
+function payShort(p){
+  const M=payMethods(p),q=payParts(p),L=[];
+  if(M.includes('cash'))L.push('💵 نقد'+(q.cash?' '+short(q.cash)+' ت':''));
+  if(M.includes('install')){const bits=[];if(q.down)bits.push('پیش '+short(q.down));if(q.count)bits.push(fmt(q.count)+' قسط');if(q.instTotal&&q.count)bits.push('هر قسط '+short(Math.round(q.instTotal/q.count)));L.push('🗓 قسطی'+(bits.length?' ('+bits.join(' + ')+')':''))}
+  if(M.includes('barter'))L.push('🔄 تهاتر'+(q.barterValue?' '+short(q.barterValue)+' ت':'')+(q.note?' — '+q.note:''));
+  return L.join(' | ');
+}
 function legalLines(p){
   const L=[DEED[p.deedType].t+(p.deedNote?' — '+p.deedNote:'')];
   if(ORIENT[p.orientation])L.push('جهت ملک: '+ORIENT[p.orientation].t);
@@ -5192,23 +5635,30 @@ function legalLines(p){
   if(hasPermit(p)&&p.permit.note)L.push('توضیحات پروانه: '+p.permit.note);
   return L;
 }
+function unitsLines(p){
+  const L=[];
+  if(floorOf(p)!==null||floorsOf(p))L.push('🏢 '+floorLabel(p));
+  if(unitsOf(p))L.push('🏘 تعداد کل واحدها: '+fmt(unitsOf(p))+' واحد');
+  if(upfOf(p))L.push('🚪 واحد در هر طبقه: '+fmt(upfOf(p)));
+  if(upfOf(p)&&floorsOf(p))L.push('⚖️ '+fmt(upfOf(p))+' × '+fmt(floorsOf(p))+' = '+fmt(upfOf(p)*floorsOf(p))+' واحد');
+  const pu=perUnit(p);if(pu)L.push('💠 قیمت هر واحد ≈ '+money(pu));
+  return L;
+}
 function listingText(p,o){
   const b=built(p),pb=perBuilt(p),pl=perLand(p),ag=agent(p.agentId),s=db.settings,L=[];
   L.push('🏠 '+adTitle(p));
   L.push('📍 '+p.neighborhood+(p.address?' — '+p.address:''));
-  L.push('📐 '+TYPES[p.propType]+(p.villaStyle?' '+VILLA[p.villaStyle]:'')+' · زیربنا '+fmt(b)+' م²'+(p.landArea?' · زمین '+fmt(p.landArea)+' م²':'')+(p.propType==='complex'?' · '+fmt(p.units||0)+' واحد'+(p.floorCount?' در '+fmt(p.floorCount)+' طبقه':''):(p.bedrooms?' · '+fmt(p.bedrooms)+' خواب':'')));
+  L.push('📐 '+TYPES[p.propType]+(p.villaStyle?' '+VILLA[p.villaStyle]:'')+' · زیربنا '+fmt(b)+' م²'+(p.landArea?' · زمین '+fmt(p.landArea)+' م²':'')+(p.bedrooms?' · '+fmt(p.bedrooms)+' خواب':''));
+  if(o.units!==false)unitsLines(p).forEach(x=>L.push(x));
   const fl=frontLine(p);if(fl)L.push(fl);
-  if(o.legal!==false){L.push('📜 '+DEED[p.deedType].t+(p.deedNote?' ('+p.deedNote+')':''));
-    if(ORIENT[p.orientation])L.push('🧭 جهت: '+ORIENT[p.orientation].t);
-    if(hasComm(p))L.push('🏪 تجاری '+fmt(p.commercial.area)+' م² — '+CKIND[p.commercial.kind]);
-    if(hasPermit(p)){L.push('🏗 پروانه '+fmt(p.permit.area)+' م² · '+fmt(p.permit.roofs)+' سقف'+(p.permit.builtArea?' · زیربنا '+fmt(p.permit.builtArea)+' م²':''));
-      if(p.permit.note)L.push('📝 توضیحات پروانه: '+p.permit.note)}}
-  if(p.floors.length)L.push('🏢 '+p.floors.map(f=>f.name+' '+fmt(f.area)+'م²'+(f.rooms?' ('+fmt(f.rooms)+' خواب)':'')).join(' | '));
+  if(o.legal!==false)legalLines(p).forEach(x=>L.push(x));
+  if(p.floors.length)L.push('🏗 '+p.floors.map(f=>f.name+' '+fmt(f.area)+'م²'+(f.rooms?' ('+fmt(f.rooms)+' خواب)':'')).join(' | '));
   if(o.price){if(p.dealType==='rent'){L.push('💰 رهن: '+money(p.mortgage));L.push('💰 اجاره: '+money(p.rent))}
-    else{L.push('💰 '+(p.dealType==='partner'?'ارزش':'قیمت')+': '+money(p.price));if(p.dealType==='partner'&&p.partnerShare)L.push('🤝 سهم مالک: '+fmt(p.partnerShare)+'٪');
-      if(p.propType==='complex'&&p.units)L.push('🏘 قیمت هر واحد ≈ '+money(Math.round(p.price/p.units)))}
+    else{L.push('💰 '+(p.dealType==='partner'?'ارزش':'قیمت')+': '+money(p.price));if(p.dealType==='partner'&&p.partnerShare)L.push('🤝 سهم مالک: '+fmt(p.partnerShare)+'٪')}
     if(pb)L.push('📐 هر متر بنا ≈ '+money(pb));if(pl)L.push('🌍 هر متر زمین ≈ '+money(pl))}
   L.push('💳 پرداخت: '+payShort(p));
+  if(o.pay!==false){const tot=dealTotal(p),sum=paySum(p),diff=tot-sum;
+    if(tot)L.push('⚖️ جمع روش‌ها: '+money(sum)+' · مبلغ معامله: '+money(tot)+' · '+(diff===0?'تسویه کامل ✅':diff>0?'باقیمانده '+money(diff):'اضافه '+money(-diff)))}
   if(p.features.length)L.push('✨ '+p.features.join('، '));
   if(o.desc&&(p.ad?.note||p.desc))L.push('📝 '+(p.ad?.note||p.desc));
   if(o.geo!==false&&hasGeo(p)){L.push('🗺 موقعیت: '+p.lat.toFixed(6)+', '+p.lng.toFixed(6));L.push('🧭 نقشه: '+gmapLink(p))}
@@ -5232,6 +5682,12 @@ function chipDraw(x,a,b,text,pal,onPhoto){x.font='700 22px Vazirmatn,Tahoma';con
   rr(x,a,b,w,40,20);x.fillStyle=onPhoto?pal.b2:pal.chipBg;x.fill();x.strokeStyle=onPhoto?'rgba(255,255,255,.35)':pal.acc;x.lineWidth=1.5;x.stroke();
   x.fillStyle=onPhoto?pal.bi:pal.accDeep;x.fillText(text,a+w-15,b+28);return w}
 function chipRow(x,y,items,pal,M,W){let cx=W-M;for(const t of items){x.font='700 21px Vazirmatn,Tahoma';const w=x.measureText(t).width+28;if(cx-w<M)break;rr(x,cx-w,y-26,w,38,19);x.fillStyle=pal.chipBg;x.fill();x.strokeStyle=pal.acc;x.lineWidth=1.4;x.stroke();x.fillStyle=pal.accDeep;x.fillText(t,cx-14,y);cx-=w+10}}
+function exStats(p){
+  const b=built(p),u=unitsOf(p),upf=upfOf(p),fc=floorsOf(p),f=floorOf(p);
+  if(p.propType==='complex')return [['زیربنا',b?fmt(b)+' م²':'—'],['زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['کل واحدها',u?fmt(u):'—'],['طبقات',fc?fmt(fc):'—']];
+  if(u||upf||f!==null)return [['زیربنا',b?fmt(b)+' م²':'—'],['طبقه',f!==null?(fc?fmt(f)+' از '+fmt(fc):fmt(f)):'—'],['واحد در طبقه',upf?fmt(upf):'—'],['کل واحدها',u?fmt(u):'—']];
+  return [['زیربنا',b?fmt(b)+' م²':'—'],['زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب',fmt(p.bedrooms||0)],['سال ساخت',p.year?fmt(p.year):'—']];
+}
 async function drawPNG(p,o){
   try{await document.fonts.load('900 46px Vazirmatn');await document.fonts.load('700 30px Vazirmatn')}catch(e){}
   const F=EX_FORMATS[o.format]||EX_FORMATS.card,W=F.w,H=F.h,M=56,pal=exPal(o,false);
@@ -5251,7 +5707,7 @@ async function drawPNG(p,o){
   x.fillStyle=pal.ink;x.font='900 44px Vazirmatn,Tahoma';x.fillText(fitText(x,adTitle(p),W-2*M),W-M,y+30);
   x.fillStyle=pal.mut;x.font='500 25px Vazirmatn,Tahoma';x.fillText(fitText(x,'📍 '+p.neighborhood+(p.address?' · '+p.address:'')+' · '+TYPES[p.propType],W-2*M),W-M,y+72);
   y+=100;
-  const footerH=170,limit=H-footerH-22,room=n=>y+n<=limit,b=built(p),fr=frontsOf(p);
+  const footerH=170,limit=H-footerH-22,room=n=>y+n<=limit,fr=frontsOf(p);
   if(o.legal!==false){
     const chips=[DEED[p.deedType].t];
     if(hasComm(p))chips.push('تجاری '+fmt(p.commercial.area)+' م² '+CKIND[p.commercial.kind]);
@@ -5266,11 +5722,16 @@ async function drawPNG(p,o){
     if(o.geo!==false&&hasGeo(p))fc.push('🗺 موقعیت ثبت‌شده');
     if(fc.length&&room(56)){chipRow(x,y,fc,pal,M,W);y+=52}
   }
-  const stats=[['زیربنا',b?fmt(b)+' م²':'—'],['زمین',p.landArea?fmt(p.landArea)+' م²':'—'],
-    p.propType==='complex'?['واحد',fmt(p.units||0)]:['خواب',fmt(p.bedrooms||0)],
-    p.propType==='complex'&&p.floorCount?['طبقات',fmt(p.floorCount)]:['سال ساخت',p.year?fmt(p.year):'—']];
+  if(o.units!==false&&(unitsOf(p)||upfOf(p)||floorOf(p)!==null)&&room(56)){
+    const uc=[];
+    if(floorOf(p)!==null||floorsOf(p))uc.push('🏢 '+floorLabel(p));
+    if(unitsOf(p))uc.push('🏘 '+fmt(unitsOf(p))+' واحد');
+    if(upfOf(p))uc.push('🚪 '+fmt(upfOf(p))+' واحد در طبقه');
+    chipRow(x,y,uc,pal,M,W);y+=52;
+  }
+  const stats=exStats(p);
   if(room(116)){const tw=(W-2*M-42)/4;stats.forEach((s,i)=>{const tx=W-M-(i+1)*tw-i*14;rr(x,tx,y,tw,96,16);x.fillStyle=pal.surface;x.fill();x.strokeStyle=pal.line;x.lineWidth=1.5;x.stroke();x.fillStyle=pal.mut;x.font='600 19px Vazirmatn,Tahoma';x.fillText(s[0],tx+tw-16,y+32);x.fillStyle=pal.ink;x.font='800 27px Vazirmatn,Tahoma';x.fillText(fitText(x,String(s[1]),tw-32),tx+tw-16,y+72)});y+=118}
-  if(o.price){const pb=perBuilt(p),pl=perLand(p),rent=p.dealType==='rent',ph=rent?128:172;
+  if(o.price){const pb=perBuilt(p),pl=perLand(p),pu=perUnit(p),rent=p.dealType==='rent',ph=rent?128:172;
     if(room(ph+14)){rr(x,M,y,W-2*M,ph,20);x.fillStyle=pal.priceBg;x.fill();x.strokeStyle=pal.acc;x.lineWidth=2;x.stroke();
       if(rent){x.font='600 21px Vazirmatn,Tahoma';x.fillStyle=pal.mut;x.fillText('رهن',W-M-24,y+36);x.fillText('اجاره ماهانه',W/2+40,y+36);
         x.fillStyle=pal.accDeep;x.font='900 34px Vazirmatn,Tahoma';x.fillText(fitText(x,money(p.mortgage),W/2-M-40),W-M-24,y+86);x.fillText(fitText(x,money(p.rent),W/2-M-20),W/2+40,y+86)}
@@ -5278,13 +5739,17 @@ async function drawPNG(p,o){
         x.fillStyle=pal.accDeep;x.font='900 40px Vazirmatn,Tahoma';x.fillText(fitText(x,money(p.price),W-2*M-48),W-M-24,y+80);
         x.fillStyle=pal.mut;x.font='600 21px Vazirmatn,Tahoma';x.fillText(fitText(x,num2words(p.price)+' تومان',W-2*M-48),W-M-24,y+112);
         if(p.dealType==='partner'&&p.partnerShare){x.fillStyle=pal.accDeep;x.font='700 22px Vazirmatn,Tahoma';x.fillText('🤝 سهم مالک '+fmt(p.partnerShare)+'٪',W-M-24,y+146)}
-        else if(p.propType==='complex'&&p.units){x.fillStyle=pal.accDeep;x.font='700 22px Vazirmatn,Tahoma';x.fillText('🏘 هر واحد ≈ '+money(Math.round(p.price/p.units)),W-M-24,y+146)}}
+        else if(pu){x.fillStyle=pal.accDeep;x.font='700 22px Vazirmatn,Tahoma';x.fillText('🏘 هر واحد ≈ '+money(pu),W-M-24,y+146)}}
       const perm=(pb?'📐 هر متر بنا ≈ '+money(pb):'')+(pb&&pl?'   ·   ':'')+(pl?'🌍 هر متر زمین ≈ '+money(pl):'');
       if(perm&&!rent){x.fillStyle=pal.accDeep;x.font='700 21px Vazirmatn,Tahoma';x.fillText(fitText(x,perm,W-2*M-48),W-M-24,y+ph-16)}
       y+=ph+16}}
   if(room(44)){x.fillStyle=pal.ink;x.font='600 24px Vazirmatn,Tahoma';x.fillText(fitText(x,'💳 پرداخت: '+payShort(p),W-2*M),W-M,y);y+=46}
+  if(o.pay!==false&&room(40)){
+    const tot=dealTotal(p),sum=paySum(p),diff=tot-sum;
+    const st=!tot?'':diff===0?'✅ جمع روش‌ها با مبلغ معامله برابر است':diff>0?'باقیمانده: '+money(diff):'اضافه بر مبلغ: '+money(-diff);
+    if(st){x.fillStyle=diff===0?pal.accDeep:pal.mut;x.font='600 21px Vazirmatn,Tahoma';x.fillText(fitText(x,'⚖️ '+st+' (جمع '+short(sum)+' از '+short(tot)+')',W-2*M),W-M,y);y+=40}}
   if(p.floors.length){const rows=p.floors.slice(0,4);
-    if(room(58+rows.length*36)){x.fillStyle=pal.accDeep;x.font='800 25px Vazirmatn,Tahoma';x.fillText('🏢 تفکیک طبقات',W-M,y);y+=36;
+    if(room(58+rows.length*36)){x.fillStyle=pal.accDeep;x.font='800 25px Vazirmatn,Tahoma';x.fillText('🏗 تفکیک طبقات',W-M,y);y+=36;
       rows.forEach((f,i)=>{if(i%2===0){rr(x,M,y-24,W-2*M,34,8);x.fillStyle=pal.surface;x.fill()}x.fillStyle=pal.ink;x.font='600 23px Vazirmatn,Tahoma';x.fillText(f.name,W-M-14,y);x.fillStyle=pal.mut;x.fillText(fmt(f.area)+' م² · '+fmt(f.rooms||0)+' خواب',W-M-260,y);y+=36});y+=12}}
   if(p.features.length&&room(56)){chipRow(x,y,p.features.slice(0,5),pal,M,W);y+=52}
   if(o.desc&&(p.ad?.note||p.desc)&&room(76)){x.fillStyle=pal.mut;x.font='500 23px Vazirmatn,Tahoma';const ls=wrapLines(x,p.ad?.note||p.desc,W-2*M,o.format==='story'?4:2);ls.forEach((l,i)=>x.fillText(l,W-M,y+i*34));y+=ls.length*34+14}
@@ -5304,18 +5769,38 @@ async function drawPNG(p,o){
 }
 async function doPNG(p,o){toast('در حال ساخت PNG…','teal');const c=await drawPNG(p,o);const a=document.createElement('a');a.download='melkyar-'+p.code+'-'+o.format+'.png';a.href=c.toDataURL('image/png');a.click();toast('کارت PNG دانلود شد ✅','green')}
 function sheetHTML(p,o,mode){
-  const pal=exPal(o,mode==='print'),b=built(p),pb=perBuilt(p),pl=perLand(p),ag=agent(p.agentId),s=db.settings,cover=p.photos[p.coverIdx]||p.photos[0],fr=frontsOf(p);
+  const pal=exPal(o,mode==='print'),b=built(p),pb=perBuilt(p),pl=perLand(p),pu=perUnit(p),ag=agent(p.agentId),s=db.settings,cover=p.photos[p.coverIdx]||p.photos[0],fr=frontsOf(p);
   const wm=`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='160'><text x='180' y='84' text-anchor='middle' font-family='Tahoma' font-size='24' font-weight='700' fill='rgba(255,255,255,0.20)' transform='rotate(-22 180 80)'>${esc(s.agency.name)}</text></svg>`;
-  const specs=[['نوع معامله',DEALS[p.dealType].t],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['زمین',p.landArea?fmt(p.landArea)+' م²':'—']];
-  if(p.propType==='complex')specs.push(['تعداد واحد',fmt(p.units||0)+' واحد'],['تعداد طبقات',p.floorCount?fmt(p.floorCount)+' طبقه':'—']);
-  else specs.push(['خواب',fmt(p.bedrooms||0)]);
-  specs.push(['طبقه',p.floor!==''?fmt(p.floor):'—'],['سال ساخت',p.year?fmt(p.year):'—'],['عرض معبر',streetOf(p)?fmt(streetOf(p))+' متر':'—'],['حاشیه ملک',setbackOf(p)?fmt(setbackOf(p))+' متر':'—']);
+  const specs=[['نوع معامله',DEALS[p.dealType].t],['نوع ملک',TYPES[p.propType]+(p.villaStyle?' · '+VILLA[p.villaStyle]:'')],['محله',p.neighborhood],['زیربنا',b?fmt(b)+' م²':'—'],['زمین',p.landArea?fmt(p.landArea)+' م²':'—'],['خواب / اتاق',fmt(p.bedrooms||0)],['طبقه',floorLabel(p)],['سال ساخت',p.year?fmt(p.year):'—'],['عرض معبر',streetOf(p)?fmt(streetOf(p))+' متر':'—'],['حاشیه ملک',setbackOf(p)?fmt(setbackOf(p))+' متر':'—']];
+  if(o.units!==false){
+    if(unitsOf(p))specs.push(['تعداد کل واحدها',fmt(unitsOf(p))+' واحد']);
+    if(upfOf(p))specs.push(['واحد در هر طبقه',fmt(upfOf(p))+' واحد']);
+    if(floorsOf(p))specs.push(['کل طبقات ساختمان',fmt(floorsOf(p))+' طبقه']);
+    if(pu)specs.push(['قیمت هر واحد ≈',money(pu)]);
+  }
   if(o.legal!==false)legalLines(p).forEach((l,i)=>specs.push([['وضعیت سند','جهت ملک','بر ملک','کاربری تجاری','پروانه ساخت','توضیحات پروانه'][i]||'سند',l]));
   const priceBlock=!o.price?'':p.dealType==='rent'?`<div class="price block"><div><small>رهن</small><b>${money(p.mortgage)}</b></div><div><small>اجاره ماهانه</small><b>${money(p.rent)}</b></div></div>`
-    :`<div class="price block"><div style="flex:1"><small>${p.dealType==='partner'?'ارزش ملک':'قیمت فروش'}</small><b>${money(p.price)}</b><span class="words">${num2words(p.price)} تومان</span></div>${p.dealType==='partner'&&p.partnerShare?`<div><small>سهم مالک</small><b>${fmt(p.partnerShare)}٪</b></div>`:''}${p.propType==='complex'&&p.units?`<div><small>هر واحد ≈</small><b>${money(Math.round(p.price/p.units))}</b></div>`:''}</div>`;
-  const floors=p.floors.length?`<div class="block"><h3>🏢 تفکیک طبقات</h3><table><tr><th>طبقه</th><th>متراژ</th><th>خواب</th></tr>${p.floors.map(f=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.area)} م²</td><td>${fmt(f.rooms||0)}</td></tr>`).join('')}<tr class="tot"><td>مجموع</td><td>${fmt(b)} م²</td><td>${fmt(p.floors.reduce((t,f)=>t+(+f.rooms||0),0))}</td></tr></table></div>`:'';
+    :`<div class="price block"><div style="flex:1"><small>${p.dealType==='partner'?'ارزش ملک':'قیمت فروش'}</small><b>${money(p.price)}</b><span class="words">${num2words(p.price)} تومان</span></div>${p.dealType==='partner'&&p.partnerShare?`<div><small>سهم مالک</small><b>${fmt(p.partnerShare)}٪</b></div>`:''}${pu?`<div><small>هر واحد ≈</small><b>${money(pu)}</b></div>`:''}</div>`;
+  const unitTbl=(o.units!==false&&(unitsOf(p)||upfOf(p)||floorsOf(p)))?(()=>{
+    const rows=[];
+    if(floorOf(p)!==null)rows.push(`<tr><td>طبقهٔ این واحد</td><td>${esc(floorLabel(p))}</td></tr>`);
+    if(floorsOf(p))rows.push(`<tr><td>کل طبقات ساختمان</td><td>${fmt(floorsOf(p))} طبقه</td></tr>`);
+    if(upfOf(p))rows.push(`<tr><td>تعداد واحد در هر طبقه</td><td>${fmt(upfOf(p))} واحد</td></tr>`);
+    if(unitsOf(p))rows.push(`<tr class="tot"><td>تعداد کل واحدها</td><td>${fmt(unitsOf(p))} واحد</td></tr>`);
+    if(upfOf(p)&&floorsOf(p))rows.push(`<tr><td>محاسبهٔ خودکار</td><td>${fmt(upfOf(p))} × ${fmt(floorsOf(p))} = ${fmt(upfOf(p)*floorsOf(p))} واحد${unitsOf(p)===upfOf(p)*floorsOf(p)?' ✅':''}</td></tr>`);
+    if(unitsOf(p)&&b)rows.push(`<tr><td>میانگین متراژ هر واحد</td><td>${fmt(Math.round(b/unitsOf(p)))} م²</td></tr>`);
+    return `<div class="block"><h3>🏢 طبقات و واحدها</h3><table><tr><th>مورد</th><th>مقدار</th></tr>${rows.join('')}</table></div>`})():'';
+  const payTbl=o.pay!==false?(()=>{
+    const M=payMethods(p),q=payParts(p),tot=dealTotal(p),sum=paySum(p),diff=tot-sum,rows=[];
+    if(M.includes('cash'))rows.push(`<tr><td>💵 نقد</td><td>${money(q.cash)}</td></tr>`);
+    if(M.includes('install'))rows.push(`<tr><td>🗓 قسطی — پیش ${short(q.down)} + ${fmt(q.count)} قسط${q.instTotal&&q.count?' (هر قسط '+short(Math.round(q.instTotal/q.count))+')':''}</td><td>${money(q.down+q.instTotal)}</td></tr>`);
+    if(M.includes('barter'))rows.push(`<tr><td>🔄 تهاتر${q.note?' — '+esc(q.note):''}</td><td>${money(q.barterValue)}</td></tr>`);
+    rows.push(`<tr class="tot"><td>جمع روش‌ها / مبلغ معامله</td><td>${money(sum)} / ${money(tot)}</td></tr>`);
+    if(tot)rows.push(`<tr><td>${diff===0?'✅ تسویه کامل':diff>0?'باقیمانده':'اضافه بر مبلغ'}</td><td>${diff===0?'—':money(Math.abs(diff))}</td></tr>`);
+    return `<div class="block"><h3>💳 تفکیک پرداخت${M.length>1?' (ترکیبی)':''}</h3><table><tr><th>روش</th><th>مبلغ</th></tr>${rows.join('')}</table></div>`})():'';
+  const floors=p.floors.length?`<div class="block"><h3>🏗 تفکیک طبقات</h3><table><tr><th>طبقه</th><th>متراژ</th><th>خواب</th></tr>${p.floors.map(f=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.area)} م²</td><td>${fmt(f.rooms||0)}</td></tr>`).join('')}<tr class="tot"><td>مجموع</td><td>${fmt(b)} م²</td><td>${fmt(p.floors.reduce((t,f)=>t+(+f.rooms||0),0))}</td></tr></table></div>`:'';
   const permitTbl=o.legal!==false&&hasPermit(p)?`<div class="block"><h3>🏗 پروانه ساخت</h3><table><tr><th>متراژ پروانه</th><th>تعداد سقف</th><th>زیربنای مجاز</th></tr><tr><td>${fmt(p.permit.area)} م²</td><td>${fmt(p.permit.roofs)} سقف</td><td>${p.permit.builtArea?fmt(p.permit.builtArea)+' م²':'—'}</td></tr></table>${p.permit.note?`<p class="desc" style="margin-top:8px">📝 ${esc(p.permit.note)}</p>`:''}</div>`:'';
-  const frontTbl=(streetOf(p)||setbackOf(p)||isCorner(p))?`<div class="block"><h3>🛣 معبر، حاشیه و بر ملک</h3><table><tr><th>عرض معبر</th><th>حاشیه ملک</th>${isCorner(p)?'<th>بر اول</th><th>بر دوم</th>':''}<th>فاصله تا لبهٔ معبر</th></tr><tr><td>${streetOf(p)?fmt(streetOf(p))+' متر':'—'}</td><td>${setbackOf(p)?fmt(setbackOf(p))+' متر':'—'}</td>${isCorner(p)?`<td>${fr[0]?fmt(fr[0])+' متر':'—'}</td><td>${fr[1]?fmt(fr[1])+' متر':'—'}</td>`:''}<td>${streetOf(p)&&setbackOf(p)?fmt(streetOf(p)/2+setbackOf(p))+' متر':'—'}</td></tr></table>${isCorner(p)?`<p class="desc" style="margin-top:8px">${ORIENT[p.orientation].i} ${ORIENT[p.orientation].t} — این ملک دو ضلع رو به معبر دارد.</p>`:''}</div>`:'';
+  const frontTbl=(streetOf(p)||setbackOf(p)||isCorner(p))?`<div class="block"><h3>🛣 معبر، حاشیه و بر ملک</h3><table><tr><th>عرض معبر</th><th>حاشیه ملک</th>${isCorner(p)?'<th>بر اول</th><th>بر دوم</th>':''}<th>فاصله تا لبهٔ معبر</th></tr><tr><td>${streetOf(p)?fmt(streetOf(p))+' متر':'—'}</td><td>${setbackOf(p)?fmt(setbackOf(p))+' متر':'—'}</td>${isCorner(p)?`<td>${fr[0]?fmt(fr[0])+' متر':'—'}</td><td>${fr[1]?fmt(fr[1])+' متر':'—'}</td>`:''}<td>${streetOf(p)&&setbackOf(p)?fmt(streetOf(p)/2+setbackOf(p))+' متر':'—'}</td></tr></table></div>`:'';
   const geoTbl=(o.geo!==false&&hasGeo(p))?`<div class="block"><h3>🗺 موقعیت ملک</h3><p class="desc">مختصات: <b style="direction:ltr;display:inline-block">${p.lat.toFixed(6)} , ${p.lng.toFixed(6)}</b></p><div class="cbtns" style="margin-top:10px"><a href="${gmapLink(p)}" target="_blank" rel="noopener">🧭 Google Maps</a><a class="off" href="${neshanLink(p)}" target="_blank" rel="noopener" style="border-color:${pal.line};color:${pal.accDeep}">🟠 نشان</a><a class="off" href="${osmLink(p)}" target="_blank" rel="noopener" style="border-color:${pal.line};color:${pal.accDeep}">🌍 OSM</a></div></div>`:'';
   const gallery=o.gallery&&p.photos.length>1?`<div class="block"><h3>🖼 گالری</h3><div class="gal">${p.photos.map(ph=>`<img src="${ph.data}" alt="">`).join('')}</div></div><div id="lbx"><button class="lb-x" id="lbc">✕</button><button class="lb-n" id="lbp" title="قبلی">❯</button><img id="lbi" alt=""><button class="lb-n" id="lbn" title="بعدی">❮</button><span id="lbcc"></span></div>`:'';
   const contact=o.contact?`<div class="contact block"><b>${esc(s.agency.name)}</b><span>${esc(s.agency.address||'')}</span>${ag?`<span>مشاور: ${esc(ag.name)}</span>`:''}<div class="cbtns">${ag&&ag.phone?`<a href="tel:${esc(ag.phone)}">📞 تماس</a><a href="sms:${esc(ag.phone)}">💬 پیامک</a><a href="${waLink(ag.phone)}">🟢 واتساپ</a>`:''}${s.agency.phone?`<a class="off" href="tel:${esc(s.agency.phone)}">☎ ${esc(s.agency.phone)}</a>`:''}</div></div>`:'';
@@ -5345,7 +5830,7 @@ function sheetHTML(p,o,mode){
   '<div class="bd"><h1>'+esc(adTitle(p))+'</h1><div class="sub">📍 '+esc(p.neighborhood)+(p.address?' · '+esc(p.address):'')+'</div>'+
   '<div class="grid block">'+specs.map(t=>'<div class="si"><small>'+esc(t[0])+'</small><b>'+esc(String(t[1]))+'</b></div>').join('')+'</div>'+
   priceBlock+((pb||pl)?'<div class="perm block">📐 '+(pb?'هر متر بنا ≈ '+money(pb):'')+(pb&&pl?' · ':'')+(pl?'🌍 هر متر زمین ≈ '+money(pl):'')+'</div>':'')+
-  '<p class="block" style="font-size:13px;font-weight:700">💳 پرداخت: '+esc(payShort(p))+'</p>'+frontTbl+geoTbl+permitTbl+floors+
+  '<p class="block" style="font-size:13px;font-weight:700">💳 پرداخت: '+esc(payShort(p))+'</p>'+payTbl+unitTbl+frontTbl+geoTbl+permitTbl+floors+
   (p.features.length?'<div class="block"><h3>✨ امکانات</h3><div class="feats">'+p.features.map(f=>'<span class="tag">'+esc(f)+'</span>').join('')+'</div></div>':'')+
   note+gallery+'</div>'+contact+'</div>'+galScript+
   (mode==='print'?'<script>window.onload=function(){setTimeout(function(){window.print()},450)}<\/script>':'')+'</body></html>';
@@ -5370,7 +5855,7 @@ function initExportStudio(){
   $$('#ex-acc .ex-acc').forEach(b=>b.addEventListener('click',()=>{EXPX.accent=b.dataset.k;$$('#ex-acc .ex-acc').forEach(x=>x.classList.toggle('on',x===b));schedulePreview()}));
   const ef=document.getElementById('ex-format');if(ef)ef.addEventListener('change',e=>{EXPX.format=e.target.value;schedulePreview()});
   const ep=document.getElementById('ex-paper');if(ep)ep.addEventListener('change',e=>{EXPX.paper=e.target.value});
-  ['ex-wm','ex-brand','ex-price','ex-desc','ex-contact','ex-gallery','ex-legal','ex-geo'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',ev=>{if(id==='ex-wm')EXPX.watermark=ev.target.checked;if(id==='ex-brand')EXPX.brand=ev.target.checked;if(id==='ex-legal')EXPX.legal=ev.target.checked;if(id==='ex-geo')EXPX.geo=ev.target.checked;schedulePreview()})});
+  ['ex-wm','ex-brand','ex-price','ex-desc','ex-contact','ex-gallery','ex-legal','ex-geo','ex-pay','ex-units'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',ev=>{if(id==='ex-wm')EXPX.watermark=ev.target.checked;if(id==='ex-brand')EXPX.brand=ev.target.checked;schedulePreview()})});
   const ec=document.getElementById('ex-copy');if(ec)ec.addEventListener('click',async()=>{const p=prop(exp.pid);if(!p)return;const ok=await copyTxt(listingText(p,expOpts()));toast(ok?'متن آگهی کپی شد 📋':'کپی ناموفق',ok?'green':'rose')});
 }
 /* ================= JSON ================= */
@@ -5423,12 +5908,12 @@ document.addEventListener('click',async e=>{
   if(eye){e.preventDefault();const inp=document.getElementById(eye.dataset.eye);if(inp){inp.type=inp.type==='password'?'text':'password';eye.textContent=inp.type==='password'?'👁':'🙈'}return}
   const av=e.target.closest('[data-av]');
   if(av){e.preventDefault();showAuthView(av.dataset.av);return}
+  const pg=e.target.closest('[data-page]');
+  if(pg){e.preventDefault();if(!me)return;showPage(pg.dataset.page);return}
   const t=e.target.closest('[data-act]');
   if(t&&t.dataset.act==='theme-set'){e.preventDefault();closeThemePop();applyTheme(t.dataset.theme);return}
   if(t&&t.dataset.act==='theme-dark'){e.preventDefault();toggleDark();return}
   if(t&&t.dataset.act==='theme-open'){e.preventDefault();closeSheets();openThemePop();return}
-  const pg=e.target.closest('[data-page]');
-  if(pg){e.preventDefault();if(!me)return;showPage(pg.dataset.page);return}
   if(!t)return;
   const act=t.dataset.act,id=t.dataset.id;
   const isLink=t.tagName==='A'&&t.getAttribute('href')&&!t.getAttribute('href').startsWith('#');
@@ -5451,6 +5936,33 @@ document.addEventListener('click',async e=>{
       if(w==='property')openPropForm();else if(w==='follow')openFollowForm();else if(w==='customer')openCustForm();
       else if(w==='deal')openDealForm();else if(w==='visit')openVisitForm({date:t.dataset.date});else if(w==='contract')openContForm();break}
     case 'modal-close':requestClose();break;
+    /* ---- کمیسیون خودکار ---- */
+    case 'comm-recalc':{
+      if(t.dataset.form==='deal')calcDealComm();
+      else calcCtComm(val('ct-type')==='rent'?'rent':'amount');
+      toast('کمیسیون از روی مبلغ کل بازمحاسبه شد ↻','gold');break}
+    /* ---- پرداخت ترکیبی ---- */
+    case 'pay-fill':{
+      const m=t.dataset.m,d=pfDeal(),M=pfPays();
+      const total=d==='rent'?pv('pf-mortgage')+pv('pf-rent'):pv(d==='partner'?'pf-value':'pf-price');
+      const others=(M.includes('cash')&&m!=='cash'?pv('pf-cash'):0)
+        +(M.includes('install')&&m!=='install'?pv('pf-down')+pv('pf-inst-total'):0)
+        +(M.includes('barter')&&m!=='barter'?pv('pf-barter-val'):0)
+        +(m==='install'?pv('pf-down'):0);
+      const rem=Math.max(0,total-others);
+      if(m==='cash')ps('pf-cash',rem);else if(m==='install')ps('pf-inst-total',rem);else ps('pf-barter-val',rem);
+      markDirty('m-property');pfCalc();toast('باقیمانده در '+PAY[m].t+' تکمیل شد ⚖️','teal');break}
+    /* ---- طبقات و واحدها ---- */
+    case 'unit-fill':{
+      const m=t.dataset.m,fc=+val('pf-fcount')||0,upf=+val('pf-upf')||0,un=+val('pf-units')||0;
+      if(m==='units'&&fc&&upf){setVal('pf-units',fc*upf);unitsManual=false;toast('کل واحدها = '+fmt(fc*upf)+' محاسبه شد 🏘','blue')}
+      else if(m==='upf'&&un&&fc){setVal('pf-upf',Math.max(1,Math.round(un/fc)));unitsManual=true;toast('واحد در هر طبقه از کل واحدها استخراج شد 🚪','blue')}
+      else if(m==='fc'&&un&&upf){setVal('pf-fcount',Math.max(1,Math.round(un/upf)));unitsManual=true;toast('تعداد طبقات از کل واحدها استخراج شد 🧱','blue')}
+      else{toast('برای این محاسبه، دو مقدار دیگر لازم است','orange');break}
+      markDirty('m-property');pfCalc();break}
+    case 'dash-pay-multi':pF_={...PF_DEF,payMode:'multi',sort:'pd'};showPage('properties');toast('فقط فایل‌های پرداخت ترکیبی نمایش داده شد 🔀','gold');break;
+    case 'dash-units-20':pF_={...PF_DEF,umin:'20',sort:'ud'};showPage('properties');toast('فایل‌های ۲۰ واحد به بالا 🏘','blue');break;
+    /* ---- notifications ---- */
     case 'nd-open':closeSheets();openND();break;
     case 'nd-close':closeND();break;
     case 'nd-item':openNotif(id);break;
@@ -5682,7 +6194,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.adf!==undefined){aF_[t.dataset.adf]=t.value;renderAds();return}
   if(t.dataset.cf!==undefined){cF_[t.dataset.cf]=t.value;renderCusts();return}
   if(t.dataset.m){mSel[t.dataset.m]=t.value;renderMatch();return}
-  if(t.name==='pf-deal'||t.name==='pf-pay'||t.name==='pf-orient'||t.id==='pf-type'||t.id==='pf-comm'||t.id==='pf-permit'||t.id==='pf-ad'||t.id==='pf-follow'){pfSync();return}
+  if(t.name==='pf-deal'||t.name==='pf-pay'||t.name==='pf-orient'||t.name==='pf-deed'||t.name==='pf-commkind'||t.id==='pf-type'||t.id==='pf-comm'||t.id==='pf-permit'||t.id==='pf-ad'||t.id==='pf-follow'){pfSync();return}
   if(t.id==='pf-villa'){if(val('pf-type')==='villa'&&!floorsDraft.length&&t.value!=='flat'&&t.value!=='other'){const n={duplex:2,triplex:3,quad:4}[t.value];floorsDraft=Array.from({length:n},(_,i)=>({id:uid(),name:i===0?'همکف':'طبقه '+fmt(i),area:'',rooms:''}));renderFloorRows()}pfSync();return}
   if(t.dataset.act==='p-sel'){t.checked?selection.add(t.dataset.id):selection.delete(t.dataset.id);updBulk();return}
   if(t.dataset.act==='k-collect'){
@@ -5693,9 +6205,9 @@ document.addEventListener('change',e=>{
     logEv('کمیسیون '+k.code+(k.collected?' وصول شد':' به انتظار برگشت'),k.collected?'💰':'⏳');
     commit();toast(k.collected?'وصول شد 💰':'در انتظار','green');return}
   if(t.dataset.galFit!==undefined){gal.fit=t.value;applyGal();return}
-  if(t.id==='ct-type'){ctSync();return}
-  if(t.id==='ct-deal'){const d=deal(t.value);if(d){setVal('ct-prop',d.propertyId);setVal('ct-cust',d.customerId);const p=prop(d.propertyId);setVal('ct-type',p&&p.dealType==='rent'?'rent':'sale');ps('ct-amount',d.value||0);ps('ct-comm',d.commission||0);if(p&&p.dealType==='rent'){ps('ct-mortgage',p.mortgage);ps('ct-rent',p.rent)}ctSync()}return}
-  if(t.id==='dl-prop'){suggestDeal();return}
+  if(t.id==='ct-type'){ctSync();calcCtComm('type');markDirty('m-contract');return}
+  if(t.id==='ct-deal'){const d=deal(t.value);if(d){setVal('ct-prop',d.propertyId);setVal('ct-cust',d.customerId);const p=prop(d.propertyId);setVal('ct-type',p&&p.dealType==='rent'?'rent':'sale');ps('ct-amount',d.value||0);ps('ct-comm',d.commission||0);if(p&&p.dealType==='rent'){ps('ct-mortgage',p.mortgage);ps('ct-rent',p.rent)}ctSync();commManual.cont=false;renderCtCalc()}return}
+  if(t.id==='dl-prop'){suggestDeal();markDirty('m-deal');return}
   if(t.id==='fu-prop'){const p=prop(t.value);if(p){const f=ensureFollow(p);setVal('fu-title',f.title||'');setVal('fu-note',f.note||'');html('fu-status',opts(Object.entries(FSTAT).map(([v,x])=>({v,t:x.i+' '+x.t})),f.status));html('fu-prio',opts(Object.entries(FPRIO).map(([v,x])=>({v,t:x.t})),f.priority));html('fu-kind',opts(Object.entries(FKIND).map(([v,x])=>({v,t:x.i+' '+x.t})),f.kind));html('fu-cust',custOpts(f.customerId));renderPicker('fu-agent','agent',f.agentId||p.agentId);setVal('fu-next',f.next||todayISO());syncJDate('fu-next');setVal('fu-time',f.time||'10:00');txt('mf-code',p.code);const lb=document.getElementById('fu-logbox');if(lb)lb.classList.toggle('hide',!(f.log||[]).length);html('fu-log',(f.log||[]).map(l=>`<div class="ti2"><span class="dot2">${FKIND[l.kind]?.i||'📌'}</span><div class="tx"><b>${esc(l.txt)}</b><time>${dFull(l.t)} · ${ago(l.t)} · ${esc(l.by||'—')}</time></div></div>`).join(''))}return}
   if(t.id==='file-photos'){addPhotos(t.files);t.value='';return}
   if(t.id==='file-auth'){const f=t.files[0];t.value='';if(!f||!can('users'))return;const r=new FileReader();
@@ -5739,6 +6251,8 @@ document.addEventListener('input',e=>{
   if(t.dataset.cf==='q'){cF_.q=t.value;renderCusts();return}
   if(t.dataset.gal){gal[t.dataset.gal]=+t.value;applyGal();return}
   if(t.dataset.floor){const f=floorsDraft[+t.dataset.i];if(f){f[t.dataset.k]=t.dataset.k==='name'?t.value:+t.value||0;floorSum();pfSync()}return}
+  if(t.id==='pf-units'){unitsManual=true;pfCalc();return}
+  if(t.id==='pf-upf'||t.id==='pf-fcount'){unitsManual=false;pfCalc();return}
   if(t.dataset.calc){pfCalc();return}
  }catch(err){fatalShow(err.message||err)}
 });
@@ -5861,7 +6375,14 @@ function bindForms(){
     db.settings.agency={name:val('a-name').trim(),phone:val('a-phone').trim(),address:val('a-address').trim(),lat:+val('a-lat')||35.7802,lng:+val('a-lng')||51.3722};
     if(settingsMap)settingsMap.setCenter(db.settings.agency.lat,db.settings.agency.lng,12);
     commit();toast('مشخصات و مرکز نقشه ذخیره شد','green')});
-  $('#rates-form').addEventListener('submit',e=>{e.preventDefault();if(!can('settings'))return;db.settings.rates={salePct:+val('r-sale')||.5,rentPct:+val('r-rent')||35,convertPct:+val('r-convert')||3};commit();toast('نرخ‌ها ذخیره شد','green')});
+  $('#rates-form').addEventListener('submit',e=>{
+    e.preventDefault();if(!can('settings'))return;
+    db.settings.rates={salePct:+val('r-sale')||.5,rentPct:+val('r-rent')||35,convertPct:+val('r-convert')||3};
+    commit();
+    if(document.getElementById('m-deal').classList.contains('on'))calcDealComm();
+    if(document.getElementById('m-contract').classList.contains('on'))calcCtComm(val('ct-type')==='rent'?'rent':'amount');
+    if(document.getElementById('m-property').classList.contains('on'))pfCalc();
+    toast('نرخ‌ها ذخیره شد — فرم‌های باز بازمحاسبه شدند 💰','green')});
   const nds=document.getElementById('nd-scrim');if(nds)nds.addEventListener('click',closeND);
   $$('.md').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m&&m.classList.contains('top'))requestClose(m.id)}));
   $$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));
@@ -5895,18 +6416,19 @@ function revealShell(){
 }
 (async function boot(){
   try{
-    let tp='sand';try{tp=localStorage.getItem('melkyar-theme')||'sand'}catch(e){}
-    applyTheme(tp,{silentToast:true,silentStore:true,silentRender:true});
-    if(window.matchMedia){
-      autoMQ=matchMedia('(prefers-color-scheme: dark)');
-      const onSys=()=>{if(themePref==='auto')applyTheme('auto',{silentToast:true})};
-      if(autoMQ.addEventListener)autoMQ.addEventListener('change',onSys);else if(autoMQ.addListener)autoMQ.addListener(onSys);
-    }
-  }catch(e){}
-  try{
-    ['pf-price','pf-mortgage','pf-rent','pf-value','pf-down'].forEach(id=>bindPrice(id,pfCalc));
+    ['pf-price','pf-mortgage','pf-rent','pf-value','pf-down','pf-cash','pf-inst-total','pf-barter-val'].forEach(id=>bindPrice(id,pfCalc));
     bindPrice('cu-budget-min',cuBudgetSum);bindPrice('cu-budget-max',cuBudgetSum);
-    ['dl-value','dl-comm','ct-amount','ct-mortgage','ct-rent','ct-comm'].forEach(id=>bindPrice(id));
+    /* کمیسیون خودکار: تغییر مبلغ کل → بازمحاسبهٔ فوری */
+    bindPrice('dl-value',()=>calcDealComm());
+    bindPrice('dl-comm');
+    bindPrice('ct-amount',()=>calcCtComm('amount'));
+    bindPrice('ct-mortgage',()=>calcCtComm('mortgage'));
+    bindPrice('ct-rent',()=>calcCtComm('rent'));
+    bindPrice('ct-comm');
+    const dlc=document.getElementById('dl-comm');
+    if(dlc)dlc.addEventListener('input',()=>{commManual.deal=true;renderDealCalc()});
+    const ctc=document.getElementById('ct-comm');
+    if(ctc)ctc.addEventListener('input',()=>{commManual.cont=true;renderCtCalc()});
     initJDate('t-due');initJDate('vs-date');initJDate('ct-date',{clear:true});
     initJDate('pf-follow-next');initJDate('fu-next');initJDate('fl-next',{clear:true});
     buildAdvanced();initExportStudio();initKanban();bindForms();
@@ -5922,7 +6444,7 @@ function revealShell(){
     try{const ls=localStorage.getItem('melkyar-cal');if(ls==='gregorian'||ls==='jalali')CAL.sys=ls}catch(e){}
     if(!J_OK)CAL.sys='gregorian';
     authReady=true;
-    bootLine('آماده — پیگیری‌ها، نقشهٔ آفلاین و یادآور خودکار فعال است.','ok');
+    bootLine('آماده — کمیسیون خودکار، پرداخت ترکیبی و ثبت طبقات/واحدها فعال است.','ok');
     renderDemoBox();
     const s=auth.session,u=s&&s.exp>Date.now()?userById(s.userId):null;
     if(u&&u.active){bootLine('بازیابی نشست…');await enterApp(u)}
