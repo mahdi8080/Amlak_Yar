@@ -2868,6 +2868,7 @@ function ensureFollow(p){if(!p.follow)p.follow=defFollow();const f=p.follow;if(!
 /* ================= seed ================= */
 function genPhoto(i,kind){
   const c=document.createElement('canvas');c.width=960;c.height=620;const x=c.getContext('2d');
+  if(!x)throw new Error('canvas 2d unavailable');
   const skies=[['#141b45','#43276b','#ff9f43'],['#0e2a3f','#155e63','#ffd166'],['#241b4d','#6b2d5c','#fb4d6d'],['#10233f','#1f4d6b','#39c6ff']];
   const s=skies[i%4];const g=x.createLinearGradient(0,0,0,620);g.addColorStop(0,s[0]);g.addColorStop(.62,s[1]);g.addColorStop(1,s[2]);x.fillStyle=g;x.fillRect(0,0,960,620);
   let r=i*7+3;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
@@ -2877,7 +2878,14 @@ function genPhoto(i,kind){
   x.fillStyle='rgba(8,12,26,.75)';for(let k=0;k<14;k++){const w=40+rnd()*60,h=60+rnd()*160;x.fillRect(k*70-10,470-h,w,h+40)}
   x.fillStyle='#0a0f1e';x.fillRect(0,470,960,150);
   const win=(bx,by,bw,bh,cols,rows)=>{x.fillStyle='#131c38';x.fillRect(bx,by,bw,bh);x.fillStyle='#1d2a52';x.fillRect(bx,by,bw,8);for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){x.fillStyle=rnd()>.42?'#f0b429':'#0e1530';x.fillRect(bx+14+a*(bw-24)/cols,by+20+b*(bh-34)/rows,(bw-24)/cols-10,(bh-34)/rows-12)}};
-  if(kind==='villa'){x.fillStyle='#16213f';x.fillRect(240,330,420,150);x.fillStyle='#0d1428';x.beginPath();x.moveTo(210,335);x.lineTo(450,225);x.lineTo(690,335);x.closePath();x.fill();x.fillStyle='#f0b429';[[280,360],[360,360],[520,360],[600,360],[280,420],[600,420]].forEach(p=>x.fillRect(p[0],p[1],44,36));x.fillStyle='#2dd4bf';x.fillRect(430,400,54,80);x.fillStyle='#0e2a22';[[150,430],[760,420]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],46,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-6,p[1],60);x.fillStyle='#0e2a22'});x.fillStyle='rgba(45,212,191,.35)';x.fillRect(300,505,300,26)}
+  if(kind==='villa'){
+    x.fillStyle='#16213f';x.fillRect(240,330,420,150);
+    x.fillStyle='#0d1428';x.beginPath();x.moveTo(210,335);x.lineTo(450,225);x.lineTo(690,335);x.closePath();x.fill();
+    x.fillStyle='#f0b429';[[280,360],[360,360],[520,360],[600,360],[280,420],[600,420]].forEach(p=>x.fillRect(p[0],p[1],44,36));
+    x.fillStyle='#2dd4bf';x.fillRect(430,400,54,80);
+    x.fillStyle='#0e2a22';[[150,430],[760,420]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],46,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-6,p[1],12,60);x.fillStyle='#0e2a22'});
+    x.fillStyle='rgba(45,212,191,.35)';x.fillRect(300,505,300,26);
+  }
   else if(kind==='complex'){win(120,220,200,260,4,7);win(380,150,220,330,4,9);win(660,240,190,240,4,6);x.fillStyle='#0e2a22';[[70,440],[340,450],[630,445],[900,440]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],30,0,7);x.fill();x.fillStyle='#123528';x.fillRect(p[0]-4,p[1],8,42);x.fillStyle='#0e2a22'});x.fillStyle='rgba(240,180,41,.28)';x.fillRect(120,486,730,14);x.fillStyle='#f0b429';x.font='700 26px Tahoma';x.textAlign='center';x.fillText('مجموعه مسکونی',480,545);x.textAlign='right'}
   else if(kind==='land'){x.strokeStyle='#f0b429';x.lineWidth=4;x.setLineDash([16,10]);x.strokeRect(180,360,600,180);x.setLineDash([]);x.fillStyle='rgba(45,212,191,.14)';x.fillRect(180,360,600,180);x.fillStyle='#f0b429';x.fillRect(430,300,10,70);x.fillStyle='#131c38';x.fillRect(360,250,150,60);x.strokeStyle='#f0b429';x.lineWidth=3;x.strokeRect(360,250,150,60)}
   else if(kind==='old'){win(220,340,520,140,7,2);x.strokeStyle='rgba(251,77,109,.5)';x.lineWidth=3;x.beginPath();x.moveTo(300,340);x.lineTo(340,480);x.moveTo(560,340);x.lineTo(530,480);x.stroke()}
