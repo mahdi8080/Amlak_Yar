@@ -5925,7 +5925,8 @@ document.addEventListener('click',async e=>{
   if(!t)return;
   const act=t.dataset.act,id=t.dataset.id;
   const isLink=t.tagName==='A'&&t.getAttribute('href')&&!t.getAttribute('href').startsWith('#');
-  if(!isLink)e.preventDefault();
+   const nativeField=t.matches('input,select,textarea')||(e.target&&e.target.matches&&e.target.matches('input,select,textarea'));
+   if(!isLink&&!nativeField)e.preventDefault();
   if(act==='guard-cancel'){closeM('m-guard');return}
   if(act==='guard-discard'){const g=guardTarget;guardTarget=null;closeM('m-guard');if(g){dirtyForms.delete(g);closeM(g);toast('بسته شد — تغییرات ذخیره نشد','orange')}return}
   if(act==='guard-save'){const g=guardTarget;guardTarget=null;closeM('m-guard');const f=g&&document.getElementById(GUARD_FORMS[g]);if(f)f.requestSubmit();return}
